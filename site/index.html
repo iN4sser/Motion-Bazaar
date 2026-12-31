@@ -4,45 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion Bazaar</title>
-<meta name="claude:search" content="One large dark navy board holding {{count}} small interactive interface pieces in 18 groups: switches, sliders, loaders, charts, games, music and more. People drag around the board, use a small map, play with each piece in place, recolor it, edit its code live and copy it as HTML or React. English and Arabic. A UI micro-interaction collection.">
-<meta name="description" content="{{count}} small interactive pieces on one big board. Play with them, change them, copy them.">
+<meta name="claude:search" content="A gallery of {{count}} small interactive interface pieces in 18 groups: switches, sliders, loaders, charts, games, music and more. A side list leads to each group; people play with pieces in their tiles, open one large, recolor it, edit its code live and copy it as HTML or React. Dark navy with glowing blue. English and Arabic. A UI micro-interaction collection.">
+<meta name="description" content="{{count}} small interactive interface pieces to play with, change and copy.">
 <meta name="theme-color" content="#07101b">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header id="top">
-  <div class="name"><h1>Motion Bazaar</h1><p data-t="intro">{{count}} pieces. Drag to look around.</p></div>
-  <div class="tools">
-    <div class="find"><input id="search" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="list"><div id="list" role="listbox" hidden></div></div>
-    <button id="surprise" data-t="surprise">Surprise me</button>
-    <button id="saved"></button>
-    <button id="motion"></button>
-    <button id="sound"></button>
-    <button id="lang"></button>
-  </div>
-</header>
-<main id="view"><div id="world" dir="ltr"></div></main>
-<nav id="nav">
-  <div id="groups" hidden></div>
-  <button id="where" aria-expanded="false" aria-controls="groups"></button>
-  <div id="map" aria-hidden="true"><u></u></div>
-</nav>
-<div id="zoom"><button id="zin">+</button><button id="zout">−</button></div>
-<aside id="panel" aria-labelledby="dname" inert>
-  <div class="head"><div><h2 id="dname"></h2><p id="dhow"></p></div><button id="fav"></button><button id="close"></button></div>
-  <div class="set">
-    <label><span data-t="accent">Color</span><input type="color" id="accent"></label>
-    <label><span data-t="second">Second</span><input type="color" id="second"></label>
-    <label><span data-t="ground">Background</span><input type="color" id="ground"></label>
-    <label class="speed"><span><span data-t="speed">Speed</span> <output id="speedv">1×</output></span><input type="range" id="speed" min="0.1" max="2" step="0.1" value="1"></label>
-  </div>
-  <div class="tabs" id="tabs"><button data-k="css">CSS</button><button data-k="html">HTML</button><button data-k="js">JavaScript</button><button id="reset" data-t="reset">Reset</button></div>
-  <textarea id="code" spellcheck="false" dir="ltr" aria-label="Code"></textarea>
-  <p id="err" role="alert"></p>
-  <div class="copy"><button data-c="html" data-t="chtml">Copy HTML</button><button data-c="react" data-t="creact">Copy React</button><button data-c="prompt" data-t="cprompt">Copy AI prompt</button></div>
-  <div class="step"><button id="prev"></button><button id="next"></button></div>
+<aside id="side">
+  <a class="logo" href="#"><img src="icon.svg" alt="" width="34" height="34"><span>Motion Bazaar</span></a>
+  <div class="find"><input id="search" type="search" autocomplete="off"></div>
+  <nav id="groups"></nav>
+  <div class="opts"><button id="motion"></button><button id="sound"></button><button id="lang"></button></div>
 </aside>
+<main id="main">
+  <header id="hero">
+    <div class="say"><h1 data-t="h1">Little interfaces, made to be played with</h1><p data-t="intro">{{count}} switches, sliders, loaders, games and more. Try them here, make them yours, and copy the code for free.</p><div class="go"><button id="surprise" data-t="surprise">Surprise me</button><a href="https://github.com/iN4sser/Motion-Bazaar" data-t="source">See it on GitHub</a></div></div>
+    <div class="trio" id="trio"></div>
+  </header>
+  <div id="found" hidden></div>
+  <div id="all"></div>
+  <footer data-t="foot">Every piece is written from scratch in plain HTML, CSS and JavaScript, with no libraries. MIT license.</footer>
+</main>
+<dialog id="view" aria-labelledby="dname">
+  <div class="stage" id="stage"></div>
+  <button id="prev" class="rnd"></button><button id="next" class="rnd"></button>
+  <aside id="panel">
+    <div class="head"><div><h2 id="dname" tabindex="-1"></h2><p id="dhow"></p></div><button id="fav" class="rnd"></button><button id="close" class="rnd"></button></div>
+    <div class="set">
+      <label><input type="color" id="accent"><span data-t="accent">Color</span></label>
+      <label><input type="color" id="second"><span data-t="second">Second</span></label>
+      <label><input type="color" id="ground"><span data-t="ground">Background</span></label>
+    </div>
+    <label class="speed"><span data-t="speed">Speed</span><input type="range" id="speed" min="0.1" max="2" step="0.1" value="1"><output id="speedv">1×</output></label>
+    <div class="tabs" id="tabs"><button data-k="css">CSS</button><button data-k="html">HTML</button><button data-k="js">JavaScript</button><button id="reset" data-t="reset">Reset</button></div>
+    <textarea id="code" spellcheck="false" dir="ltr" aria-label="Code"></textarea>
+    <p id="err" role="alert"></p>
+    <div class="copy"><button data-c="html" data-t="chtml">Copy HTML</button><button data-c="react" data-t="creact">Copy React</button><button data-c="prompt" data-t="cprompt">Copy AI prompt</button></div>
+  </aside>
+</dialog>
 <script src="items.js"></script>
 <script src="site.js"></script>
 </body>

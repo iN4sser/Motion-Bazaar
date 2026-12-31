@@ -2,13 +2,13 @@
 
 **English** · [العربية](README.ar.md)
 
-350 small interactive interface pieces, all alive on one big night board. Drag around, play with anything you see, then copy its code.
+350 small interactive interface pieces: switches, sliders, loaders, games and more. Play with them on the page, make them yours, then copy the code.
 
 **[Try it in your browser](https://in4sser.github.io/Motion-Bazaar/)**
 
-[![The Motion Bazaar board](pictures/board.png)](https://in4sser.github.io/Motion-Bazaar/)
+[![The Motion Bazaar page](pictures/page.png)](https://in4sser.github.io/Motion-Bazaar/)
 
-## On the board
+## The groups
 
 | Group | Pieces | A few of them |
 | --- | --- | --- |
@@ -33,17 +33,19 @@
 
 ## Use a piece
 
-1. Drag the board to look around, or jump with the map, the group list or the search box. Scroll to move, and pinch or hold Ctrl and scroll to zoom.
-2. Play with the pieces right where they are. On a phone, tap a slider to open it first.
-3. Click a piece's name to open it. Change its colors and speed, or edit its code and watch it change.
+1. Scroll the page, pick a group from the side list, or search. **Show all** opens a whole group.
+2. Play with the pieces right in their tiles. On a phone, tap a piece to open it first.
+3. Click a piece's name to see it large. Change its colors and speed, or edit its code and watch it change.
 4. Copy it as one of these:
    - **HTML**: a complete page that works offline.
    - **React**: one component with no dependencies.
    - **AI prompt**: the working code with instructions, ready to paste into a coding assistant.
 
+![A group of pieces](pictures/groups.png)
+
 ![A piece open beside its code](pictures/piece.png)
 
-The bookmark saves a piece in your browser. Everything is in English and Arabic, and you can switch motion and sound off. Press `/` to search, the arrow keys to move and `Esc` to go back.
+The bookmark saves a piece in your browser. Everything is in English and Arabic, and you can switch motion and sound off. Press `/` to search, the arrow keys to move between open pieces and `Esc` to close.
 
 ## Run it
 
