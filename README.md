@@ -4,7 +4,9 @@
 
 350 small interactive interface pieces: switches, sliders, loaders, physics toys and more. Play with one, change its colors and code, then copy it into your project.
 
-![The Motion Bazaar gallery](pictures/gallery.png)
+**[Try it in your browser](https://in4sser.github.io/Motion-Bazaar/)**
+
+[![The Motion Bazaar gallery](pictures/gallery.png)](https://in4sser.github.io/Motion-Bazaar/)
 
 ## What's inside
 

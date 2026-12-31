@@ -6,7 +6,9 @@
 
 350 عنصراً تفاعلياً صغيراً للواجهات: مفاتيح ومنزلقات ومؤشرات تحميل وألعاب فيزيائية وغيرها. جرّب العنصر، غيّر ألوانه وكوده، ثم انسخه إلى مشروعك.
 
-![معرض Motion Bazaar](pictures/gallery-ar.png)
+**[جرّبه في متصفحك](https://in4sser.github.io/Motion-Bazaar/)**
+
+[![معرض Motion Bazaar](pictures/gallery-ar.png)](https://in4sser.github.io/Motion-Bazaar/)
 
 ## المحتويات
 
