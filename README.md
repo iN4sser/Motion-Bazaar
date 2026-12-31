@@ -1,10 +1,10 @@
-# Fidgetry
+# Little Touches
 
 **English** · [العربية](README.ar.md)
 
 350 small interactive interface pieces: switches, sliders, loaders, physics toys and more. Play with one, change its colors and code, then copy it into your project.
 
-![The Fidgetry gallery](pictures/gallery.png)
+![The Little Touches gallery](pictures/gallery.png)
 
 ## What's inside
 

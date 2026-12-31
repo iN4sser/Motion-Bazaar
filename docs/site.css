@@ -13,7 +13,7 @@ button { border: 0; background: none; cursor: pointer; }
 .top, .hero, .bar, main, footer, #none { padding-inline: max(16px, calc((100vw - 1640px) / 2), 2.5vw); }
 .top { display: flex; align-items: center; gap: 8px; height: 68px; }
 .logo { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 700; color: inherit; text-decoration: none; margin-inline-end: auto; }
-.logo svg { width: 32px; transition: rotate 0.8s cubic-bezier(0.3, 0, 0.2, 1.2); }
+.logo svg { width: 32px; flex: none; transition: rotate 0.8s cubic-bezier(0.3, 0, 0.2, 1.2); }
 .logo:hover svg { rotate: 360deg; }
 .top button { height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 500; }
 .top button:hover { background: var(--soft); }
@@ -92,6 +92,6 @@ h2 { font-size: 27px; line-height: 1.2; margin: 0; }
   .side { overflow: visible; padding: 16px; }
   #code { min-height: 260px; flex: none; }
 }
-@media (max-width: 480px) { .copy { flex-wrap: wrap; } .copy button { flex: 1 1 45%; } }
+@media (max-width: 480px) { .top { gap: 0; } .logo { font-size: 19px; white-space: nowrap; } .top button { padding: 0 8px; font-size: 15px; white-space: nowrap; } .copy { flex-wrap: wrap; } .copy button { flex: 1 1 45%; } }
 @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } .logo:hover svg { rotate: none; } }
 ::placeholder { color: var(--mute); opacity: 1; }

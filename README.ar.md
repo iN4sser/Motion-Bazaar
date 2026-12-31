@@ -1,12 +1,12 @@
 <div dir="rtl">
 
-# Fidgetry
+# Little Touches
 
 [English](README.md) · **العربية**
 
 350 عنصراً تفاعلياً صغيراً للواجهات: مفاتيح ومنزلقات ومؤشرات تحميل وألعاب فيزيائية وغيرها. جرّب العنصر، غيّر ألوانه وكوده، ثم انسخه إلى مشروعك.
 
-![معرض Fidgetry](pictures/gallery-ar.png)
+![معرض Little Touches](pictures/gallery-ar.png)
 
 ## المحتويات
 
