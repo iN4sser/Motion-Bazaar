@@ -1,0 +1,61 @@
+<!--
+name: Hamster Wheel
+arabic: عجلة الهامستر
+how: watch
+-->
+<style>
+.w {
+  transform-origin: 160px 100px;
+  animation: w 2.4s linear infinite;
+}
+.h {
+  animation: h 0.3s infinite alternate ease-in-out;
+}
+.l {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: l 0.3s infinite alternate ease-in-out;
+}
+.l + .l {
+  animation-direction: alternate-reverse;
+}
+@keyframes w {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes h {
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes l {
+  from {
+    transform: rotate(35deg);
+  }
+  to {
+    transform: rotate(-35deg);
+  }
+}
+</style>
+<div class="scene" role="status" aria-label="Loading">
+  <svg viewBox="0 0 320 220">
+    <path stroke-width="9" d="M126 176l-14 32M194 176l14 32M96 208h128" />
+    <g class="w"><circle cx="160" cy="100" r="80" stroke="var(--a)" stroke-width="10" /><g class="r" stroke="var(--a)" stroke-width="5"></g></g>
+    <g class="h">
+      <path class="l" stroke="var(--i)" stroke-width="7" d="M142 154v16" /><path class="l" stroke="var(--i)" stroke-width="7" d="M176 154v16" />
+      <circle class="fp" cx="117" cy="142" r="6" />
+      <ellipse class="fb" cx="157" cy="138" rx="40" ry="24" />
+      <ellipse class="fp" cx="160" cy="150" rx="26" ry="11" />
+      <circle class="fb" cx="190" cy="126" r="19" />
+      <circle class="fa" cx="180" cy="108" r="7" />
+      <circle class="fi" cx="196" cy="122" r="3.2" />
+      <circle class="fa" cx="209" cy="128" r="3.6" />
+    </g>
+  </svg>
+</div>
+<script>
+el => {
+  q(el, '.r').innerHTML = rep(12, i => `<path d="M160 25v12" transform="rotate(${i * 30} 160 100)"/>`);
+}
+</script>

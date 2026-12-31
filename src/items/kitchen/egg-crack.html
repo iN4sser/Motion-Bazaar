@@ -1,0 +1,82 @@
+<!--
+name: Crack an Egg
+arabic: كسر البيضة
+how: tap
+-->
+<style>
+.t,
+.u {
+  transition: 0.35s;
+}
+.on .t {
+  transform: translate(-34px, -24px) rotate(-38deg);
+  transform-origin: 160px 60px;
+}
+.on .u {
+  transform: translate(34px, -24px) rotate(38deg);
+  transform-origin: 160px 60px;
+}
+.e {
+  transform: translateY(-70px) scale(0);
+  transform-origin: 160px 160px;
+  opacity: 0;
+}
+.on .e {
+  transform: none;
+  opacity: 1;
+  transition: 0.45s 0.15s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.t path,
+.u path {
+  stroke: var(--a);
+  stroke-width: 1;
+}
+.k {
+  stroke-dasharray: 130;
+  stroke-dashoffset: 131;
+  opacity: 0;
+}
+.c1 .k {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 0.2s;
+}
+.c1:not(.on) .z {
+  animation: z 0.15s 2;
+}
+@keyframes z {
+  50% {
+    transform: rotate(6deg);
+  }
+}
+.z {
+  transform-origin: 160px 90px;
+}
+</style>
+<button class="scene" aria-label="Crack">
+  <svg viewBox="0 0 320 220">
+    <g class="e">
+      <path class="fp" d="M96 170q-10-22 24-24 10-20 44-14 36-8 48 12 30 4 16 26-10 18-62 16-62 4-70-16z" />
+      <ellipse class="fb" cx="162" cy="156" rx="26" ry="16" />
+    </g>
+    <g class="z">
+      <g class="t">
+        <path class="fa" d="M160 24c-26 0-42 34-42 58l12 8 10-10 10 12 10-10z" />
+        <path class="fa" d="M118 82c0 28 18 40 42 40V82l-10 10-10-12-10 10z" />
+      </g>
+      <g class="u"><path class="fa" d="M160 24c26 0 42 34 42 58 0 28-18 40-42 40z" /></g>
+      <path class="k" d="M120 84l14 8 10-14 14 14 12-12 12 10 18-8" />
+    </g>
+  </svg>
+</button>
+<script>
+el => {
+  const b = q(el, 'button');
+  let n = 0;
+  b.onclick = () => {
+    n = (n + 1) % 3;
+    b.classList.toggle('c1', n > 0);
+    b.classList.toggle('on', n > 1);
+  };
+}
+</script>

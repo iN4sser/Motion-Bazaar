@@ -1,0 +1,95 @@
+<!--
+name: Rock Paper Scissors
+arabic: حجر ورقة مقص
+how: tap
+-->
+<style>
+.r {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  height: 104px;
+}
+.r svg {
+  width: 92px;
+  height: 92px;
+}
+.r svg:last-child {
+  scale: -1 1;
+}
+.sh svg {
+  animation: s 0.22s 4 alternate ease-in-out;
+}
+@keyframes s {
+  to {
+    translate: 0 -20px;
+  }
+}
+.b {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.b button {
+  padding: 0 14px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--p);
+  font-size: 14px;
+  font-weight: 600;
+}
+p {
+  text-align: center;
+  height: 22px;
+  font-weight: 600;
+}
+.r b {
+  font-size: 18px;
+}
+</style>
+<div>
+  <div class="r">
+    <svg viewBox="0 0 64 64"></svg>
+    <b>vs</b>
+    <svg viewBox="0 0 64 64"></svg>
+  </div>
+  <p>Pick one</p>
+  <div class="b">
+    <button>Rock</button>
+    <button>Paper</button>
+    <button>Scissors</button>
+  </div>
+</div>
+<script>
+el => {
+  const H = [
+    '<rect class="fa" x="10" y="16" width="38" height="36" rx="14"/><path stroke="var(--p)" stroke-width="3" d="M34 24h12M34 33h13M34 42h12"/>',
+    '<path class="fa" d="M8 20h30l20 2v6H42l19 3v6H42l16 3v6l-20-1-2 8H18L8 46z"/>',
+    '<path class="fa" d="M8 22h24l26-10 3 7-22 11 24 6-2 8-27-4-2 12H16L8 44z"/>',
+  ];
+  const S = qa(el, 'svg'),
+    r = q(el, '.r'),
+    p = q(el, 'p');
+  let busy;
+  S.forEach(s => (s.innerHTML = H[0]));
+  qa(el, 'button').forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (busy) return;
+        busy = 1;
+        S.forEach(s => (s.innerHTML = H[0]));
+        r.classList.add('sh');
+        p.textContent = '…';
+        setTimeout(() => {
+          busy = 0;
+          const k = (Math.random() * 3) | 0;
+          r.classList.remove('sh');
+          S[0].innerHTML = H[i];
+          S[1].innerHTML = H[k];
+          p.textContent = ['Draw', 'You win', 'You lose'][(i - k + 3) % 3];
+        }, 880);
+      }),
+  );
+}
+</script>

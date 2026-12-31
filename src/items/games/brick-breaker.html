@@ -1,0 +1,78 @@
+<!--
+name: Brick Breaker
+arabic: كسر الطوب
+how: drag
+-->
+<style>
+canvas {
+  cursor: none;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    I = tint(el, 'i'),
+    P = tint(el, 'b'),
+    W = x.w,
+    H = x.h,
+    cw = (W - 32) / 8;
+  let B,
+    b,
+    m = W / 2;
+  const set = () => {
+    B = Array.from({ length: 24 }, (_, i) => ({
+      x: 16 + (i % 8) * cw,
+      y: 22 + ((i / 8) | 0) * 18,
+      c: (i / 8) | 0,
+    }));
+    b = { x: W / 2, y: 150, vx: 90, vy: -150 };
+  };
+  set();
+  const mv = p => (m = clamp(p.x, 34, W - 34));
+  hover(c, mv);
+  drag(c, mv);
+  loop(el, dt => {
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    if (b.x < 7 || b.x > W - 7) {
+      b.vx *= -1;
+      b.x = clamp(b.x, 7, W - 7);
+    }
+    if (b.y < 7) b.vy = Math.abs(b.vy);
+    if (b.vy > 0 && b.y > H - 27 && b.y < H - 14 && Math.abs(b.x - m) < 38) {
+      b.vy = -Math.abs(b.vy);
+      b.vx = (b.x - m) * 6;
+    }
+    if (b.y > H + 20) {
+      b.x = m;
+      b.y = H - 40;
+      b.vy = -155;
+      b.vx = 60;
+    }
+    const h = B.findIndex(r => b.x > r.x - 4 && b.x < r.x + cw + 2 && b.y > r.y - 6 && b.y < r.y + 20);
+    if (h >= 0) {
+      B.splice(h, 1);
+      b.vy *= -1;
+      if (!B.length) set();
+    }
+    x.clearRect(0, 0, W, H);
+    for (const r of B) {
+      x.fillStyle = [A, P, I][r.c];
+      x.beginPath();
+      x.roundRect(r.x + 2, r.y, cw - 4, 14, 4);
+      x.fill();
+    }
+    x.fillStyle = I;
+    x.beginPath();
+    x.roundRect(m - 32, H - 20, 64, 10, 5);
+    x.fill();
+    x.fillStyle = A;
+    x.beginPath();
+    x.arc(b.x, b.y, 7, 0, 7);
+    x.fill();
+  });
+}
+</script>

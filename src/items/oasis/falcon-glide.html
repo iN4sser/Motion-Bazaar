@@ -1,0 +1,95 @@
+<!--
+name: Falcon Glide
+arabic: تحليق الصقر
+how: hover
+-->
+<style>
+canvas {
+  cursor: none;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    W = x.w,
+    H = x.h;
+  let X = W / 2,
+    y = H / 2,
+    a = 0,
+    m = null;
+  const C = Array.from({ length: 5 }, (_, i) => ({
+    x: (i * W) / 4,
+    y: 30 + ((i * 47) % (H - 50)),
+    s: rnd(0.6, 1.2),
+  }));
+  hover(
+    c,
+    p => (m = p),
+    () => (m = null),
+  );
+  drag(
+    c,
+    p => (m = p),
+    () => (m = null),
+  );
+  loop(el, (dt, t) => {
+    const g = m ?? { x: W / 2 + Math.cos(t * 0.7) * 80, y: H / 2 + Math.sin(t * 1.4) * 40 },
+      vx = (g.x - X) * 3,
+      vy = (g.y - y) * 3;
+    X += vx * dt;
+    y += vy * dt;
+    a += (clamp(vx * 0.004, -0.7, 0.7) - a) * 0.1;
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = P;
+    C.forEach(k => {
+      k.x -= 34 * k.s * dt;
+      if (k.x < -60) {
+        k.x = W + 60;
+        k.y = rnd(20, H - 20);
+      }
+      x.beginPath();
+      x.roundRect(k.x - 34 * k.s, k.y, 68 * k.s, 16 * k.s, 8);
+      x.fill();
+    });
+    const f = Math.sin(t * 5) * clamp(1 - Math.abs(a) * 1.5) * 12 - 8;
+    x.save();
+    x.translate(X, y);
+    x.rotate(a);
+    x.fillStyle = I;
+    for (const s of [1, -1]) {
+      x.beginPath();
+      x.moveTo(0, -8);
+      x.quadraticCurveTo(s * 34, -26 + f, s * 78, f);
+      x.lineTo(s * 62, 6 + f * 0.6);
+      x.lineTo(s * 56, 0 + f * 0.6);
+      x.lineTo(s * 44, 12 + f * 0.4);
+      x.lineTo(s * 36, 6 + f * 0.4);
+      x.lineTo(0, 14);
+      x.fill();
+    }
+    x.fillStyle = A;
+    x.beginPath();
+    x.ellipse(0, 2, 10, 22, 0, 0, 7);
+    x.fill();
+    x.beginPath();
+    x.moveTo(-6, 18);
+    x.lineTo(-13, 38);
+    x.lineTo(13, 38);
+    x.lineTo(6, 18);
+    x.fill();
+    x.fillStyle = Y;
+    x.beginPath();
+    x.moveTo(-4, -18);
+    x.lineTo(0, -29);
+    x.lineTo(4, -18);
+    x.fill();
+    x.restore();
+  });
+}
+</script>

@@ -1,0 +1,88 @@
+<!--
+name: Blender
+arabic: خلاط
+how: hold
+-->
+<style>
+.on .j {
+  animation: j 0.08s infinite alternate;
+}
+@keyframes j {
+  from {
+    transform: translateX(-1.5px);
+  }
+  to {
+    transform: translateX(1.5px);
+  }
+}
+.f > * {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: 0.4s;
+  opacity: calc(1 - var(--v, 0));
+}
+.on .f > * {
+  animation: f 0.35s linear infinite;
+}
+@keyframes f {
+  to {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+.l {
+  opacity: var(--v, 0);
+}
+.w {
+  transform-origin: 160px 60px;
+}
+.b2 {
+  transition: 0.2s;
+}
+.on .b2 {
+  fill: var(--b);
+}
+</style>
+<button class="scene" aria-label="Hold to blend">
+  <svg viewBox="0 0 320 220">
+    <g class="j">
+      <path class="fp" opacity=".75" d="M112 30h96l-12 104h-72z" />
+      <path class="l fa" d="M116 62q22 14 44 0t44 0l-9 72h-70z" />
+      <g class="f">
+        <circle class="fa" cx="140" cy="112" r="15" />
+        <circle class="fb" cx="172" cy="116" r="14" />
+        <path class="fi" d="M150 76h20v20h-20z" />
+        <circle class="fa" cx="184" cy="84" r="11" />
+        <circle class="fb" cx="134" cy="80" r="11" />
+      </g>
+      <rect class="fi" x="106" y="18" width="108" height="14" rx="6" />
+      <path class="fi" d="m150 130 10-8 10 8-10 4z" />
+    </g>
+    <path class="fi" d="M118 138h84l14 56H104z" />
+    <circle class="b2 fp" cx="160" cy="170" r="10" />
+  </svg>
+</button>
+<script>
+el => {
+  const b = q(el, 'button');
+  let v = 0,
+    on = 0;
+  const s = k => {
+    if (k && v >= 1) v = 0;
+    on = k;
+    b.classList.toggle('on', k);
+  };
+  b.onpointerdown = () => s(true);
+  b.onpointerup = b.onpointerleave = b.onkeyup = () => s(false);
+  b.onkeydown = e => {
+    if (e.key === ' ' && !on) s(true);
+  };
+  loop(
+    el,
+    dt => {
+      if (on) v = Math.min(1, v + dt * 0.6);
+      b.style.setProperty('--v', v);
+    },
+    1,
+  );
+}
+</script>

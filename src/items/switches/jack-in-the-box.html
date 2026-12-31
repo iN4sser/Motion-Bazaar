@@ -1,0 +1,65 @@
+<!--
+name: Jack in the Box
+arabic: علبة المفاجآت
+how: tap
+-->
+<style>
+.j {
+  transform: translateY(96px);
+}
+.on .j {
+  transform: none;
+}
+.l {
+  transform-origin: 102px 126px;
+  transition: 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.on .l {
+  transform: rotate(-112deg);
+}
+.h {
+  transform-origin: 50% 100%;
+}
+.on .h {
+  animation: w 0.5s 0.3s 4 alternate ease-in-out;
+}
+@keyframes w {
+  to {
+    transform: rotate(7deg);
+  }
+}
+.k {
+  transform-origin: 0 50%;
+}
+.on .k {
+  transform: rotate(360deg);
+}
+svg {
+  clip-path: inset(0);
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Jack in the box">
+  <svg viewBox="0 0 320 220">
+    <clipPath id="c"><path d="M0 0h320v132H0z" /></clipPath>
+    <g clip-path="url(#c)">
+      <g class="j mv">
+        <path stroke-width="6" d="M146 134l28-10-28-10 28-10-28-10 28-10" />
+        <g class="h mv">
+          <circle class="fb" cx="160" cy="62" r="26" />
+          <path class="fa" d="M134 52 160 8l26 44z" />
+          <circle class="fp" cx="160" cy="9" r="8" />
+          <circle class="fi" cx="151" cy="62" r="3.5" />
+          <circle class="fi" cx="169" cy="62" r="3.5" />
+          <path d="M150 72q10 9 20 0" />
+        </g>
+      </g>
+    </g>
+    <rect class="l fi" x="98" y="122" width="124" height="12" rx="4" />
+    <rect class="fa" x="102" y="132" width="116" height="66" rx="6" />
+    <path class="fp" d="m160 144 6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" />
+    <path class="k mv" stroke-width="6" d="M218 168h22v-14" />
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

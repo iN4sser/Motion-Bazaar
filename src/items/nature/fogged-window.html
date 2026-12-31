@@ -1,0 +1,86 @@
+<!--
+name: Foggy Window
+arabic: نافذة ضبابية
+how: drag
+-->
+<style>
+canvas {
+  cursor: grab;
+}
+.v {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border: 12px solid var(--i);
+}
+.f::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  margin-left: -4px;
+  background: var(--i);
+}
+</style>
+<svg class="v" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice">
+  <path fill="#7cc6f2" stroke="none" d="M0 0h320v220H0z" />
+  <circle class="fb" cx="240" cy="60" r="26" />
+  <path fill="#2f8f4e" stroke="none" d="M-40 170q80-60 180-10t220-20v90H-40z" />
+  <path class="fa" d="M70 110l34-26 34 26v46H70z" />
+  <path class="fp" d="M94 124h20v32H94z" />
+</svg>
+<canvas></canvas>
+<i class="f"></i>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c);
+  x.fillStyle = '#e4eef4';
+  x.fillRect(0, 0, x.w, x.h);
+  let l;
+  const wipe = (a, b) => {
+    x.globalCompositeOperation = 'destination-out';
+    x.lineWidth = 34;
+    x.beginPath();
+    x.moveTo(a.x, a.y);
+    x.lineTo(b.x, b.y);
+    x.stroke();
+  };
+  [
+    [-96, 70, 40, 62],
+    [-90, 104, 60, 92],
+    [-60, 136, 96, 124],
+    [40, 60, 100, 56],
+  ].forEach(([a, b, d, e]) => wipe({ x: x.w / 2 + a, y: b }, { x: x.w / 2 + d, y: e }));
+  drag(
+    c,
+    p => {
+      wipe(l, p);
+      l = p;
+    },
+    null,
+    p => {
+      l = p;
+      wipe(p, { x: p.x + 1, y: p.y });
+    },
+  );
+  hover(c, () => {});
+  loop(
+    el,
+    dt => {
+      x.globalCompositeOperation = 'source-over';
+      x.fillStyle = `rgba(228,238,244,${dt * 0.12})`;
+      x.fillRect(0, 0, x.w, x.h);
+    },
+    1,
+  );
+}
+</script>

@@ -1,0 +1,100 @@
+<!--
+name: Birthday Candles
+arabic: شموع الميلاد
+how: tap
+-->
+<style>
+button {
+  position: absolute;
+  top: 26px;
+  width: 36px;
+  height: 74px;
+}
+button::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 30px;
+  width: 10px;
+  height: 44px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--p) 0 6px,
+    var(--b) 6px 12px
+  );
+}
+button i {
+  position: absolute;
+  left: 10px;
+  top: 4px;
+  width: 16px;
+  height: 24px;
+  border-radius: 50% 50% 50% 50%/65% 65% 35% 35%;
+  background: var(--b);
+  transform-origin: 50% 100%;
+  animation: f 0.4s infinite alternate;
+  transition: scale 0.2s;
+}
+@keyframes f {
+  to {
+    transform: scale(0.85, 1.12) skewX(5deg);
+  }
+}
+.off i {
+  scale: 0;
+}
+button::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--i);
+  opacity: 0;
+}
+.off::after {
+  animation: s 0.9s;
+}
+@keyframes s {
+  0% {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-30px) scale(4);
+  }
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220">
+    <rect class="fa" x="60" y="98" width="200" height="98" rx="14" />
+    <path
+      class="fp"
+      d="M60 112q0-14 14-14h172q14 0 14 14v14q-14 18-28 0-14 22-29 0-14 14-28 0-14 24-29 0-14 14-29 0-14 20-29 0-14 14-28 0z"
+    />
+    <path class="fi" d="M44 196h232v8H44z" />
+  </svg>
+</div>
+<script>
+el => {
+  const s = q(el, '.scene');
+  s.insertAdjacentHTML(
+    'beforeend',
+    rep(5, i => `<button aria-label="Candle ${i + 1}" style="left:${68 + i * 37}px"><i></i></button>`),
+  );
+  const B = qa(s, 'button');
+  B.forEach(
+    b =>
+      (b.onclick = () => {
+        b.classList.toggle('off');
+        if (B.every(x => x.classList.contains('off'))) {
+          burst(s, 160, 70, { n: 30, far: 120 });
+          setTimeout(() => B.forEach(x => x.classList.remove('off')), 1500);
+        }
+      }),
+  );
+}
+</script>

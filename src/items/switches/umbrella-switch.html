@@ -1,0 +1,72 @@
+<!--
+name: Umbrella
+arabic: مظلة
+how: tap
+-->
+<style>
+.u {
+  transform-origin: 50% 50%;
+  transform: scale(0.16, 1.15);
+}
+.on .u {
+  transform: none;
+}
+.r path {
+  stroke: #3d9fe0;
+  animation: r 0.7s linear infinite;
+  opacity: 0.9;
+}
+.r path:nth-child(2n) {
+  animation-delay: -0.35s;
+}
+@keyframes r {
+  from {
+    transform: translateY(-60px);
+  }
+  to {
+    transform: translateY(210px);
+  }
+}
+.r {
+  clip-path: inset(0);
+}
+.on .r {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 45%,
+    84% 45%,
+    84% 100%,
+    100% 100%,
+    100% 100%,
+    0 100%,
+    16% 100%,
+    16% 45%,
+    0 45%
+  );
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Umbrella">
+  <svg viewBox="0 0 320 220">
+    <g class="r" stroke-width="3">
+      <path d="M30 0v18" />
+      <path d="M75 20v18" />
+      <path d="M120 0v18" />
+      <path d="M165 30v18" />
+      <path d="M210 8v18" />
+      <path d="M255 30v18" />
+      <path d="M295 0v18" />
+    </g>
+    <path d="M160 60v112a14 14 0 0 1-28 0" stroke-width="6" />
+    <g class="u mv">
+      <path
+        class="fa"
+        d="M70 120a90 80 0 0 1 180 0q-15-14-30 0-15-14-30 0-15-14-30 0-15-14-30 0-15-14-30 0-15-14-30 0Z"
+      />
+      <path stroke="var(--p)" d="M130 120q0-60 30-80 30 20 30 80" />
+    </g>
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

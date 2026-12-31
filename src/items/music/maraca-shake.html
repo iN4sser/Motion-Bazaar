@@ -1,0 +1,88 @@
+<!--
+name: Maracas
+arabic: ماراكاس
+how: drag
+-->
+<style>
+canvas {
+  cursor: grab;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p');
+  let X = x.w / 2,
+    y = 130,
+    tx = X,
+    ty = y,
+    v = 0,
+    L = [],
+    s = 0;
+  drag(c, p => {
+    tx = clamp(p.x, 40, x.w - 40);
+    ty = clamp(p.y + 30, 90, 190);
+    const d = Math.sign(p.mx);
+    if (d && d !== s) {
+      s = d;
+      tone(5200, 0.06, 'square', 0.035);
+      tone(6900, 0.05, 'sawtooth', 0.025);
+      for (let i = 0; i < 3; i++) L.push({ x: X, y: y - 60, a: 0, d: rnd(-2.6, -0.5) });
+    }
+  });
+  loop(
+    el,
+    (dt, t) => {
+      const o = X;
+      X += (tx - X) * 0.35;
+      y += (ty - y) * 0.3;
+      v += (clamp((X - o) * 0.06, -0.8, 0.8) - v) * 0.3;
+      x.clearRect(0, 0, x.w, x.h);
+      L = L.filter(l => {
+        l.a += dt;
+        x.strokeStyle = I;
+        x.lineWidth = 4;
+        x.globalAlpha = clamp(1 - l.a * 2);
+        x.beginPath();
+        const r = 50 + l.a * 90;
+        x.moveTo(l.x + Math.cos(l.d) * r, l.y + Math.sin(l.d) * r);
+        x.lineTo(l.x + Math.cos(l.d) * (r + 12), l.y + Math.sin(l.d) * (r + 12));
+        x.stroke();
+        return l.a < 0.5;
+      });
+      x.globalAlpha = 1;
+      for (const [d, r, k] of [
+        [-30, -0.3, Y],
+        [30, 0.3, A],
+      ]) {
+        x.save();
+        x.translate(X + d * 0.4, y + 30);
+        x.rotate(r + v);
+        x.strokeStyle = I;
+        x.lineWidth = 11;
+        x.beginPath();
+        x.moveTo(0, 20);
+        x.lineTo(0, -60);
+        x.stroke();
+        x.fillStyle = k;
+        x.beginPath();
+        x.ellipse(0, -90, 29, 37, 0, 0, 7);
+        x.fill();
+        x.strokeStyle = P;
+        x.lineWidth = 5;
+        x.beginPath();
+        x.moveTo(-28, -88);
+        for (let i = 1; i < 7; i++) x.lineTo(-28 + i * 9.3, -88 + (i % 2 ? -10 : 0));
+        x.stroke();
+        x.restore();
+      }
+    },
+    1,
+  );
+}
+</script>

@@ -1,0 +1,133 @@
+<!--
+name: Morse Key
+arabic: مفتاح مورس
+how: hold
+-->
+<style>
+.k {
+  position: absolute;
+  left: 60px;
+  bottom: 28px;
+  width: 200px;
+  height: 64px;
+}
+.a {
+  transform-origin: 150px 26px;
+  transition: 0.06s;
+}
+.d .a {
+  transform: rotate(-7deg);
+}
+.t {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20px;
+  text-align: center;
+  font-size: 44px;
+  font-weight: 700;
+  height: 54px;
+  line-height: 54px;
+}
+.c {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 80px;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  height: 12px;
+}
+.c i {
+  height: 12px;
+  width: 12px;
+  border-radius: 6px;
+  background: var(--a);
+}
+.c .l {
+  width: 34px;
+}
+button.scene {
+  cursor: pointer;
+}
+</style>
+<button class="scene" aria-label="Morse key, hold for a dash">
+  <div class="t">SOS</div>
+  <div class="c"></div>
+  <svg viewBox="0 0 320 220">
+    <rect class="fi" x="60" y="184" width="200" height="14" rx="7" />
+    <path class="fi" d="M200 150h16v36h-16zM112 172h14v14h-14z" />
+    <g class="a">
+      <rect class="fa" x="90" y="146" width="150" height="11" rx="5" />
+      <rect class="fb" x="82" y="126" width="52" height="20" rx="10" />
+    </g>
+  </svg>
+</button>
+<script>
+el => {
+  const M = {
+      '.-': 'A',
+      '-...': 'B',
+      '-.-.': 'C',
+      '-..': 'D',
+      '.': 'E',
+      '..-.': 'F',
+      '--.': 'G',
+      '....': 'H',
+      '..': 'I',
+      '.---': 'J',
+      '-.-': 'K',
+      '.-..': 'L',
+      '--': 'M',
+      '-.': 'N',
+      '---': 'O',
+      '.--.': 'P',
+      '--.-': 'Q',
+      '.-.': 'R',
+      '...': 'S',
+      '-': 'T',
+      '..-': 'U',
+      '...-': 'V',
+      '.--': 'W',
+      '-..-': 'X',
+      '-.--': 'Y',
+      '--..': 'Z',
+    },
+    b = q(el, 'button'),
+    t = q(el, '.t'),
+    c = q(el, '.c');
+  let s = '',
+    w = '',
+    t0 = 0,
+    id;
+  q(el, '.a').style.transformOrigin = '208px 152px';
+  const down = () => {
+      if (t0) return;
+      clearTimeout(id);
+      t0 = performance.now();
+      b.classList.add('d');
+      tone(600, 0.12);
+    },
+    up = () => {
+      if (!t0) return;
+      const l = performance.now() - t0 > 190;
+      t0 = 0;
+      b.classList.remove('d');
+      s += l ? '-' : '.';
+      c.insertAdjacentHTML('beforeend', `<i class="${l ? 'l' : ''}"></i>`);
+      id = setTimeout(() => {
+        w = (w.length > 7 ? '' : w) + (M[s] ?? '?');
+        t.textContent = w;
+        s = '';
+        c.innerHTML = '';
+      }, 750);
+    };
+  b.onpointerdown = down;
+  b.onpointerup = b.onpointerleave = up;
+  b.onkeydown = e => {
+    if (e.key === ' ' && !e.repeat) down();
+  };
+  b.onkeyup = up;
+}
+</script>

@@ -1,0 +1,72 @@
+<!--
+name: Pick Your Seats
+arabic: اختر مقعدك
+how: tap
+-->
+<style>
+.g {
+  display: grid;
+  gap: 7px;
+}
+.w {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+}
+button {
+  width: 28px;
+  height: 27px;
+  border-radius: 9px 9px 5px 5px;
+  background: var(--a);
+  transition: 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.on {
+  background: var(--b);
+  transform: translateY(-3px) scale(1.1);
+}
+button:disabled {
+  background: var(--l);
+  cursor: default;
+}
+.s {
+  width: 200px;
+  height: 10px;
+  border-radius: 50%/100% 100% 0 0;
+  background: var(--i);
+  margin: 0 auto 12px;
+}
+p {
+  text-align: center;
+  font-weight: 700;
+  margin-top: 10px;
+  height: 20px;
+}
+</style>
+<div>
+  <i class="s"></i>
+  <div class="g"></div>
+  <p></p>
+</div>
+<script>
+el => {
+  const T = new Set(['A3', 'B2', 'B6', 'C5', 'D1', 'D2']),
+    S = new Set(['C3', 'C4']);
+  q(el, '.g').innerHTML = [6, 7, 8, 7]
+    .map(
+      (n, r) =>
+        `<div class="w">${rep(n, i => {
+          const k = 'ABCD'[r] + (i + 1);
+          return `<button aria-label="Seat ${k}" ${T.has(k) ? 'disabled' : ''} class="${S.has(k) ? 'on' : ''}" aria-pressed="${S.has(k)}" data-k="${k}"></button>`;
+        })}</div>`,
+    )
+    .join('');
+  const say = () => (q(el, 'p').textContent = [...S].sort().join(', ') || 'No seats yet');
+  say();
+  qa(el, 'button:not(:disabled)').forEach(b =>
+    flip(b, on => {
+      on ? S.add(b.dataset.k) : S.delete(b.dataset.k);
+      say();
+    }),
+  );
+}
+</script>

@@ -1,0 +1,94 @@
+<!--
+name: Tic Tac Toe
+arabic: إكس أو
+how: tap
+-->
+<style>
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  gap: 5px;
+}
+button {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--p);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+}
+button b {
+  animation: p 0.3s;
+}
+.o {
+  color: var(--a);
+}
+.w {
+  background: var(--b);
+}
+@keyframes p {
+  from {
+    transform: scale(0) rotate(-90deg);
+  }
+}
+</style>
+<div class="g"></div>
+<script>
+el => {
+  const g = q(el, '.g'),
+    L = [
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
+      [0, 4, 8],
+      [2, 4, 6],
+    ];
+  g.innerHTML = rep(9, i => `<button aria-label="Square ${i + 1}"></button>`);
+  const B = qa(g, 'button');
+  let S = Array(9).fill(''),
+    over = 0;
+  const win = m => L.find(l => l.every(i => S[i] === m));
+  const put = (i, m) => {
+    S[i] = m;
+    B[i].innerHTML = `<b class="${m === 'O' ? 'o' : ''}">${m}</b>`;
+    const w = win(m);
+    if (w) w.forEach(k => B[k].classList.add('w'));
+    over = w || S.every(Boolean);
+  };
+  B.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (over) {
+          S = Array(9).fill('');
+          over = 0;
+          B.forEach(x => {
+            x.innerHTML = '';
+            x.className = '';
+          });
+          return;
+        }
+        if (S[i]) return;
+        put(i, 'X');
+        if (over) return;
+        const free = S.flatMap((x, k) => (x ? [] : [k])),
+          try1 = m =>
+            free.find(k => {
+              S[k] = m;
+              const w = win(m);
+              S[k] = '';
+              return w;
+            });
+        const k = try1('O') ?? try1('X') ?? (S[4] ? free[(Math.random() * free.length) | 0] : 4);
+        over = 1;
+        setTimeout(() => {
+          over = 0;
+          put(k, 'O');
+        }, 320);
+      }),
+  );
+}
+</script>

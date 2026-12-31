@@ -1,0 +1,81 @@
+<!--
+name: Salt Shaker
+arabic: رشّ الملح
+how: drag
+-->
+<style>
+canvas {
+  cursor: grab;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    W = x.w,
+    H = x.h;
+  let X = W / 2,
+    y = 56,
+    tx = X,
+    ty = y,
+    F = [],
+    G = new Float32Array(Math.ceil(W / 4)),
+    l = 0;
+  drag(c, p => {
+    tx = p.x;
+    ty = clamp(p.y, 30, 130);
+    l += Math.abs(p.my) + Math.abs(p.mx) * 0.5;
+  });
+  loop(
+    el,
+    dt => {
+      X += (tx - X) * 0.3;
+      y += (ty - y) * 0.3;
+      while (l > 5) {
+        l -= 5;
+        F.push({ x: X + rnd(-14, 14), y: y + 40, v: rnd(20, 90), u: rnd(-20, 20) });
+      }
+      F = F.filter(f => {
+        f.v += 500 * dt;
+        f.y += f.v * dt;
+        f.x += f.u * dt;
+        const k = clamp((f.x / 4) | 0, 1, G.length - 2);
+        if (f.y > H - 18 - G[k]) {
+          const n = G[k - 1] < G[k] ? k - 1 : G[k + 1] < G[k] ? k + 1 : k;
+          G[n] = Math.min(60, G[n] + 1.4);
+          return 0;
+        }
+        return 1;
+      });
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = A;
+      x.fillRect(0, H - 18, W, 18);
+      x.fillStyle = P;
+      G.forEach((h, i) => h && x.fillRect(i * 4, H - 18 - h, 4.5, h));
+      F.forEach(f => x.fillRect(f.x, f.y, 4, 4));
+      x.save();
+      x.translate(X, y);
+      x.rotate(3.1416 + clamp((tx - X) * 0.02, -0.5, 0.5));
+      x.fillStyle = I;
+      x.beginPath();
+      x.roundRect(-20, -40, 40, 18, [16, 16, 0, 0]);
+      x.fill();
+      x.fillStyle = P;
+      x.beginPath();
+      x.moveTo(-20, -22);
+      x.lineTo(20, -22);
+      x.lineTo(26, 40);
+      x.lineTo(-26, 40);
+      x.fill();
+      x.fillStyle = A;
+      x.fillRect(-23, 6, 46, 14);
+      x.restore();
+    },
+    1,
+  );
+}
+</script>

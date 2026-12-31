@@ -1,0 +1,91 @@
+<!--
+name: Mine Field
+arabic: حقل الألغام
+how: tap
+-->
+<style>
+.g {
+  display: grid;
+  grid-template-columns: repeat(7, 32px);
+  gap: 4px;
+}
+button {
+  height: 32px;
+  border-radius: 8px;
+  background: var(--a);
+  font-weight: 700;
+  font-size: 16px;
+}
+.o {
+  background: var(--p);
+}
+.x {
+  background: var(--i);
+  position: relative;
+}
+.x::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--b);
+}
+.won button:not(.o) {
+  background: var(--b);
+}
+</style>
+<div class="g"></div>
+<script>
+el => {
+  const g = q(el, '.g');
+  let M, done;
+  const near = i => {
+    const r = [];
+    for (let y = -1; y < 2; y++)
+      for (let x = -1; x < 2; x++) {
+        const X = (i % 7) + x,
+          Y = ((i / 7) | 0) + y;
+        if ((x || y) && X >= 0 && X < 7 && Y >= 0 && Y < 5) r.push(Y * 7 + X);
+      }
+    return r;
+  };
+  const set = () => {
+    done = 0;
+    M = null;
+    g.className = 'g';
+    g.innerHTML = rep(35, i => `<button aria-label="Tile ${i + 1}"></button>`);
+    qa(g, 'button').forEach((b, i) => (b.onclick = () => dig(i)));
+  };
+  const dig = i => {
+    if (done) return set();
+    if (!M) {
+      const ok = [i, ...near(i)];
+      M = new Set();
+      while (M.size < 6) {
+        const k = (Math.random() * 35) | 0;
+        if (!ok.includes(k)) M.add(k);
+      }
+    }
+    if (M.has(i)) {
+      done = 1;
+      M.forEach(k => (g.children[k].className = 'x'));
+      return;
+    }
+    const go = [i];
+    while (go.length) {
+      const k = go.pop(),
+        b = g.children[k];
+      if (b.className) continue;
+      b.className = 'o';
+      const c = near(k).filter(z => M.has(z)).length;
+      if (c) b.textContent = c;
+      else go.push(...near(k));
+    }
+    if (qa(g, '.o').length === 29) {
+      done = 1;
+      g.classList.add('won');
+    }
+  };
+  set();
+}
+</script>

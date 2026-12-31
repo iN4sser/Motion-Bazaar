@@ -1,0 +1,70 @@
+<!--
+name: Odd One Out
+arabic: أوجد المختلف
+how: tap
+-->
+<style>
+.g {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  gap: 6px;
+  width: 176px;
+}
+button {
+  aspect-ratio: 1;
+  border-radius: 24%;
+  background: var(--a);
+  transition: scale 0.1s;
+}
+button:active {
+  scale: 0.9;
+}
+p {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  font-size: 22px;
+  font-weight: 700;
+}
+.bad {
+  animation: s 0.3s;
+}
+@keyframes s {
+  25% {
+    transform: translateX(-7px);
+  }
+  75% {
+    transform: translateX(7px);
+  }
+}
+</style>
+<p></p>
+<div class="g"></div>
+<script>
+el => {
+  const g = q(el, '.g');
+  let l = 1;
+  const set = () => {
+    const n = Math.min(5, 1 + Math.ceil((l + 1) / 2)),
+      k = (Math.random() * n * n) | 0;
+    g.style.setProperty('--n', n);
+    g.innerHTML = rep(n * n, i => `<button aria-label="Tile ${i + 1}"></button>`);
+    g.children[k].style.background = `color-mix(in oklab,var(--a),var(--p) ${Math.max(9, 38 - l * 2.5)}%)`;
+    q(el, 'p').textContent = l;
+    [...g.children].forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          if (i === k) l++;
+          else {
+            l = Math.max(1, l - 1);
+            g.classList.remove('bad');
+            void g.offsetWidth;
+            g.classList.add('bad');
+          }
+          set();
+        }),
+    );
+  };
+  set();
+}
+</script>

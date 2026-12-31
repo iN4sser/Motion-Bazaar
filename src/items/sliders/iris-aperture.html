@@ -1,0 +1,45 @@
+<!--
+name: Lens Aperture
+arabic: فتحة العدسة
+how: drag
+-->
+<style>
+p {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220">
+    <circle class="fi" cx="160" cy="108" r="94" />
+    <circle class="fb" cx="160" cy="108" r="78" />
+    <clipPath id="c"><circle cx="160" cy="108" r="78" /></clipPath>
+    <g class="b" clip-path="url(#c)" stroke="var(--p)" stroke-width="2.5"></g>
+  </svg>
+  <p></p>
+</div>
+<script>
+el => {
+  const g = q(el, '.b');
+  g.innerHTML = rep(7, () => '<path fill="var(--a)"/>');
+  slide(
+    q(el, '.scene'),
+    v => {
+      const r = 6 + v * 66,
+        P = (i, R, o = 0) => {
+          const a = (i / 7) * 6.283 + o + v;
+          return `${160 + Math.cos(a) * R},${108 + Math.sin(a) * R}`;
+        };
+      [...g.children].forEach((n, i) =>
+        n.setAttribute('d', `M${P(i, r)}L${P(i + 1, r)}L${P(i + 1.9, 190)}L${P(i + 0.6, 190)}Z`),
+      );
+      q(el, 'p').textContent = 'f/' + [22, 16, 11, 8, 5.6, 4, 2.8, 2][Math.round(v * 7)];
+    },
+    0.45,
+    { label: 'Aperture' },
+  );
+}
+</script>

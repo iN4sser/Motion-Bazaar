@@ -1,0 +1,46 @@
+<!--
+name: Toaster
+arabic: محمصة
+how: tap
+-->
+<style>
+.t {
+  transform: translateY(-58px);
+}
+.on .t {
+  transform: none;
+  transition: 0.25s;
+}
+.k {
+  transform: translateY(-34px);
+}
+.on .k {
+  transform: none;
+  transition: 0.2s;
+}
+.s {
+  opacity: 0;
+  transition: 0.4s;
+}
+.on .s {
+  opacity: 1;
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Toaster">
+  <svg viewBox="0 0 320 220">
+    <g class="t mv">
+      <path
+        class="fb"
+        d="M116 96q-14-24 10-26h26q22 2 10 26v60h-46zM172 96q-14-24 10-26h26q22 2 10 26v60h-46z"
+      />
+    </g>
+    <rect class="fa" x="84" y="94" width="156" height="90" rx="22" />
+    <path class="fi" d="M96 184h22v10H96zM206 184h22v10h-22z" />
+    <path stroke="var(--p)" stroke-width="5" d="M222 116v46" />
+    <rect class="k mv fp" x="210" y="146" width="24" height="12" rx="6" />
+    <g class="s" stroke="var(--b)" stroke-width="5"><path d="M108 124h78M108 140h78M108 156h78" /></g>
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

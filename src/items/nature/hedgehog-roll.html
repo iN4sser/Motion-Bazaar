@@ -1,0 +1,94 @@
+<!--
+name: Hedgehog Roll
+arabic: قنفذ متدحرج
+how: tap
+-->
+<style>
+.h {
+  transition: transform 1.1s cubic-bezier(0.4, 0, 0.3, 1);
+}
+.b {
+  transition: 0.25s;
+}
+.r {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.go .r {
+  animation: r 1.1s cubic-bezier(0.4, 0, 0.3, 1);
+}
+@keyframes r {
+  to {
+    transform: rotate(720deg);
+  }
+}
+.f {
+  transition: 0.2s 0.9s;
+}
+.go .f {
+  opacity: 0;
+  transition: 0.15s;
+}
+.ball {
+  opacity: 0;
+  transition: 0.1s 1s;
+}
+.go .ball {
+  opacity: 1;
+  transition: 0.1s;
+}
+.go .body {
+  opacity: 0;
+  transition: 0.1s;
+}
+.body {
+  transition: 0.1s 1s;
+}
+</style>
+<button class="scene" aria-label="Roll">
+  <svg viewBox="0 0 320 220">
+    <path stroke-width="8" d="M20 186h280" />
+    <g class="h">
+      <g class="ball r">
+        <circle class="fa" cx="90" cy="142" r="36" />
+        <path
+          stroke="var(--a)"
+          stroke-width="7"
+          d="M90 98v88M46 142h88M59 111l62 62M121 111l-62 62M73 101l34 82M107 101l-34 82"
+        />
+        <path stroke="var(--p)" stroke-width="3" d="M90 142a8 8 0 0 1 10 8 16 16 0 0 1-28-6" />
+      </g>
+      <g class="body">
+        <path
+          class="fa"
+          d="m42 172 2-12-12-2 14-10-8-12 16-2-2-14 14 4 4-14 12 9 10-12 6 14 14-5 2 15 14 1-5 13 9 10z"
+        />
+        <g class="f">
+          <path class="fb" d="M96 136q28-6 46 28 4 10-8 10H60q-10-18 36-38z" />
+          <circle class="fi" cx="141" cy="164" r="6" />
+          <circle class="fi" cx="114" cy="153" r="4" />
+          <path stroke-width="6" d="M74 176v8M120 176v8" />
+        </g>
+      </g>
+    </g>
+  </svg>
+</button>
+<script>
+el => {
+  const b = q(el, 'button'),
+    h = q(el, '.h');
+  let s = 0,
+    busy;
+  b.onclick = () => {
+    if (busy) return;
+    busy = 1;
+    s = !s;
+    b.classList.add('go');
+    h.style.transform = s ? 'translateX(136px)' : 'none';
+    setTimeout(() => {
+      b.classList.remove('go');
+      busy = 0;
+    }, 1150);
+  };
+}
+</script>

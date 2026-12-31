@@ -1,0 +1,91 @@
+<!--
+name: Whack a Mole
+arabic: اضرب الخلد
+how: tap
+-->
+<style>
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 84px);
+  gap: 6px 10px;
+}
+button {
+  height: 78px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 0 0 42px 42px/0 0 18px 18px;
+}
+button::before {
+  content: "";
+  position: absolute;
+  inset: 52px 0 0;
+  border-radius: 50%;
+  background: var(--i);
+}
+svg {
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  width: 60px;
+  height: 64px;
+  transform: translateY(70px);
+  transition: 0.18s;
+}
+.up svg {
+  transform: none;
+}
+.hit svg {
+  transform: translateY(20px) scale(1.2, 0.6);
+}
+button::after {
+  content: "";
+  position: absolute;
+  inset: 66px -6px -8px;
+  background: var(--g);
+}
+p {
+  position: absolute;
+  right: 16px;
+  top: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+</style>
+<div class="g"></div>
+<p>0</p>
+<script>
+el => {
+  const g = q(el, '.g');
+  g.innerHTML = rep(
+    6,
+    i =>
+      `<button aria-label="Hole ${i + 1}"><svg viewBox="0 0 60 64"><path class="fa" d="M4 70V32a26 28 0 0 1 52 0v38z"/><circle class="fi" cx="21" cy="28" r="4"/><circle class="fi" cx="39" cy="28" r="4"/><ellipse class="fb" cx="30" cy="38" rx="7" ry="5"/></svg></button>`,
+  );
+  const B = qa(g, 'button');
+  let n = 0,
+    w = 0,
+    k = 1;
+  B.forEach(
+    b =>
+      (b.onclick = () => {
+        if (!b.classList.contains('up') || b.classList.contains('hit')) return;
+        b.classList.add('hit');
+        q(el, 'p').textContent = ++n;
+        w = 0.25;
+      }),
+  );
+  B[1].classList.add('up');
+  loop(
+    el,
+    dt => {
+      w += dt * -1;
+      if (w > 0) return;
+      B[k].classList.remove('up', 'hit');
+      k = (k + 1 + ((Math.random() * 5) | 0)) % 6;
+      B[k].classList.add('up');
+      w = 1.1;
+    },
+    1,
+  );
+}
+</script>

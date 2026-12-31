@@ -1,0 +1,73 @@
+<!--
+name: Pocket Piano
+arabic: بيانو الجيب
+how: tap
+-->
+<style>
+.k {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  padding: 14px 12px 12px;
+  background: var(--a);
+  border-radius: 16px;
+}
+.w {
+  width: 34px;
+  height: 130px;
+  border-radius: 4px 4px 9px 9px;
+  background: var(--p);
+  transition: 0.08s;
+  box-shadow: inset 0 -6px 0 var(--l);
+}
+.b {
+  position: absolute;
+  top: 14px;
+  width: 22px;
+  height: 78px;
+  background: var(--i);
+  border-radius: 0 0 7px 7px;
+  transition: 0.08s;
+}
+.d {
+  transform: translateY(4px);
+  background: var(--b);
+  box-shadow: none;
+}
+</style>
+<div class="k"></div>
+<script>
+el => {
+  const k = q(el, '.k'),
+    W = [0, 2, 4, 5, 7, 9, 11],
+    B = [
+      [1, 0],
+      [3, 1],
+      [6, 3],
+      [8, 4],
+      [10, 5],
+    ];
+  k.innerHTML =
+    W.map(n => `<button class="w" data-n="${n}" aria-label="Key ${n + 1}"></button>`).join('') +
+    B.map(
+      ([n, i]) =>
+        `<button class="b" data-n="${n}" aria-label="Key ${n + 1}" style="left:${12 + i * 37 + 24}px"></button>`,
+    ).join('');
+  qa(k, 'button').forEach(b => {
+    const on = () => {
+        tone(262 * 2 ** (b.dataset.n / 12), 0.9, 'triangle');
+        b.classList.add('d');
+      },
+      off = () => b.classList.remove('d');
+    b.onpointerdown = e => {
+      b.releasePointerCapture?.(e.pointerId);
+      on();
+    };
+    b.onpointerenter = e => e.buttons && on();
+    b.onpointerup = b.onpointerleave = b.onkeyup = off;
+    b.onkeydown = e => {
+      if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) on();
+    };
+  });
+}
+</script>

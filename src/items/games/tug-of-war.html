@@ -1,0 +1,79 @@
+<!--
+name: Tug of War
+arabic: شد الحبل
+how: tap
+-->
+<style>
+.r {
+  position: absolute;
+  left: -60px;
+  width: 440px;
+  height: 80px;
+  top: 42px;
+  transform: translateX(var(--x));
+  transition: 0.12s;
+}
+button {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  translate: -50%;
+}
+.m {
+  position: absolute;
+  left: 159px;
+  top: 30px;
+  height: 92px;
+  border-left: 3px dashed var(--i);
+}
+</style>
+<div class="scene">
+  <i class="m"></i>
+  <svg class="r" viewBox="0 0 440 80">
+    <path stroke-width="6" stroke="var(--b)" d="M60 42h320" />
+    <path class="fa" d="M220 42l-12 24h24z" />
+    <g class="fa">
+      <circle cx="106" cy="16" r="12" />
+      <path d="m92 30 22 2 4 22 16 24h-16L100 58 80 78H66l22-28z" />
+    </g>
+    <path stroke="var(--a)" stroke-width="7" d="m106 36 24 6" />
+    <g class="fi">
+      <circle cx="334" cy="16" r="12" />
+      <path d="m348 30-22 2-4 22-16 24h16l18-20 20 20h14l-22-28z" />
+    </g>
+    <path stroke-width="7" d="m334 36-24 6" />
+  </svg>
+  <button class="btn">Pull!</button>
+</div>
+<script>
+el => {
+  let v = 0,
+    over = 0;
+  const b = q(el, 'button'),
+    set = () => el.style.setProperty('--x', v + 'px');
+  set();
+  b.onclick = () => {
+    if (over) {
+      over = v = 0;
+      b.textContent = 'Pull!';
+      return set();
+    }
+    v -= 11;
+    set();
+  };
+  loop(
+    el,
+    dt => {
+      if (over || (!v && !over && b.textContent !== 'Pull!')) return;
+      if (v !== 0) v += 26 * dt * (v < 0 ? 1 : 1);
+      if (v < -78) {
+        over = 1;
+        b.textContent = 'You win. Again?';
+      }
+      if (v > 0) v = 0;
+      set();
+    },
+    1,
+  );
+}
+</script>

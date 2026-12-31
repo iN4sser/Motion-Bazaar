@@ -1,0 +1,87 @@
+<!--
+name: Caterpillar
+arabic: يرقة
+how: hover
+-->
+<style>
+canvas {
+  cursor: none;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    W = x.w,
+    H = x.h,
+    S = Array.from({ length: 9 }, (_, i) => ({ x: W / 2 - i * 20, y: H / 2 }));
+  let m = null,
+    n = 9,
+    L = { x: W * 0.75, y: 60 };
+  hover(
+    c,
+    p => (m = p),
+    () => (m = null),
+  );
+  drag(
+    c,
+    p => (m = p),
+    () => (m = null),
+  );
+  loop(el, (dt, t) => {
+    const g = m ?? L,
+      h = S[0],
+      d = Math.hypot(g.x - h.x, g.y - h.y);
+    if (d > 6) {
+      h.x += ((g.x - h.x) / d) * Math.min(d, 110 * dt);
+      h.y += ((g.y - h.y) / d) * Math.min(d, 110 * dt);
+    }
+    for (let i = 1; i < S.length; i++) {
+      const a = S[i - 1],
+        b = S[i],
+        k = Math.hypot(a.x - b.x, a.y - b.y) || 1,
+        z = 15 + Math.sin(t * 9 - i) * 3;
+      b.x = a.x - ((a.x - b.x) / k) * z;
+      b.y = a.y - ((a.y - b.y) / k) * z;
+    }
+    if (Math.hypot(h.x - L.x, h.y - L.y) < 22) {
+      L = { x: rnd(30, W - 30), y: rnd(30, H - 30) };
+      if (S.length < 16) S.push({ ...S.at(-1) });
+    }
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = '#2f8f4e';
+    x.beginPath();
+    x.ellipse(L.x, L.y, 16, 9, -0.6, 0, 7);
+    x.fill();
+    for (let i = S.length - 1; i >= 0; i--) {
+      x.fillStyle = i % 2 ? A : Y;
+      x.beginPath();
+      x.arc(S[i].x, S[i].y, i ? 13 : 16, 0, 7);
+      x.fill();
+    }
+    x.fillStyle = P;
+    x.beginPath();
+    x.arc(h.x - 6, h.y - 3, 5, 0, 7);
+    x.arc(h.x + 6, h.y - 3, 5, 0, 7);
+    x.fill();
+    x.fillStyle = I;
+    x.beginPath();
+    x.arc(h.x - 5, h.y - 3, 2.4, 0, 7);
+    x.arc(h.x + 7, h.y - 3, 2.4, 0, 7);
+    x.fill();
+    x.strokeStyle = I;
+    x.lineWidth = 3;
+    x.beginPath();
+    x.moveTo(h.x - 5, h.y - 14);
+    x.lineTo(h.x - 10, h.y - 25);
+    x.moveTo(h.x + 5, h.y - 14);
+    x.lineTo(h.x + 10, h.y - 25);
+    x.stroke();
+  });
+}
+</script>

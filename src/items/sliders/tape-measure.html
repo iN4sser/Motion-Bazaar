@@ -1,0 +1,55 @@
+<!--
+name: Tape Measure
+arabic: شريط القياس
+how: drag
+-->
+<style>
+.t {
+  position: absolute;
+  left: 104px;
+  top: 120px;
+  height: 30px;
+  width: calc(16px + var(--v) * 180px);
+  background:
+    repeating-linear-gradient(90deg, var(--i) 0 2px, transparent 2px 18px) 0
+      0/100% 12px no-repeat,
+    var(--b);
+  border-right: 7px solid var(--i);
+}
+.b {
+  position: absolute;
+  left: 18px;
+  top: 62px;
+  width: 96px;
+  height: 92px;
+  border-radius: 26px 26px 10px 10px;
+  background: var(--a);
+  display: grid;
+  place-items: center;
+}
+.b b {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--p);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+</style>
+<div class="scene">
+  <i class="t"></i>
+  <i class="b"><b></b></i>
+</div>
+<script>
+el =>
+  slide(
+    q(el, '.scene'),
+    v => {
+      el.style.setProperty('--v', v);
+      q(el, 'b').textContent = Math.round(v * 200) + ' cm';
+    },
+    0.55,
+    { label: 'Length', get: p => (p.x - 120) / 180 },
+  )
+</script>

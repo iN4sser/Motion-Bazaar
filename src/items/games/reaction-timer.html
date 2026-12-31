@@ -1,0 +1,69 @@
+<!--
+name: Reaction Timer
+arabic: سرعة رد الفعل
+how: tap
+-->
+<style>
+button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  font-size: 26px;
+  font-weight: 700;
+  background: var(--b);
+  color: #1c1a22;
+  transition: background 0.1s;
+}
+.w {
+  background: var(--i);
+  color: var(--p);
+}
+.go {
+  background: var(--a);
+  color: var(--p);
+}
+small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+</style>
+<button aria-live="polite">
+  Tap to start
+  <small>Then wait for the color</small>
+</button>
+<script>
+el => {
+  const b = q(el, 'button');
+  let s = 0,
+    t0,
+    id;
+  const say = (k, a, c) => {
+    b.className = k;
+    b.innerHTML = `${a}<small>${c}</small>`;
+  };
+  b.onclick = () => {
+    if (s === 0) {
+      s = 1;
+      say('w', 'Wait…', 'Not yet');
+      id = setTimeout(
+        () => {
+          s = 2;
+          t0 = performance.now();
+          say('go', 'Now!', 'Tap');
+        },
+        rnd(1200, 3200),
+      );
+    } else if (s === 1) {
+      clearTimeout(id);
+      s = 0;
+      say('', 'Too early', 'Tap to try again');
+    } else {
+      s = 0;
+      const m = Math.round(performance.now() - t0);
+      say('', m + ' ms', m < 260 ? 'Fast! Tap to beat it' : 'Tap to try again');
+    }
+  };
+}
+</script>

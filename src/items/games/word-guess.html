@@ -1,0 +1,91 @@
+<!--
+name: Word Guess
+arabic: خمّن الكلمة
+how: tap
+-->
+<style>
+.w {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.w b {
+  width: 36px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--p);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+.w .in {
+  background: var(--b);
+  color: #1c1a22;
+}
+.k {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 296px;
+  justify-content: center;
+}
+button {
+  width: 28px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--i);
+  color: var(--p);
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+p {
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: 6px;
+  color: var(--a);
+  font-size: 18px;
+}
+</style>
+<div>
+  <p></p>
+  <div class="w"></div>
+  <div class="k"></div>
+</div>
+<script>
+el => {
+  const W = ['CAMEL', 'MAPLE', 'PIANO', 'OCEAN', 'LEMON', 'TIGER'];
+  let n = 0;
+  const set = () => {
+    const w = W[n++ % W.length],
+      G = new Set();
+    let life = 6;
+    const k = q(el, '.k'),
+      draw = () => {
+        q(el, '.w').innerHTML = [...w]
+          .map(c => (G.has(c) || !life ? `<b class="${G.has(c) ? 'in' : ''}">${c}</b>` : '<b></b>'))
+          .join('');
+        q(el, 'p').textContent = '●'.repeat(life) + '○'.repeat(6 - life);
+      };
+    k.innerHTML = rep(26, i => `<button>${String.fromCharCode(65 + i)}</button>`);
+    qa(k, 'button').forEach(
+      b =>
+        (b.onclick = () => {
+          b.disabled = true;
+          w.includes(b.textContent) ? G.add(b.textContent) : life--;
+          draw();
+          if (!life || [...w].every(c => G.has(c))) {
+            qa(k, 'button').forEach(x => (x.disabled = true));
+            setTimeout(set, 1500);
+          }
+        }),
+    );
+    draw();
+  };
+  set();
+}
+</script>

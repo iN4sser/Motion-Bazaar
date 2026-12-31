@@ -2,42 +2,50 @@
 
 **English** · [العربية](README.ar.md)
 
-350 small interactive interface pieces: switches, sliders, loaders, physics toys and more. Play with one, change its colors and code, then copy it into your project.
+350 small interactive interface pieces, sold for nothing in a street of 18 little shops. Walk in, play with everything on the shelves, then take the code home.
 
 **[Try it in your browser](https://in4sser.github.io/Motion-Bazaar/)**
 
-[![The Motion Bazaar gallery](pictures/gallery.png)](https://in4sser.github.io/Motion-Bazaar/)
+[![The Motion Bazaar street](pictures/gallery.png)](https://in4sser.github.io/Motion-Bazaar/)
 
-## What's inside
+## The shops
 
-| Group | Items | A few of them |
+| Shop | Pieces | On the shelves |
 | --- | --- | --- |
-| Loaders | 49 | Gear Mesh, Pendulum Row, Coffee Fill, Rocket Launch |
-| Buttons | 32 | Bubble Wrap, Letter Roll, Sticker Peel, Hold to Fill |
-| Switches | 26 | Day and Night, Zipper, Safety Cover, Pull Chain |
-| Text | 26 | Split Flap Board, Shadow Stack, Falling Letters |
-| Icons | 26 | Sun to Moon, Battery Charge, Mail Open |
-| Sliders | 25 | Bendy Slider, Fader Bank, Clock Setter, Jog Wheel |
-| Inputs | 25 | Password Bear, Pattern Lock, Wheel Picker |
-| Backgrounds | 25 | Truchet Tiles, Flow Field, Voronoi Cells |
-| Navigation | 24 | Dock Magnifier, Radial Fan Menu, Bottom Sheet |
-| Physics | 24 | Jelly Blob, Ball Pit, Cloth Curtain, Spinner Toy |
-| Charts | 24 | Radar Shape, Draw Your Curve, Scatter Lasso |
-| Cards | 23 | Swipe Deck, Scratch Card, Hologram Card |
-| Feedback | 21 | Streak Flame, Toast Stack, Mascot Nod |
+| Games | 21 | Four in a Row, Maze Walk, Whack a Mole |
+| Kitchen | 15 | Pizza Builder, Kettle, Birthday Candles |
+| Oasis | 15 | Lantern, Camel Walk, Arabic Coffee |
+| Nature | 16 | Birds on a Wire, Leaf Pile, Bee Garden |
+| Music | 10 | Pocket Piano, Drum Kit, Air Theremin |
+| Switches | 27 | Jack in the Box, Toaster, Bouncing Peg |
+| Sliders | 26 | Giraffe Neck, Accordion Bars, Balloon Altitude |
+| Buttons | 25 | Bubble Wrap, Wax Seal, Squash Button |
+| Forms | 18 | Rotary Dial, Signature Pad, Balance Scale |
+| Wayfinding | 14 | Signpost, Bookshelf Tabs, Cassette Tabs |
+| Waiting Room | 24 | Gear Mesh, Abacus, Bookworm |
+| Print Shop | 24 | Shadow Stack, Highlighter, Blur Focus Reader |
+| Icons | 22 | Sun to Moon, Battery Charge, Cloud Sync |
+| Cards | 19 | Vinyl Sleeve, Scratch Card, Ticket Tear |
+| Numbers | 20 | Radar Shape, Draw Your Curve, Goal Rings |
+| Wallpaper | 23 | Truchet Tiles, Flow Field, Voronoi Cells |
+| Good News | 12 | Streak Flame, Success Stamp, Mascot Nod |
+| Toys | 19 | Eye Followers, Ball Pit, Bead Maze |
 
-## Use a piece
+## Take a piece home
 
-1. Open the gallery and select a name.
-2. Change the accent, background, speed, or the code itself. The preview updates as you type.
-3. Copy it as one of these:
+1. Click a shop on the street, or type in the search box.
+2. Play with the pieces right on the shelves. Click a price tag to put one on the counter.
+3. Change its color, wall and speed, or press **Code** and edit it live.
+4. Copy it as one of these:
    - **HTML**: a complete page that works offline.
    - **React**: one component with no dependencies.
    - **AI prompt**: the working code with instructions, ready to paste into a coding assistant.
 
-![An item open with its code](pictures/item.png)
+![The Kitchen shop](pictures/shop.png)
 
-The gallery is in English and Arabic, follows light and dark mode, and saves favorites in your browser. Press `/` to search.
+![A piece on the counter with its code](pictures/counter.png)
+
+The plus on a price tag drops the piece in your basket, which your browser remembers. Click the sun to turn the street to night. Everything is in English and Arabic, and you can switch motion and sound off.
 
 ## Run it
 
@@ -72,9 +80,10 @@ el => {
 
 - `how` is one of `tap`, `drag`, `hover`, `hold`, `type`, `scroll` or `watch`.
 - The script is optional. It is one function that receives the item's outer element.
-- Use the color variables so the piece works in light and dark: `--a` accent, `--b` second color, `--i` ink, `--p` paper, `--g` ground, `--l` line.
-- Helpers for dragging, springs and frame loops are in [`src/kit.js`](src/kit.js). A copied piece includes only the helpers it uses.
+- Use the color variables so the piece works by day and night: `--a` accent, `--b` second color, `--i` ink, `--p` paper, `--g` ground, `--l` line.
+- For drawings, use `<svg class="scene" viewBox="0 0 320 220">` with the fill classes `fa`, `fb`, `fi` and `fp`.
+- Helpers for dragging, springs, frame loops, repeated markup (`rep`) and sounds (`tone`) are in [`src/kit.js`](src/kit.js). A copied piece includes only the helpers it uses.
 
 ## License
 
-[MIT](LICENSE). The Readex Pro font has its own [Open Font License](site/fonts/OFL.txt).
+[MIT](LICENSE). The Readex Pro and Lalezar fonts have their own Open Font Licenses ([Readex Pro](site/fonts/OFL-ReadexPro.txt), [Lalezar](site/fonts/OFL-Lalezar.txt)).

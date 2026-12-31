@@ -1,0 +1,104 @@
+<!--
+name: Coin Counter
+arabic: عدّاد النقود
+how: tap
+-->
+<style>
+.j {
+  position: absolute;
+  left: 24px;
+  top: 30px;
+  width: 124px;
+  height: 166px;
+  border-radius: 18px 18px 28px 28px;
+  background: var(--p);
+  overflow: hidden;
+  opacity: 0.95;
+}
+.j i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--b);
+  box-shadow: inset 0 0 0 4px #0002;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1c1a22;
+  animation: d 0.45s cubic-bezier(0.5, 0, 0.8, 1.1);
+}
+@keyframes d {
+  from {
+    transform: translateY(-190px);
+  }
+}
+.k {
+  position: absolute;
+  right: 20px;
+  top: 86px;
+  display: grid;
+  grid-template-columns: 62px 62px;
+  gap: 8px;
+}
+.k button {
+  height: 50px;
+  border-radius: 14px;
+  background: var(--a);
+  color: var(--p);
+  font-weight: 700;
+  font-size: 17px;
+}
+.k button:last-child {
+  background: var(--i);
+}
+p {
+  position: absolute;
+  right: 20px;
+  top: 32px;
+  font-size: 34px;
+  font-weight: 700;
+}
+</style>
+<div class="scene">
+  <div class="j"></div>
+  <p>0</p>
+  <div class="k">
+    <button>+1</button>
+    <button>+5</button>
+    <button>+10</button>
+    <button aria-label="Empty the jar">↺</button>
+  </div>
+</div>
+<script>
+el => {
+  const j = q(el, '.j'),
+    p = q(el, 'p');
+  let n = 0,
+    c = 0;
+  const add = v => {
+    n += v;
+    p.textContent = n;
+    const s = v === 1 ? 26 : v === 5 ? 31 : 37,
+      r = (c / 4) | 0;
+    if (r > 4) {
+      j.innerHTML = '';
+      c = 0;
+    }
+    j.insertAdjacentHTML(
+      'beforeend',
+      `<i style="width:${s}px;height:${s}px;left:${3 + (c % 4) * 29 + (((c / 4) | 0) % 2) * 4}px;bottom:${4 + ((c / 4) | 0) * 28}px">${v}</i>`,
+    );
+    c++;
+  };
+  [5, 1, 10].forEach(add);
+  qa(el, 'button').forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (i < 3) return add([1, 5, 10][i]);
+        n = c = 0;
+        p.textContent = 0;
+        j.innerHTML = '';
+      }),
+  );
+}
+</script>

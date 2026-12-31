@@ -1,0 +1,84 @@
+<!--
+name: Honey Dipper
+arabic: ملعقة العسل
+how: drag
+-->
+<style>
+canvas {
+  cursor: grab;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    Y = tint(el, 'b'),
+    A = tint(el, 'a'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    W = x.w,
+    H = x.h;
+  let X = W / 2,
+    y = 60,
+    D = [],
+    pile = 0,
+    tx = X,
+    ty = 60;
+  const mv = p => {
+    tx = p.x;
+    ty = clamp(p.y, 30, 100);
+  };
+  hover(c, mv);
+  drag(c, mv);
+  loop(
+    el,
+    (dt, t) => {
+      X += (tx - X) * 0.15;
+      y += (ty - y) * 0.15;
+      D.unshift(X);
+      if (D.length > 60) D.pop();
+      const g = H - 26;
+      pile = Math.min(1, pile + dt * 0.05);
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = P;
+      x.beginPath();
+      x.ellipse(W / 2, g + 6, 108, 13, 0, 0, 7);
+      x.fill();
+      x.fillStyle = Y;
+      x.beginPath();
+      x.ellipse(W / 2, g + 2, 26 + pile * 60, 5 + pile * 5, 0, 0, 7);
+      x.fill();
+      x.beginPath();
+      for (let i = 0; i <= 30; i++) {
+        const k = i / 30,
+          xx = (D[(k * (D.length - 1)) | 0] ?? X) + Math.sin(k * 14 - t * 9) * k * k * 7;
+        x.lineTo(xx, y + 30 + (g - y - 28) * k);
+      }
+      x.strokeStyle = Y;
+      x.lineWidth = 8;
+      x.stroke();
+      x.strokeStyle = A;
+      x.lineWidth = 9;
+      x.beginPath();
+      x.moveTo(X, y);
+      x.lineTo(X + 34, y - 90);
+      x.stroke();
+      x.fillStyle = Y;
+      x.beginPath();
+      x.ellipse(X, y + 12, 24, 27, 0, 0, 7);
+      x.fill();
+      x.strokeStyle = I;
+      x.lineWidth = 4;
+      for (let i = -2; i < 3; i++) {
+        const w = Math.sqrt(1 - (i / 3) ** 2) * 19;
+        x.beginPath();
+        x.moveTo(X - w, y + 12 + i * 9);
+        x.lineTo(X + w, y + 12 + i * 9);
+        x.stroke();
+      }
+    },
+    1,
+  );
+}
+</script>

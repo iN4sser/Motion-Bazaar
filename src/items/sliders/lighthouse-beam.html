@@ -1,0 +1,46 @@
+<!--
+name: Lighthouse Beam
+arabic: ضوء المنارة
+how: drag
+-->
+<style>
+.scene {
+  background: #15163a;
+}
+.r {
+  transform-origin: 70px 62px;
+  transform: rotate(calc(var(--v) * 44deg - 8deg));
+}
+.s {
+  opacity: 0.12;
+  transition: 0.3s;
+}
+.s.on {
+  opacity: 1;
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220">
+    <path fill="#28549c" stroke="none" d="M0 188q40-10 80 0t80 0 80 0 80 0v32H0z" />
+    <g class="s"><path fill="#fff" stroke="none" d="M242 92h5v28h22q-6-22-22-28z" /><path class="fa" d="M224 124h52l-10 14h-32z" /></g>
+    <g class="s"><path fill="#fff" stroke="none" d="M172 126h5v28h22q-6-22-22-28z" /><path class="fa" d="M154 158h52l-10 14h-32z" /></g>
+    <g class="s"><path fill="#fff" stroke="none" d="M272 32l5-10 5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8z" /></g>
+    <path class="r" fill="#ffe48a" opacity="0.75" stroke="none" d="M70 62 470 10v104z" />
+    <path fill="#fff" stroke="none" d="M54 78h32l10 120H44z" />
+    <path class="fa" d="M51.500 108h37l2 24h-41zM48 156h44l2 24H46z" />
+    <path fill="#0b0b1c" stroke="none" d="M48 72h44v8H48zM52 48q18-26 36 0z" />
+    <rect fill="#ffe48a" stroke="none" x="58" y="48" width="24" height="24" />
+  </svg>
+</div>
+<script>
+el => {
+  const [a, b, c] = qa(el, '.s');
+  slide(q(el, '.scene'), v => {
+    el.style.setProperty('--v', v);
+    const d = v * 44 - 8;
+    c.classList.toggle('on', d < 4);
+    a.classList.toggle('on', d > 8 && d < 26);
+    b.classList.toggle('on', d > 26);
+  }, 0.5, { axis: 'y', label: 'Beam angle', get: p => p.fy });
+}
+</script>

@@ -1,0 +1,109 @@
+<!--
+name: Shell Game
+arabic: لعبة الأكواب
+how: tap
+-->
+<style>
+button {
+  position: absolute;
+  top: 58px;
+  width: 76px;
+  height: 86px;
+  left: calc(34px + var(--p2) * 88px);
+  transition:
+    left 0.32s ease-in-out,
+    translate 0.25s;
+}
+button svg {
+  width: 76px;
+  height: 86px;
+}
+.up {
+  translate: 0 -46px;
+}
+i {
+  position: absolute;
+  top: 122px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--b);
+  left: calc(59px + var(--p2) * 88px);
+  transition: opacity 0.1s;
+  opacity: 0;
+}
+.see {
+  opacity: 1;
+}
+p {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-weight: 600;
+}
+</style>
+<div class="scene">
+  <i></i>
+  <p>Tap a cup to shuffle</p>
+</div>
+<script>
+el => {
+  const s = q(el, '.scene');
+  s.insertAdjacentHTML(
+    'beforeend',
+    rep(
+      3,
+      i =>
+        `<button aria-label="Cup ${i + 1}"><svg viewBox="0 0 76 86"><path class="fa" d="M16 4h44l14 78H2z"/><path stroke="var(--p)" stroke-width="5" d="M7 66h62"/></svg></button>`,
+    ),
+  );
+  const B = qa(s, 'button'),
+    i = q(s, 'i'),
+    P = [0, 1, 2],
+    p = q(s, 'p');
+  let k = 1,
+    st = 0;
+  const put = () => B.forEach((b, n) => b.style.setProperty('--p2', P[n])),
+    ball = on => {
+      i.style.setProperty('--p2', P[k]);
+      i.classList.toggle('see', on);
+    };
+  put();
+  ball(1);
+  B[k].classList.add('up');
+  B.forEach(
+    (b, n) =>
+      (b.onclick = () => {
+        if (st === 1) return;
+        if (st === 2) {
+          b.classList.add('up');
+          B[k].classList.add('up');
+          ball(1);
+          p.textContent = n === k ? 'Found it! Tap to play again' : 'Not there. Tap to try again';
+          st = 0;
+          return;
+        }
+        st = 1;
+        p.textContent = 'Watch…';
+        B.forEach(x => x.classList.remove('up'));
+        setTimeout(() => ball(0), 240);
+        let c = 0;
+        const go = () => {
+          if (c++ > 6) {
+            st = 2;
+            p.textContent = 'Where is it?';
+            return;
+          }
+          const a = (Math.random() * 3) | 0,
+            z = (a + 1 + ((Math.random() * 2) | 0)) % 3;
+          [P[a], P[z]] = [P[z], P[a]];
+          put();
+          setTimeout(go, 350);
+        };
+        setTimeout(go, 420);
+      }),
+  );
+}
+</script>

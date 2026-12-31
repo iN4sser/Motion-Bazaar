@@ -1,0 +1,98 @@
+<!--
+name: Memory Pairs
+arabic: لعبة الذاكرة
+how: tap
+-->
+<style>
+.g {
+  display: grid;
+  grid-template-columns: repeat(4, 58px);
+  gap: 8px;
+  perspective: 500px;
+}
+button {
+  height: 58px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: 0.4s;
+}
+.up {
+  transform: rotateY(180deg);
+}
+i {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  background: var(--a);
+}
+i::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 5px solid var(--p);
+  opacity: 0.5;
+}
+.f {
+  background: var(--p);
+  transform: rotateY(180deg);
+  display: grid;
+  place-items: center;
+}
+.f::after {
+  display: none;
+}
+.f svg {
+  width: 34px;
+  height: 34px;
+}
+.ok .f {
+  background: var(--b);
+}
+</style>
+<div class="g"></div>
+<script>
+el => {
+  const P = [
+    '<circle class="fa" cx="12" cy="12" r="10"/>',
+    '<path class="fi" d="M12 2 23 21H1z"/>',
+    '<path class="fa" d="M3 3h18v18H3z"/>',
+    '<path class="fi" d="m12 1 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/>',
+    '<path class="fa" d="M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13z"/>',
+    '<path class="fi" d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"/>',
+  ];
+  const g = q(el, '.g'),
+    deal = () => {
+      const D = [...P.keys(), ...P.keys()].map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]);
+      let open = [],
+        left = 6;
+      g.innerHTML = D.map(
+        d =>
+          `<button aria-label="Card"><i></i><i class="f"><svg viewBox="0 0 24 24">${P[d[1]]}</svg></i></button>`,
+      ).join('');
+      qa(g, 'button').forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            if (open.length > 1 || b.classList.contains('up')) return;
+            b.classList.add('up');
+            open.push([b, D[i][1]]);
+            if (open.length < 2) return;
+            const [x, y] = open,
+              same = x[1] === y[1];
+            setTimeout(
+              () => {
+                [x[0], y[0]].forEach(
+                  n => n.classList.add(same ? 'ok' : 'x') || same || n.classList.remove('up'),
+                );
+                open = [];
+                if (same && !--left) setTimeout(deal, 1300);
+              },
+              same ? 350 : 800,
+            );
+          }),
+      );
+    };
+  deal();
+}
+</script>

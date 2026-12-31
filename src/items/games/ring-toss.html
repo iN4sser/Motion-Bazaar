@@ -1,0 +1,74 @@
+<!--
+name: Ring Toss
+arabic: رمي الحلقات
+how: tap
+-->
+<style>
+canvas {
+  cursor: pointer;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    I = tint(el, 'i'),
+    Y = tint(el, 'b'),
+    g = x.h - 34,
+    pegs = [-84, 0, 84].map(d => ({ x: x.w / 2 + d, n: 0 }));
+  let r = null,
+    m = x.w / 2,
+    t2 = 0;
+  hover(c, p => (m = p.x));
+  c.onpointerdown = e => {
+    if (!r) r = { x: at(c, e).x, y: 30, v: 0 };
+  };
+  const ring = (X, y, col) => {
+    x.strokeStyle = col;
+    x.lineWidth = 8;
+    x.beginPath();
+    x.ellipse(X, y, 25, 8, 0, 0, 7);
+    x.stroke();
+  };
+  loop(
+    el,
+    (dt, t) => {
+      x.clearRect(0, 0, x.w, x.h);
+      x.fillStyle = I;
+      x.beginPath();
+      x.roundRect(x.w / 2 - 130, g, 260, 12, 6);
+      x.fill();
+      pegs.forEach(p => {
+        x.fillStyle = I;
+        x.beginPath();
+        x.roundRect(p.x - 5, g - 74, 10, 78, 5);
+        x.fill();
+        for (let i = 0; i < p.n; i++) ring(p.x, g - 8 - i * 13, [A, Y][i % 2]);
+      });
+      if (r) {
+        r.v += 500 * dt;
+        const y = r.y;
+        r.y += r.v * dt;
+        const p = pegs.find(p => Math.abs(p.x - r.x) < 20);
+        if (p) {
+          if (r.y > g - 74) r.x += (p.x - r.x) * 0.3;
+          if (r.y > g - 8 - p.n * 13) {
+            p.n = p.n > 3 ? 0 : p.n + 1;
+            r = null;
+          }
+        } else if (r.y > g - 6) {
+          r.v *= -0.4;
+          r.y = g - 6;
+          r.x += r.x > x.w / 2 ? 3 : -3;
+          if (Math.abs(r.v) < 30) r = null;
+        }
+      }
+      if (r) ring(r.x, r.y, Y);
+      else ring(m, 30 + Math.sin(t * 3) * 3, Y);
+    },
+    1,
+  );
+}
+</script>

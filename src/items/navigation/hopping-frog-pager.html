@@ -1,0 +1,93 @@
+<!--
+name: Frog Pager
+arabic: ضفدع الصفحات
+how: tap
+-->
+<style>
+button {
+  position: absolute;
+  bottom: 34px;
+  width: 50px;
+  height: 40px;
+  left: calc(15px + var(--n) * 60px);
+}
+button::after {
+  content: attr(data-n);
+  position: absolute;
+  inset: 12px 0 0;
+  border-radius: 50%;
+  background: #2f8f4e;
+  color: #fff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.on::after {
+  background: #1f6b39;
+}
+.f {
+  position: absolute;
+  left: 12px;
+  bottom: 54px;
+  width: 56px;
+  height: 50px;
+  pointer-events: none;
+}
+.w {
+  position: absolute;
+  inset: auto 0 0;
+  height: 62px;
+  background: #3d9fe0;
+}
+.scene {
+  width: 320px;
+}
+</style>
+<i class="w"></i>
+<div class="scene">
+  <svg class="f" viewBox="0 0 56 50" style="inset: auto auto 54px 12px; width: 56px; height: 50px">
+    <path class="fa" d="M4 48q-4-16 12-20Q18 12 28 12t12 16q16 4 12 20z" />
+    <circle class="fa" cx="17" cy="11" r="9" />
+    <circle class="fa" cx="39" cy="11" r="9" />
+    <circle class="fp" cx="17" cy="10" r="5" />
+    <circle class="fp" cx="39" cy="10" r="5" />
+    <circle class="fi" cx="18" cy="10" r="2.6" />
+    <circle class="fi" cx="40" cy="10" r="2.6" />
+    <path d="M20 25q8 6 16 0" />
+  </svg>
+</div>
+<script>
+el => {
+  const s = q(el, '.scene'),
+    f = q(el, '.f');
+  s.insertAdjacentHTML(
+    'afterbegin',
+    rep(5, i => `<button data-n="${i + 1}" aria-label="Page ${i + 1}" style="--n:${i}"></button>`),
+  );
+  let c = 0;
+  pick(
+    qa(s, 'button'),
+    i => {
+      const a = c * 60,
+        b = i * 60,
+        h = -40 - Math.abs(i - c) * 14;
+      c = i;
+      f.style.transform = `translateX(${b}px)`;
+      if (a !== b && !calm())
+        f.animate(
+          [
+            { transform: `translateX(${a}px) scaleY(.7)` },
+            {
+              transform: `translate(${(a + b) / 2}px,${Math.max(-88, h)}px) scaleY(1.15)`,
+              easing: 'ease-in',
+            },
+            { transform: `translateX(${b}px) scaleY(.75)`, offset: 0.9 },
+            { transform: `translateX(${b}px)` },
+          ],
+          { duration: 480, easing: 'ease-out' },
+        );
+    },
+    0,
+  );
+}
+</script>

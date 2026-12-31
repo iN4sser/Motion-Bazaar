@@ -1,0 +1,86 @@
+<!--
+name: Planet Menu
+arabic: قائمة الكواكب
+how: tap
+-->
+<style>
+button {
+  position: absolute;
+  left: 160px;
+  top: 104px;
+  width: 56px;
+  height: 56px;
+  margin: -28px;
+  border-radius: 50%;
+  transform: translate(var(--x), var(--y)) scale(var(--s));
+}
+button::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.sat::after {
+  content: "";
+  position: absolute;
+  inset: 16px -6px;
+  border: 4px solid var(--i);
+  border-radius: 50%;
+  rotate: -18deg;
+}
+p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 19px;
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220">
+    <ellipse cx="160" cy="104" rx="112" ry="52" stroke-width="2" stroke-dasharray="1 8" />
+    <circle class="fb" cx="160" cy="104" r="24" />
+  </svg>
+  <p></p>
+</div>
+<script>
+el => {
+  const s = q(el, '.scene'),
+    N = ['Mercury', 'Venus', 'Mars', 'Saturn', 'Neptune'],
+    K = ['var(--i)', 'var(--p)', 'var(--a)', 'var(--b)', '#3d9fe0'];
+  s.insertAdjacentHTML(
+    'beforeend',
+    N.map(
+      (n, i) => `<button class="${i === 3 ? 'sat' : ''}" aria-label="${n}" style="--c:${K[i]}"></button>`,
+    ).join(''),
+  );
+  const B = qa(s, 'button');
+  let r = 0;
+  const sp = spring(
+    v =>
+      B.forEach((b, i) => {
+        const a = 1.5708 + (i - v) * 1.2566,
+          z = Math.sin(a);
+        b.style.setProperty('--x', Math.cos(a) * 112 + 'px');
+        b.style.setProperty('--y', z * 52 + 'px');
+        b.style.setProperty('--s', 0.75 + (z + 1) * 0.32);
+        b.style.zIndex = z > 0 ? 2 : 0;
+      }),
+    { k: 70, d: 13 },
+  );
+  pick(
+    B,
+    i => {
+      let d = (((i - r) % 5) + 5) % 5;
+      if (d > 2) d -= 5;
+      r += d;
+      sp.to(r);
+      q(el, 'p').textContent = N[i];
+    },
+    0,
+  );
+}
+</script>

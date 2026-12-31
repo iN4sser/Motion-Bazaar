@@ -1,0 +1,63 @@
+<!--
+name: Chili Heat
+arabic: درجة الحرارة الحارة
+how: drag
+-->
+<style>
+.f {
+  opacity: clamp(0, (var(--v) - 0.7) * 4, 1);
+  animation: f 0.3s alternate infinite;
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+}
+@keyframes f {
+  to {
+    transform: scale(1.1, 0.9);
+  }
+}
+p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 600;
+}
+.c {
+  fill: color-mix(in oklab, var(--a) calc(var(--v) * 100%), var(--b));
+  stroke: none;
+}
+.k {
+  animation: k 0.09s linear infinite alternate;
+  animation-play-state: var(--q);
+}
+@keyframes k {
+  to {
+    translate: 3px 0;
+  }
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220">
+    <path class="f fa" d="M236 76c0 26 28 30 28 58a28 28 0 0 1-56 0c0-20 22-26 28-58Z" />
+    <g class="k">
+      <path class="c" d="M70 96q0-34 34-34 38 0 58 34t88 40q-26 26-88 16T70 96Z" />
+      <path stroke-width="9" d="M84 68Q74 48 86 34" />
+    </g>
+  </svg>
+  <p></p>
+</div>
+<script>
+el =>
+  slide(
+    q(el, '.scene'),
+    v => {
+      el.style.setProperty('--v', v);
+      el.style.setProperty('--q', v > 0.85 ? 'running' : 'paused');
+      q(el, 'p').textContent = ['Mild', 'Warm', 'Hot', 'Very hot', 'Call for milk'][Math.min(4, (v * 5) | 0)];
+    },
+    0.5,
+    { label: 'Heat' },
+  )
+</script>

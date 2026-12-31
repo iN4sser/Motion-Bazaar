@@ -1,0 +1,83 @@
+<!--
+name: Reed Pen
+arabic: قلم القصب
+how: drag
+-->
+<style>
+canvas {
+  cursor: crosshair;
+  touch-action: none;
+}
+button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--p);
+  font-weight: 600;
+  font-size: 14px;
+}
+</style>
+<canvas></canvas>
+<button>Clear</button>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    I = tint(el, 'i');
+  let l;
+  const dx = 7,
+    dy = -9;
+  x.fillStyle = I;
+  const nib = (a, b) => {
+    x.beginPath();
+    x.moveTo(a.x - dx, a.y - dy);
+    x.lineTo(a.x + dx, a.y + dy);
+    x.lineTo(b.x + dx, b.y + dy);
+    x.lineTo(b.x - dx, b.y - dy);
+    x.fill();
+    x.strokeStyle = I;
+    x.lineWidth = 1.5;
+    x.beginPath();
+    x.moveTo(b.x - dx, b.y - dy);
+    x.lineTo(b.x + dx, b.y + dy);
+    x.stroke();
+  };
+  drag(
+    c,
+    p => {
+      nib(l, p);
+      l = p;
+    },
+    null,
+    p => {
+      l = p;
+      nib(p, p);
+    },
+  );
+  const cx = x.w / 2,
+    cy = x.h / 2;
+  let a,
+    t = 0;
+  const at2 = k =>
+    k < 0.72
+      ? { x: cx + 92 - (k / 0.72) * 178, y: cy - 16 + Math.sin((k / 0.72) * 3.14) * 52 }
+      : { x: cx - 86 + (k - 0.72) * 34, y: cy - 16 - (k - 0.72) * 70 };
+  loop(el, dt => {
+    if (t >= 1) return;
+    for (let i = 0; i < 4; i++) {
+      t += dt * 0.2;
+      const b = at2(Math.min(1, t));
+      if (a) nib(a, b);
+      a = b;
+    }
+    if (t >= 1) nib({ x: cx, y: cy - 34 }, { x: cx + 8, y: cy - 26 });
+  });
+  q(el, 'button').onclick = () => {
+    t = 1;
+    x.clearRect(0, 0, x.w, x.h);
+  };
+}
+</script>

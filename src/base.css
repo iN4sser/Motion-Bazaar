@@ -84,3 +84,35 @@
   border-radius: 16px;
   box-shadow: 0 2px 0 var(--l);
 }
+:where(.fidget) :where(.scene) {
+  position: relative;
+  width: 320px;
+  height: 220px;
+}
+:where(.fidget) :where(.scene > svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+:where(.fidget) .fa {
+  fill: var(--a);
+  stroke: none;
+}
+:where(.fidget) .fb {
+  fill: var(--b);
+  stroke: none;
+}
+:where(.fidget) .fi {
+  fill: var(--i);
+  stroke: none;
+}
+:where(.fidget) .fp {
+  fill: var(--p);
+  stroke: none;
+}
+:where(.fidget) :where(.mv) {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}

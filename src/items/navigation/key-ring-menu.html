@@ -1,0 +1,82 @@
+<!--
+name: Key Ring Menu
+arabic: حلقة المفاتيح
+how: tap
+-->
+<style>
+.k {
+  position: absolute;
+  left: 138px;
+  top: 54px;
+  width: 44px;
+  height: 128px;
+  transform-origin: 22px -8px;
+  transition: 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  rotate: calc(var(--d) * 32deg);
+}
+.k svg {
+  width: 44px;
+  height: 128px;
+}
+.k:hover {
+  scale: 1.04;
+}
+.on svg .b {
+  fill: var(--a);
+}
+.b {
+  fill: var(--i);
+  stroke: none;
+}
+.o {
+  position: absolute;
+  left: 134px;
+  top: 20px;
+  width: 52px;
+  height: 52px;
+  border: 6px solid var(--b);
+  border-radius: 50%;
+  pointer-events: none;
+}
+p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+</style>
+<div class="scene">
+  <i class="o"></i>
+  <p></p>
+</div>
+<script>
+el => {
+  const s = q(el, '.scene'),
+    N = ['House', 'Car', 'Office', 'Locker', 'Bike'];
+  s.insertAdjacentHTML(
+    'afterbegin',
+    N.map(
+      n =>
+        `<button class="k" aria-label="${n}"><svg viewBox="0 0 44 128"><path class="b" fill-rule="evenodd" d="M22 0a20 20 0 0 1 7 39v81l-7 8-7-8v-8l-7-5v-8l7-4v-6l-9-5v-8l9-4V39A20 20 0 0 1 22 0zm0 8a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></button>`,
+    ).join(''),
+  );
+  const B = qa(s, '.k');
+  pick(
+    B,
+    i => {
+      B.forEach((b, k) => {
+        let d = k - i;
+        if (d > 2) d -= 5;
+        if (d < -2) d += 5;
+        b.style.setProperty('--d', d);
+        b.style.zIndex = 5 - Math.abs(d);
+      });
+      q(el, 'p').textContent = N[i];
+    },
+    2,
+  );
+}
+</script>

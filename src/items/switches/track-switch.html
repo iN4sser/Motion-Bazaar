@@ -1,0 +1,57 @@
+<!--
+name: Rail Switch
+arabic: مفرق القطار
+how: tap
+-->
+<style>
+path.t {
+  transition: 0.5s;
+}
+.c {
+  offset-path: path("M20 110H130C190 110 200 60 300 60");
+  animation: go 2.6s linear infinite;
+  offset-rotate: auto;
+}
+.on .c {
+  offset-path: path("M20 110H130C190 110 200 165 300 165");
+}
+@keyframes go {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+.m {
+  stroke: var(--a);
+  opacity: 0.2;
+  transition: 0.3s;
+}
+.u {
+  opacity: 1;
+}
+.on .u {
+  opacity: 0.2;
+}
+.on .n {
+  opacity: 1;
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Rail switch">
+  <svg viewBox="0 0 320 220">
+    <g stroke-width="10">
+      <path class="m n" d="M130 110C190 110 200 165 300 165" />
+      <path class="m u" d="M130 110C190 110 200 60 300 60" />
+      <path stroke="var(--a)" d="M10 110h120" />
+    </g>
+    <circle class="fi" cx="130" cy="110" r="9" />
+    <g class="c">
+      <rect class="fi" x="-22" y="-13" width="44" height="26" rx="8" />
+      <rect class="fb" x="4" y="-7" width="12" height="14" rx="3" />
+    </g>
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

@@ -1,0 +1,74 @@
+<!--
+name: Camel Walk
+arabic: مشية الجمل
+how: watch
+-->
+<style>
+.l {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: l 1.1s ease-in-out infinite alternate;
+}
+.l:nth-child(2n) {
+  animation-direction: alternate-reverse;
+}
+@keyframes l {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+.b {
+  animation: b 0.55s ease-in-out infinite alternate;
+}
+@keyframes b {
+  to {
+    transform: translateY(-4px);
+  }
+}
+.h {
+  transform-origin: 206px 112px;
+  animation: h 1.1s ease-in-out infinite alternate;
+}
+@keyframes h {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+.d {
+  animation: d 6s linear infinite;
+}
+@keyframes d {
+  to {
+    transform: translateX(-320px);
+  }
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220">
+    <g class="d fb"><path d="M0 190q80-34 160 0t160 0 160 0 160 0v40H0z" /></g>
+    <g class="l2" stroke="var(--a)" stroke-width="11">
+      <path class="l" d="M118 130v58" />
+      <path class="l" d="M132 130v58" />
+      <path class="l" d="M188 130v58" />
+      <path class="l" d="M202 130v58" />
+    </g>
+    <g class="b">
+      <path class="fa" d="M96 126q0-28 28-30 14-44 34-44t30 44q22 2 24 24 0 24-26 24h-64q-26 0-26-18z" />
+      <g class="h">
+        <path stroke="var(--a)" stroke-width="15" d="M200 118q34 8 36-54" />
+        <path class="fa" d="M226 48h26q14 2 14 13t-14 10h-26z" />
+        <circle class="fi" cx="243" cy="56" r="3" />
+        <path class="fa" d="m228 38 8 14h-10z" />
+      </g>
+      <path stroke="var(--a)" stroke-width="5" d="M97 122q-10 8-7 26" />
+      <path class="fi" d="M132 92q26-14 52 0l4 34h-60z" />
+      <path stroke="var(--b)" stroke-width="4" d="M130 112h56" />
+    </g>
+  </svg>
+</div>

@@ -1,0 +1,83 @@
+<!--
+name: Beat Grid
+arabic: شبكة الإيقاع
+how: tap
+-->
+<style>
+.g {
+  display: grid;
+  grid-template-columns: repeat(8, 28px);
+  gap: 6px;
+}
+button.c {
+  height: 30px;
+  border-radius: 8px;
+  background: var(--p);
+  transition: 0.1s;
+}
+.c.on {
+  background: var(--k);
+}
+.now {
+  box-shadow: 0 0 0 3px var(--i);
+}
+.now.on {
+  transform: scale(1.16);
+}
+.play {
+  height: 40px;
+  margin: 12px auto 0;
+  display: flex;
+}
+</style>
+<div>
+  <div class="g"></div>
+  <button class="btn play">Play</button>
+</div>
+<script>
+el => {
+  const g = q(el, '.g'),
+    P = q(el, '.play'),
+    K = ['var(--b)', 'var(--a)', 'var(--i)', '#3d9fe0'];
+  g.innerHTML = rep(
+    32,
+    i =>
+      `<button class="c" style="--k:${K[(i / 8) | 0]}" aria-label="Row ${((i / 8) | 0) + 1}, beat ${(i % 8) + 1}"></button>`,
+  );
+  const B = qa(g, '.c');
+  [0, 3, 6, 10, 14, 17, 21, 24, 28].forEach(i => B[i].classList.add('on'));
+  B.forEach(b => flip(b));
+  const S = [
+    () => tone(659, 0.15, 'triangle'),
+    () => tone(440, 0.18, 'triangle'),
+    () => tone(196, 0.22, 'square', 0.06),
+    () => tone(70, 0.25, 'sine', 0.4),
+  ];
+  let on = 0,
+    t = 0,
+    k = -1;
+  P.onclick = () => {
+    on = !on;
+    t = 0;
+    k = -1;
+    P.textContent = on ? 'Stop' : 'Play';
+    B.forEach(b => b.classList.remove('now'));
+  };
+  loop(
+    el,
+    dt => {
+      if (!on) return;
+      t += dt;
+      const n = ((t / 0.19) | 0) % 8;
+      if (n === k) return;
+      k = n;
+      B.forEach((b, i) => {
+        const m = i % 8 === n;
+        b.classList.toggle('now', m);
+        if (m && b.classList.contains('on')) S[(i / 8) | 0]();
+      });
+    },
+    1,
+  );
+}
+</script>

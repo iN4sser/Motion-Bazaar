@@ -1,0 +1,68 @@
+<!--
+name: Xylophone
+arabic: إكسيليفون
+how: tap
+-->
+<style>
+.r {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+button {
+  width: 30px;
+  height: calc(170px - var(--n) * 13px);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--a), var(--b) calc(var(--n) * 14%));
+  position: relative;
+  transition: transform 0.1s;
+}
+button::before,
+button::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--p);
+}
+button::before {
+  top: 14px;
+}
+button::after {
+  bottom: 14px;
+}
+.hit {
+  animation: h 0.35s;
+}
+@keyframes h {
+  20% {
+    transform: translateY(6px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+</style>
+<div class="r"></div>
+<script>
+el => {
+  const r = q(el, '.r'),
+    N = [262, 294, 330, 349, 392, 440, 494, 523];
+  r.innerHTML = rep(8, i => `<button aria-label="${'CDEFGABC'[i]}" style="--n:${i}"></button>`);
+  qa(r, 'button').forEach((b, i) => {
+    const hit = () => {
+      tone(N[i] * 2, 0.7);
+      b.classList.remove('hit');
+      void b.offsetWidth;
+      b.classList.add('hit');
+    };
+    b.onpointerdown = hit;
+    b.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') hit();
+    };
+    b.onpointerenter = e => e.buttons && hit();
+  });
+}
+</script>

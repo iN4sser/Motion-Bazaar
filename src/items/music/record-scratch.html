@@ -1,0 +1,86 @@
+<!--
+name: Record Scratch
+arabic: خدش الأسطوانة
+how: drag
+-->
+<style>
+.d {
+  position: absolute;
+  left: 40px;
+  top: 14px;
+  width: 192px;
+  height: 192px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    var(--i) 0 5px,
+    color-mix(in oklab, var(--i) 88%, var(--p)) 5px 7px
+  );
+  rotate: var(--r);
+  cursor: grab;
+}
+.d::before {
+  content: "";
+  position: absolute;
+  inset: 62px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--a) 0 30%,
+    var(--b) 0 50%,
+    var(--a) 0 80%,
+    var(--b) 0
+  );
+}
+.d::after {
+  content: "";
+  position: absolute;
+  inset: 91px;
+  border-radius: 50%;
+  background: var(--p);
+}
+</style>
+<div class="scene">
+  <i class="d" tabindex="0" role="application" aria-label="Record"></i>
+  <svg viewBox="0 0 320 220" style="pointer-events: none">
+    <circle class="fa" cx="272" cy="40" r="18" />
+    <path stroke-width="8" stroke="var(--a)" d="M272 40v88l-44 34" />
+    <path class="fi" d="m236 150-22 12 8 12 22-14z" />
+  </svg>
+</div>
+<script>
+el => {
+  const d = q(el, '.d');
+  let r = 0,
+    w = 1.4,
+    l,
+    h = 0,
+    z = 0;
+  const ang = p => Math.atan2(p.fy - 0.5, p.fx - 0.5);
+  drag(
+    q(el, '.scene'),
+    p => {
+      const n = Math.atan2(p.y - 110, p.x - 136),
+        e = Math.atan2(Math.sin(n - l), Math.cos(n - l));
+      l = n;
+      r += e;
+      w = clamp(e / 0.016, -20, 20);
+      if ((z += Math.abs(e)) > 0.22) {
+        z = 0;
+        tone(300 + Math.abs(w) * 60, 0.07, 'sawtooth', 0.04);
+      }
+    },
+    () => (h = 0),
+    p => {
+      h = 1;
+      l = Math.atan2(p.y - 110, p.x - 136);
+    },
+  );
+  loop(el, dt => {
+    if (!h) {
+      w += (1.4 - w) * 0.03;
+      r += w * dt;
+    }
+    d.style.setProperty('--r', r + 'rad');
+  });
+}
+</script>

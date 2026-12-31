@@ -1,0 +1,51 @@
+<!--
+name: Shy Turtle
+arabic: سلحفاة خجولة
+how: tap
+-->
+<style>
+.h {
+  transform: translateX(-52px);
+}
+.on .h {
+  transform: none;
+}
+.l {
+  transform: translateY(-22px);
+}
+.on .l {
+  transform: none;
+}
+.on .b {
+  animation: b 1.2s infinite alternate ease-in-out;
+}
+@keyframes b {
+  to {
+    transform: translateY(-4px);
+  }
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Turtle">
+  <svg viewBox="0 0 320 220">
+    <g class="h mv">
+      <rect class="fb" x="200" y="112" width="68" height="34" rx="17" />
+      <circle class="fi" cx="252" cy="124" r="4" />
+      <path d="M256 136q-6 4-12 0" />
+    </g>
+    <g class="l mv fb">
+      <rect x="92" y="146" width="30" height="36" rx="13" />
+      <rect x="180" y="146" width="30" height="36" rx="13" />
+    </g>
+    <g class="b">
+      <path class="fa" d="M70 156a82 88 0 0 1 164 0q0 8-8 8H78q-8 0-8-8Z" />
+      <path
+        stroke="var(--p)"
+        stroke-width="4"
+        d="m152 90 24 18-8 28h-32l-8-28zM152 90V70M176 108l24-14M168 136l12 27M136 136l-12 27M128 108l-24-14"
+      />
+    </g>
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

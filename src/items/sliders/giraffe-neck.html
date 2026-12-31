@@ -1,0 +1,89 @@
+<!--
+name: Giraffe Neck
+arabic: رقبة الزرافة
+how: drag
+-->
+<style>
+.n {
+  height: calc(24px + var(--v) * 86px);
+  bottom: 78px;
+  left: 166px;
+  width: 20px;
+  background: var(--b);
+}
+.n,
+.h,
+.b,
+.l {
+  position: absolute;
+}
+.n::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 6px 8px, var(--a) 4px, transparent 5px)
+    0 0/20px 18px;
+}
+.b {
+  left: 96px;
+  bottom: 54px;
+  width: 90px;
+  height: 42px;
+  border-radius: 20px 8px 10px 16px;
+  background: var(--b);
+}
+.b::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: radial-gradient(circle at 9px 9px, var(--a) 6px, transparent 7px)
+    0 0/24px 17px;
+}
+.l {
+  bottom: 14px;
+  width: 10px;
+  height: 46px;
+  background: var(--b);
+  border-radius: 0 0 4px 4px;
+}
+.h {
+  left: 160px;
+  bottom: calc(98px + var(--v) * 86px);
+  width: 50px;
+  height: 24px;
+  border-radius: 10px 14px 12px 6px;
+  background: var(--b);
+}
+.h::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: -11px;
+  width: 12px;
+  height: 13px;
+  border: solid var(--a);
+  border-width: 0 4px;
+}
+.h::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--i);
+}
+</style>
+<div class="scene">
+  <i class="l" style="left: 104px"></i>
+  <i class="l" style="left: 122px"></i>
+  <i class="l" style="left: 156px"></i>
+  <i class="l" style="left: 172px"></i>
+  <i class="b"></i>
+  <i class="n"></i>
+  <i class="h"></i>
+</div>
+<script>
+el => slide(q(el, '.scene'), v => el.style.setProperty('--v', v), 0.4, { axis: 'y', label: 'Neck' })
+</script>

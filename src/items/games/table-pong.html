@@ -1,0 +1,77 @@
+<!--
+name: Table Pong
+arabic: بونغ
+how: drag
+-->
+<style>
+canvas {
+  cursor: ns-resize;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    I = tint(el, 'i'),
+    Y = tint(el, 'b'),
+    W = x.w,
+    H = x.h;
+  let m = H / 2,
+    o = H / 2,
+    b = { x: W / 2, y: H / 2, vx: -150, vy: 60 },
+    s = [0, 0];
+  const mv = p => (m = clamp(p.y, 28, H - 28));
+  hover(c, mv);
+  drag(c, mv);
+  loop(el, dt => {
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    if (b.y < 8 || b.y > H - 8) {
+      b.vy *= -1;
+      b.y = clamp(b.y, 8, H - 8);
+    }
+    o += clamp(b.y - o, -95 * dt, 95 * dt);
+    if (b.vx < 0 && b.x < 32 && b.x > 16 && Math.abs(b.y - m) < 34) {
+      b.vx = Math.min(300, -b.vx * 1.05);
+      b.vy = (b.y - m) * 6;
+    }
+    if (b.vx > 0 && b.x > W - 32 && b.x < W - 16 && Math.abs(b.y - o) < 34) {
+      b.vx *= -1;
+      b.vy = (b.y - o) * 6;
+    }
+    if (b.x < -10 || b.x > W + 10) {
+      s[b.x < 0 ? 1 : 0]++;
+      b = { x: W / 2, y: H / 2, vx: b.x < 0 ? 150 : -150, vy: rnd(-80, 80) };
+    }
+    x.clearRect(0, 0, W, H);
+    x.setLineDash([2, 14]);
+    x.strokeStyle = I;
+    x.lineWidth = 5;
+    x.beginPath();
+    x.moveTo(W / 2, 8);
+    x.lineTo(W / 2, H);
+    x.stroke();
+    x.setLineDash([]);
+    x.font = '700 34px "Readex Pro Variable",system-ui';
+    x.fillStyle = I;
+    x.textAlign = 'center';
+    x.fillText(s[0], W / 2 - 40, 44);
+    x.fillText(s[1], W / 2 + 40, 44);
+    for (const [X, y, k] of [
+      [18, m, A],
+      [W - 28, o, Y],
+    ]) {
+      x.fillStyle = k;
+      x.beginPath();
+      x.roundRect(X, y - 28, 10, 56, 5);
+      x.fill();
+    }
+    x.fillStyle = I;
+    x.beginPath();
+    x.arc(b.x, b.y, 8, 0, 7);
+    x.fill();
+  });
+}
+</script>

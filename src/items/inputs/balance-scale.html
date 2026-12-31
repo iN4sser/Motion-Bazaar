@@ -1,0 +1,93 @@
+<!--
+name: Balance Scale
+arabic: ميزان
+how: tap
+-->
+<style>
+.b {
+  transform-origin: 160px 60px;
+  rotate: var(--r);
+  transition: 0.7s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.p {
+  rotate: calc(var(--r) * -1);
+  transition: inherit;
+}
+.l {
+  transform-origin: 70px 60px;
+}
+.r {
+  transform-origin: 250px 60px;
+}
+button {
+  position: absolute;
+  bottom: 8px;
+  width: 44px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--p);
+  font-size: 20px;
+  font-weight: 700;
+}
+text {
+  font:
+    700 18px "Readex Pro Variable",
+    system-ui;
+  fill: var(--p);
+  stroke: none;
+  text-anchor: middle;
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220">
+    <path class="fi" d="M155 54h10v122h26v10h-62v-10h26z" />
+    <g class="b">
+      <path stroke-width="7" d="M70 60h180" />
+      <g class="p l">
+        <path stroke-width="3" d="M70 60 40 118M70 60l30 58" />
+        <path class="fb" d="M32 118h76q-6 22-38 22t-38-22z" />
+        <rect class="fa x" x="50" width="40" />
+        <text class="tx" x="70" y="112"></text>
+      </g>
+      <g class="p r">
+        <path stroke-width="3" d="M250 60l-30 58M250 60l30 58" />
+        <path class="fb" d="M212 118h76q-6 22-38 22t-38-22z" />
+        <rect class="fi y" x="230" width="40" />
+        <text class="ty" x="250" y="112"></text>
+      </g>
+    </g>
+    <circle class="fa" cx="160" cy="56" r="10" />
+  </svg>
+  <button style="left: 24px" aria-label="Less on the left">−</button>
+  <button style="left: 74px" aria-label="More on the left">+</button>
+  <button style="right: 74px" aria-label="Less on the right">−</button>
+  <button style="right: 24px" aria-label="More on the right">+</button>
+</div>
+<script>
+el => {
+  const V = [4, 3],
+    B = qa(el, 'button');
+  const set = () => {
+    el.style.setProperty('--r', clamp((V[1] - V[0]) * 4.5, -18, 18) + 'deg');
+    [
+      ['x', 0],
+      ['y', 1],
+    ].forEach(([k, i]) => {
+      const h = 16 + V[i] * 3,
+        r = q(el, '.' + k);
+      r.setAttribute('height', h);
+      r.setAttribute('y', 118 - h);
+      q(el, '.t' + k).textContent = V[i];
+    });
+  };
+  set();
+  B.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        const k = i >> 1;
+        V[k] = clamp(V[k] + (i % 2 ? 1 : -1), 1, 9);
+        set();
+      }),
+  );
+}
+</script>

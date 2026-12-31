@@ -1,0 +1,71 @@
+<!--
+name: Wind Chimes
+arabic: أجراس الريح
+how: hover
+-->
+<style>
+canvas {
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    X = x.w / 2,
+    N = [523, 587, 659, 784, 880, 1047, 1175],
+    T = N.map((n, i) => ({ x: X - 108 + i * 36, L: 122 - i * 11, a: 0, v: 0, n }));
+  let m,
+    ok = 0;
+  c.addEventListener('pointerdown', () => {
+    ok = 1;
+    tone(1047, 0.6, 'sine', 0.05);
+  });
+  const go = p => {
+    if (m)
+      for (const t of T) {
+        const y = 34 + 26 + t.L;
+        if ((m.x - t.x) * (p.x - t.x) <= 0 && p.y > 40 && p.y < y + 10 && m.x !== p.x) {
+          t.v += clamp((p.x - m.x) * 0.22, -4, 4);
+          if (ok) tone(t.n, 1.1, 'sine', 0.06);
+        }
+      }
+    m = p;
+  };
+  hover(c, go, () => (m = null));
+  loop(el, (dt, t) => {
+    x.clearRect(0, 0, x.w, x.h);
+    x.fillStyle = I;
+    x.beginPath();
+    x.roundRect(X - 126, 22, 252, 14, 7);
+    x.fill();
+    for (const k of T) {
+      k.v += (-k.a * 30 + Math.sin(t * 1.1 + k.x) * 0.25) * dt;
+      k.v *= 0.985;
+      k.a = clamp(k.a + k.v * dt, -0.6, 0.6);
+      x.save();
+      x.translate(k.x, 36);
+      x.rotate(-k.a);
+      x.strokeStyle = I;
+      x.lineWidth = 2;
+      x.beginPath();
+      x.moveTo(0, 0);
+      x.lineTo(0, 24);
+      x.stroke();
+      x.fillStyle = T.indexOf(k) % 2 ? Y : A;
+      x.beginPath();
+      x.roundRect(-8, 24, 16, k.L, 8);
+      x.fill();
+      x.fillStyle = P;
+      x.globalAlpha = 0.5;
+      x.fillRect(-4, 32, 3, k.L - 18);
+      x.globalAlpha = 1;
+      x.restore();
+    }
+  });
+}
+</script>

@@ -1,0 +1,58 @@
+<!--
+name: Shooting Stars
+arabic: شهب
+how: tap
+-->
+<style>
+canvas {
+  cursor: pointer;
+  background: #17152f;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    W = x.w,
+    H = x.h,
+    S = Array.from({ length: 60 }, () => [rnd(0, W), rnd(0, H), rnd(0.5, 1.8), rnd(0, 6)]);
+  let M = [],
+    w = 1;
+  const add = (X, Y) => M.push({ x: X, y: Y, a: 0, u: rnd(200, 300), v: rnd(90, 140), T: [] });
+  c.onpointerdown = e => {
+    const p = at(c, e);
+    add(p.x - 40, p.y - 18);
+  };
+  loop(el, (dt, t) => {
+    if ((w -= dt) < 0) {
+      w = rnd(1.6, 3);
+      add(rnd(-20, W * 0.6), rnd(0, H * 0.4));
+    }
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = '#fff';
+    for (const [a, b, r, p] of S) {
+      x.globalAlpha = 0.4 + 0.5 * Math.sin(t * 1.5 + p);
+      x.beginPath();
+      x.arc(a, b, r, 0, 7);
+      x.fill();
+    }
+    M = M.filter(m => {
+      m.a += dt;
+      m.x += m.u * dt;
+      m.y += m.v * dt;
+      m.T.push([m.x, m.y]);
+      if (m.T.length > 24) m.T.shift();
+      m.T.forEach(([a, b], i) => {
+        x.globalAlpha = (i / 24) * clamp(1.6 - m.a);
+        x.fillStyle = i > 18 ? '#fff' : '#ffd45c';
+        x.beginPath();
+        x.arc(a, b, (i / 24) * 5, 0, 7);
+        x.fill();
+      });
+      return m.a < 1.6;
+    });
+    x.globalAlpha = 1;
+  });
+}
+</script>

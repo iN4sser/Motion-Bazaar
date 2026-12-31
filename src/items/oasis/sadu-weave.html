@@ -1,0 +1,85 @@
+<!--
+name: Sadu Weave
+arabic: نسيج السدو
+how: tap
+-->
+<style>
+.g {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  width: 280px;
+  height: 160px;
+  overflow: hidden;
+  border-radius: 4px;
+  align-content: end;
+}
+i {
+  height: 16px;
+  transition: 0.2s;
+}
+button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+i.n {
+  animation: n 0.3s backwards;
+}
+@keyframes n {
+  from {
+    transform: scaleX(0);
+  }
+}
+.s {
+  position: absolute;
+  width: 30px;
+  height: 12px;
+  border-radius: 12px;
+  background: var(--i);
+  top: 12px;
+  left: 20px;
+  transition: left 0.45s ease-in-out;
+}
+.k .s {
+  left: 270px;
+}
+</style>
+<div class="scene" style="display: grid; place-items: center">
+  <i class="s"></i>
+  <div class="g"></div>
+  <button aria-label="Weave a row"></button>
+</div>
+<script>
+el => {
+  const g = q(el, '.g'),
+    s = q(el, '.scene'),
+    C = ['var(--a)', 'var(--p)', 'var(--b)', 'var(--i)'];
+  let n = 0;
+  const row = an => {
+    const y = n % 20,
+      o = [];
+    for (let x = 0; x < 14; x++) {
+      const d = Math.abs(x - 6.5) + 0.5,
+        z = y % 10,
+        t = Math.min(z, 9 - z);
+      o.push(y % 10 === 0 ? 3 : (d + t) % 7 < 1 ? 1 : (d + t) % 7 < 3 ? 0 : (d + t) % 7 < 4 ? 2 : 0);
+    }
+    g.insertAdjacentHTML(
+      'afterbegin',
+      o
+        .map(
+          (k, i) =>
+            `<i ${an ? `class="n" style="animation-delay:${i * 25}ms;background:${C[k]}"` : `style="background:${C[k]}"`}></i>`,
+        )
+        .join(''),
+    );
+    n++;
+    while (g.children.length > 140) g.lastChild.remove();
+  };
+  for (let i = 0; i < 6; i++) row();
+  q(el, 'button').onclick = () => {
+    s.classList.toggle('k');
+    row(1);
+  };
+}
+</script>

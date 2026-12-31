@@ -1,0 +1,64 @@
+<!--
+name: Wind on the Dunes
+arabic: ريح على الكثبان
+how: drag
+-->
+<style>
+canvas {
+  cursor: grab;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    W = x.w,
+    H = x.h;
+  let w = 26,
+    o = 0;
+  const S = Array.from({ length: 60 }, () => ({ x: rnd(0, W), y: rnd(90, H), s: rnd(0.5, 1.6) }));
+  drag(c, p => (w = clamp(w + p.mx * 4, -420, 420)));
+  loop(el, dt => {
+    w += (Math.sign(w || 1) * 26 - w) * 0.02;
+    o += w * dt * 0.3;
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = P;
+    x.beginPath();
+    x.arc(W * 0.7, 58, 26, 0, 7);
+    x.fill();
+    [
+      [118, 26, 90, Y, 0.4],
+      [150, 22, 70, A, 0.7],
+      [186, 16, 54, I, 1.1],
+    ].forEach(([y, h, l, k, s], n) => {
+      x.fillStyle = k;
+      x.beginPath();
+      x.moveTo(0, H);
+      for (let i = 0; i <= W; i += 4) {
+        const u = (i - o * s) / l,
+          f = u - Math.floor(u / 6.283) * 6.283;
+        const v = f < 4.4 ? Math.sin((f / 4.4) * 1.5708) : Math.cos(((f - 4.4) / 1.883) * 1.5708);
+        x.lineTo(i, y - v * h * (n ? 1 : 1.3));
+      }
+      x.lineTo(W, H);
+      x.fill();
+    });
+    x.strokeStyle = P;
+    x.lineWidth = 2;
+    x.globalAlpha = clamp(Math.abs(w) / 160);
+    for (const s of S) {
+      s.x = (s.x + w * s.s * dt * 2 + W) % W;
+      x.beginPath();
+      x.moveTo(s.x, s.y);
+      x.lineTo(s.x - w * 0.06 * s.s, s.y);
+      x.stroke();
+    }
+    x.globalAlpha = 1;
+  });
+}
+</script>

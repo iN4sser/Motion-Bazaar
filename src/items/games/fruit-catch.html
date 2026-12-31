@@ -1,0 +1,68 @@
+<!--
+name: Fruit Catch
+arabic: التقط الفاكهة
+how: drag
+-->
+<style>
+canvas {
+  cursor: none;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    I = tint(el, 'i'),
+    Y = tint(el, 'b');
+  let m = x.w / 2,
+    n = 0,
+    w = 0,
+    F = [
+      { x: 90, y: 60, k: 0 },
+      { x: 210, y: 10, k: 1 },
+    ],
+    sq = 0;
+  const mv = p => (m = p.x);
+  hover(c, mv);
+  drag(c, mv, null, mv);
+  loop(el, dt => {
+    x.clearRect(0, 0, x.w, x.h);
+    if ((w -= dt) < 0) {
+      w = 0.9;
+      F.push({ x: rnd(30, x.w - 30), y: -16, k: (Math.random() * 2) | 0 });
+    }
+    sq *= 0.85;
+    F = F.filter(f => {
+      f.y += (90 + n) * dt;
+      if (f.y > x.h - 52 && f.y < x.h - 28 && Math.abs(f.x - m) < 36) {
+        n++;
+        sq = 1;
+        return 0;
+      }
+      x.fillStyle = f.k ? A : Y;
+      x.beginPath();
+      x.arc(f.x, f.y, 12, 0, 7);
+      x.fill();
+      x.strokeStyle = I;
+      x.lineWidth = 3;
+      x.beginPath();
+      x.moveTo(f.x, f.y - 11);
+      x.lineTo(f.x + 4, f.y - 19);
+      x.stroke();
+      return f.y < x.h + 20;
+    });
+    const y = x.h - 44 + sq * 6;
+    x.fillStyle = I;
+    x.beginPath();
+    x.moveTo(m - 38, y);
+    x.lineTo(m + 38, y);
+    x.lineTo(m + 26, x.h - 12);
+    x.lineTo(m - 26, x.h - 12);
+    x.fill();
+    x.font = '700 22px "Readex Pro Variable",system-ui';
+    x.fillText(n, 16, 32);
+  });
+}
+</script>

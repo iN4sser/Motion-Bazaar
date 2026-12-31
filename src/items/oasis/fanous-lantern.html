@@ -1,0 +1,65 @@
+<!--
+name: Lantern
+arabic: فانوس
+how: tap
+-->
+<style>
+.r {
+  opacity: 0;
+  transform-origin: 160px 118px;
+  transition: opacity 0.5s;
+}
+.on .r {
+  opacity: 0.9;
+  animation: r 14s linear infinite;
+}
+@keyframes r {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.g {
+  fill: var(--i);
+  opacity: 0.35;
+  transition: 0.4s;
+}
+.on .g {
+  fill: var(--b);
+  opacity: 1;
+}
+.s {
+  animation: s 3s ease-in-out infinite alternate;
+  transform-origin: 160px 0;
+}
+@keyframes s {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Lantern">
+  <svg viewBox="0 0 320 220">
+    <g class="r" stroke="var(--b)" stroke-width="6">
+      <path
+        d="M160 10v24M160 202v24M52 118h24M244 118h24M84 42l16 16M220 178l16 16M84 194l16-16M220 58l16-16"
+      />
+    </g>
+    <g class="s">
+      <path stroke-width="3" d="M160 0v30" />
+      <circle cx="160" cy="36" r="7" stroke="var(--a)" stroke-width="5" />
+      <path class="fa" d="M128 68q32-44 64 0zM120 68h80v10h-80zM126 162h68l10 18h-88z" />
+      <path class="g" stroke="none" d="M126 78h68l6 42-6 42h-68l-6-42z" />
+      <path
+        stroke="var(--a)"
+        stroke-width="5"
+        d="M126 78l-6 42 6 42M194 78l6 42-6 42M160 78v84M142 78v84M178 78v84M120 120h80"
+      />
+    </g>
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

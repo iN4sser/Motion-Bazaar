@@ -1,0 +1,106 @@
+<!--
+name: Music Box
+arabic: صندوق الموسيقى
+how: drag
+-->
+<style>
+canvas {
+  cursor: grab;
+}
+</style>
+<canvas tabindex="0" role="button" aria-label="Turn the handle"></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    X = x.w / 2 - 28,
+    H = 116,
+    N = [523, 587, 659, 698, 784, 880],
+    S = [2, 4, 5, 4, 2, 0, 1, 2, 3, 2, 1, 0, 4, 5, 4, 2];
+  let a = 0,
+    w = 0,
+    l,
+    k = 0;
+  const hx = x.w / 2 + 104,
+    hy = 124;
+  drag(
+    c,
+    p => {
+      const n = Math.atan2(p.y - hy, p.x - hx);
+      if (l !== undefined) {
+        const d = Math.atan2(Math.sin(n - l), Math.cos(n - l));
+        w = clamp(d / 0.016, -14, 14);
+      }
+      l = n;
+    },
+    () => (l = undefined),
+  );
+  c.onkeydown = e => {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      w = 6;
+    }
+  };
+  loop(
+    el,
+    dt => {
+      w *= 0.97;
+      a += w * dt;
+      const n = Math.floor(a / 1.0472);
+      if (n !== k) {
+        k = n;
+        tone(N[S[((n % 16) + 16) % 16]] * 2, 0.9, 'sine', 0.08);
+      }
+      x.clearRect(0, 0, x.w, x.h);
+      x.fillStyle = A;
+      x.beginPath();
+      x.roundRect(X - 104, 62, 208, 126, 16);
+      x.fill();
+      x.fillStyle = I;
+      x.beginPath();
+      x.roundRect(X - 88, 78, 176, 78, 8);
+      x.fill();
+      x.save();
+      x.beginPath();
+      x.roundRect(X - 84, 82, 168, 70, 6);
+      x.clip();
+      x.fillStyle = Y;
+      x.fillRect(X - 84, 90, 168, 54);
+      x.fillStyle = I;
+      for (let i = -8; i < 24; i++) {
+        const y = H + (i - a / 1.0472) * 18;
+        if (y < 88 || y > 146) continue;
+        const s = S[((i % 16) + 16) % 16];
+        x.beginPath();
+        x.arc(X - 62 + s * 25, y, 4.5, 0, 7);
+        x.fill();
+      }
+      x.fillStyle = P;
+      for (let i = 0; i < 6; i++)
+        x.fillRect(
+          X - 70 + i * 25,
+          82,
+          16,
+          34 - Math.max(0, S[((k % 16) + 16) % 16] === i ? Math.abs(w) * 0.5 : 0),
+        );
+      x.restore();
+      x.strokeStyle = I;
+      x.lineWidth = 8;
+      x.beginPath();
+      x.moveTo(X + 104, hy);
+      x.lineTo(hx, hy);
+      x.lineTo(hx + Math.cos(a) * 30, hy + Math.sin(a) * 30);
+      x.stroke();
+      x.fillStyle = Y;
+      x.beginPath();
+      x.arc(hx + Math.cos(a) * 30, hy + Math.sin(a) * 30, 12, 0, 7);
+      x.fill();
+    },
+    1,
+  );
+}
+</script>

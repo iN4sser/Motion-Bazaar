@@ -1,0 +1,61 @@
+<!--
+name: Incense Burner
+arabic: مبخرة
+how: hover
+-->
+<style>
+canvas {
+}
+</style>
+<canvas></canvas>
+<svg viewBox="0 0 320 220" class="v">
+  <path class="fa" d="M124 146h72l-14 26h-44zM138 172h44l12 28h-68z" />
+  <path class="fi" d="M118 138h84v10h-84z" />
+  <path class="fb" d="M160 178l8 12h-16z" />
+  <path stroke="var(--b)" stroke-width="4" d="M134 157h52" />
+</svg>
+<script>
+el => {
+  const v = q(el, '.v');
+  v.style.cssText =
+    'position:absolute;width:320px;height:220px;left:50%;top:50%;translate:-50% -50%;pointer-events:none';
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    P = tint(el, 'p'),
+    I = tint(el, 'i');
+  let S = [],
+    m = null,
+    w = 0;
+  hover(
+    c,
+    p => {
+      if (m) w = clamp(w + (p.x - m.x) * 1.4, -120, 120);
+      m = p;
+    },
+    () => (m = null),
+  );
+  const X = x.w / 2,
+    Y = x.h / 2 + 26;
+  let e = 0;
+  loop(el, (dt, t) => {
+    w *= 0.97;
+    if ((e -= dt) < 0) {
+      e = 0.035;
+      S.push({ x: X + Math.sin(t * 2) * 5, y: Y, a: 0, p: t });
+    }
+    x.clearRect(0, 0, x.w, x.h);
+    x.fillStyle = P;
+    S = S.filter(s => {
+      s.a += dt;
+      s.y -= 42 * dt;
+      s.x += (Math.sin(s.p * 2.2 + s.a * 2.4) * 22 * s.a * 0.6 + w * s.a * 0.6) * dt;
+      x.globalAlpha = clamp(0.42 - s.a * 0.1);
+      x.beginPath();
+      x.arc(s.x, s.y, 4 + s.a * 6, 0, 7);
+      x.fill();
+      return s.a < 4;
+    });
+    x.globalAlpha = 1;
+  });
+}
+</script>

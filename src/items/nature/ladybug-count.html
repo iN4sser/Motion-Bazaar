@@ -1,0 +1,89 @@
+<!--
+name: Ladybug Spots
+arabic: نقاط الدعسوقة
+how: tap
+-->
+<style>
+.w1,
+.w2 {
+  transition: 0.4s;
+  transform-origin: 160px 60px;
+}
+.fly .w1 {
+  transform: rotate(28deg);
+}
+.fly .w2 {
+  transform: rotate(-28deg);
+}
+.fly {
+  animation: f 1.2s ease-in-out;
+}
+@keyframes f {
+  50% {
+    transform: translateY(-34px) rotate(8deg);
+  }
+}
+.d circle {
+  animation: p 0.3s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes p {
+  from {
+    transform: scale(0);
+  }
+}
+</style>
+<button class="scene" aria-label="Add a spot">
+  <svg viewBox="0 0 320 220">
+    <ellipse class="fp" cx="160" cy="122" rx="52" ry="58" />
+    <g stroke-width="6">
+      <path
+        d="m102 92-20-10M94 126H70M104 156l-18 14M218 92l20-10M226 126h24M216 156l18 14M146 44l-14-18M174 44l14-18"
+      />
+    </g>
+    <path class="fi" d="M124 66a36 34 0 0 1 72 0z" />
+    <g class="w1">
+      <path class="fa" d="M160 60a70 68 0 0 0 0 134z" />
+      <g class="d"></g>
+    </g>
+    <g class="w2">
+      <path class="fa" d="M160 60a70 68 0 0 1 0 134z" />
+      <g class="d"></g>
+    </g>
+  </svg>
+</button>
+<script>
+el => {
+  const P = [
+      [128, 98],
+      [138, 134],
+      [112, 130],
+      [134, 168],
+      [146, 104],
+      [118, 158],
+    ],
+    G = qa(el, '.d'),
+    b = q(el, 'button');
+  let n = 1;
+  const draw = () =>
+    G.forEach((g, m) => {
+      while (g.children.length > n) g.lastChild.remove();
+      for (let i = g.children.length; i < n; i++)
+        g.insertAdjacentHTML(
+          'beforeend',
+          `<circle class="fi" cx="${m ? 320 - P[i][0] : P[i][0]}" cy="${P[i][1]}" r="8"/>`,
+        );
+    });
+  draw();
+  b.onclick = () => {
+    if (n === 6) {
+      n = 0;
+      b.classList.add('fly');
+      setTimeout(() => b.classList.remove('fly'), 1200);
+    }
+    n++;
+    draw();
+  };
+}
+</script>

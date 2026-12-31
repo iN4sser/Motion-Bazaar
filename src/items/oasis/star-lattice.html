@@ -1,0 +1,62 @@
+<!--
+name: Star Lattice
+arabic: زخرفة هندسية
+how: drag
+-->
+<style>
+.s {
+  position: absolute;
+  inset: 0;
+}
+</style>
+<canvas></canvas>
+<div class="s"></div>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    P = tint(el, 'p'),
+    R = 40;
+  slide(
+    q(el, '.s'),
+    v => {
+      x.clearRect(0, 0, x.w, x.h);
+      const n = 8,
+        a0 = 0.3927,
+        th = 0.5 + v * 0.75;
+      for (let y = R - 10; y < x.h + R; y += R * 2)
+        for (let X = ((x.w / 2) % (R * 2)) - R * 2; X < x.w + R; X += R * 2) {
+          const pt = (r, a) => [X + Math.cos(a) * r, y + Math.sin(a) * r],
+            r2 = R * (0.32 + v * 0.5);
+          x.beginPath();
+          for (let i = 0; i < n * 2; i++) x.lineTo(...pt(i % 2 ? r2 : R * 1.08, i * a0));
+          x.closePath();
+          x.fillStyle = A;
+          x.fill();
+          x.strokeStyle = P;
+          x.lineWidth = 2.5;
+          x.stroke();
+          x.beginPath();
+          for (let i = 0; i < n * 2; i++) x.lineTo(...pt(i % 2 ? r2 * 0.34 : r2 * 0.72, i * a0 + th));
+          x.closePath();
+          x.fillStyle = Y;
+          x.fill();
+          x.stroke();
+          x.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const a = i * 0.7854,
+              r = i % 2 ? R * 0.2 : R * 0.44;
+            x.lineTo(X + R + Math.cos(a + th) * r, y + R + Math.sin(a + th) * r);
+          }
+          x.closePath();
+          x.fillStyle = Y;
+          x.fill();
+          x.stroke();
+        }
+    },
+    0.4,
+    { label: 'Pattern' },
+  );
+}
+</script>

@@ -1,0 +1,52 @@
+<!--
+name: Campfire
+arabic: نار المخيم
+how: tap
+-->
+<style>
+.f {
+  transform-origin: 50% 100%;
+  transform: scale(0);
+}
+.on .f {
+  transform: none;
+}
+.on .f path {
+  animation: l 0.5s alternate infinite;
+}
+.on .f path + path {
+  animation-duration: 0.37s;
+}
+.f path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes l {
+  to {
+    transform: scale(1.08, 0.88) skewX(4deg);
+  }
+}
+.g {
+  opacity: 0;
+  transition: 0.6s;
+}
+.on .g {
+  opacity: 0.25;
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Campfire">
+  <svg viewBox="0 0 320 220">
+    <circle class="fb g" cx="160" cy="135" r="88" />
+    <g class="f mv">
+      <path
+        class="fa"
+        d="M160 50c10 30 42 42 42 78a42 42 0 0 1-84 0c0-22 14-30 18-48 8 6 12 12 12 20 10-12 14-28 12-50Z"
+      />
+      <path class="fb" d="M162 98c4 16 20 22 20 40a21 21 0 0 1-42 0c0-16 16-22 22-40Z" />
+    </g>
+    <g stroke-width="16"><path d="m110 188 100-24M110 164l100 24" /></g>
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

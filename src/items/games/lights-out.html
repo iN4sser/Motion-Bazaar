@@ -1,0 +1,51 @@
+<!--
+name: Lights Out
+arabic: أطفئ الأنوار
+how: tap
+-->
+<style>
+.g {
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  gap: 6px;
+}
+button {
+  height: 44px;
+  border-radius: 12px;
+  background: var(--i);
+  transition: 0.25s;
+}
+.on {
+  background: var(--b);
+  box-shadow: 0 0 18px var(--b);
+}
+.won button {
+  background: var(--a);
+}
+</style>
+<div class="g"></div>
+<script>
+el => {
+  const g = q(el, '.g');
+  g.innerHTML = rep(16, i => `<button aria-label="Light ${i + 1}"></button>`);
+  const B = qa(g, 'button');
+  const hit = i =>
+    [i, i - 4, i + 4, i % 4 ? i - 1 : -1, i % 4 < 3 ? i + 1 : -1].forEach(k => {
+      const b = B[k];
+      if (b) b.setAttribute('aria-pressed', b.classList.toggle('on'));
+    });
+  const mix = () => {
+    g.classList.remove('won');
+    [1, 6, 9, 12].forEach((i, n) => hit((i + ((n * Math.random() * 4) | 0)) % 16));
+  };
+  mix();
+  B.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (g.classList.contains('won')) return mix();
+        hit(i);
+        if (!q(g, '.on')) g.classList.add('won');
+      }),
+  );
+}
+</script>

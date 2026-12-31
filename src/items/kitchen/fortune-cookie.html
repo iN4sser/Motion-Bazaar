@@ -1,0 +1,68 @@
+<!--
+name: Fortune Cookie
+arabic: بسكويت الحظ
+how: tap
+-->
+<style>
+button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.l,
+.r {
+  transition: 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.on .l {
+  transform: translate(-62px, 8px) rotate(-24deg);
+  transform-origin: 130px 110px;
+}
+.on .r {
+  transform: translate(62px, 8px) rotate(24deg);
+  transform-origin: 190px 110px;
+}
+p {
+  position: absolute;
+  left: 50%;
+  top: 92px;
+  translate: -50%;
+  background: var(--p);
+  padding: 8px 14px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  transform: scaleX(0);
+  transition: 0.4s;
+  border-radius: 3px;
+}
+.on p {
+  transform: none;
+  transition: 0.4s 0.2s;
+}
+</style>
+<button class="scene" style="inset: auto">
+  <svg viewBox="0 0 320 220">
+    <path class="l fb" d="M160 66q-70-6-76 62 24 24 50 4 4-14 26-14l-8-16 8-14z" />
+    <path class="r fb" d="M160 66q70-6 76 62-24 24-50 4-4-14-26-14l-8-16 8-14z" />
+  </svg>
+  <p></p>
+</button>
+<script>
+el => {
+  const F = [
+    'A good idea is on its way',
+    'Say yes to the next trip',
+    'Your patience pays off soon',
+    'Call an old friend today',
+    'Small steps, long road',
+  ];
+  let n = (Math.random() * 5) | 0;
+  const b = q(el, 'button'),
+    p = q(el, 'p');
+  b.setAttribute('aria-label', 'Open the cookie');
+  p.textContent = F[n];
+  b.onclick = () => {
+    if (!b.classList.toggle('on')) setTimeout(() => (p.textContent = F[(n = (n + 1) % 5)]), 400);
+  };
+}
+</script>

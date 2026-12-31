@@ -1,0 +1,73 @@
+<!--
+name: Popcorn
+arabic: فشار
+how: tap
+-->
+<style>
+.b {
+  position: absolute;
+  left: 110px;
+  bottom: 16px;
+  width: 100px;
+  height: 96px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--a) 0 20px,
+    var(--p) 20px 40px
+  );
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+  z-index: 2;
+}
+button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+i.k {
+  position: absolute;
+  width: 24px;
+  height: 22px;
+  background:
+    radial-gradient(circle at 30% 34%, var(--p) 8px, transparent 9px),
+    radial-gradient(circle at 70% 34%, var(--p) 8px, transparent 9px),
+    radial-gradient(circle at 50% 72%, var(--p) 8px, transparent 9px),
+    radial-gradient(circle, var(--b) 5px, transparent 6px);
+  filter: drop-shadow(0 1px 1px #0004);
+}
+</style>
+<div class="scene">
+  <button aria-label="Pop"></button>
+  <i class="b"></i>
+</div>
+<script>
+el => {
+  const s = q(el, '.scene');
+  let n = 0;
+  const put = (X, Y) => {
+    const k = document.createElement('i');
+    k.className = 'k';
+    k.style.cssText = `left:${X}px;top:${Y}px;pointer-events:none`;
+    s.append(k);
+    return k;
+  };
+  for (let i = 0; i < 9; i++) put(106 + (i % 5) * 19 + (i > 4 ? 10 : 0), 88 - (i > 4 ? 15 : 0) + (i % 2) * 4);
+  q(el, 'button').onclick = () => {
+    for (let i = 0; i < 6; i++) {
+      const k = put(148, 80),
+        x = rnd(-120, 120);
+      k.animate(
+        [
+          { transform: 'scale(.2)' },
+          {
+            transform: `translate(${x * 0.6}px,${rnd(-90, -50)}px) rotate(${x * 2}deg)`,
+            easing: 'ease-in',
+            offset: 0.45,
+          },
+          { transform: `translate(${x}px,${150}px) rotate(${x * 4}deg)` },
+        ],
+        { duration: rnd(800, 1200), delay: i * 60, easing: 'ease-out', fill: 'both' },
+      ).onfinish = () => k.remove();
+    }
+  };
+}
+</script>

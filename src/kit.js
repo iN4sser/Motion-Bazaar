@@ -214,3 +214,22 @@ const burst = (
     ).onfinish = () => p.remove();
   }
 };
+// Repeat markup: rep(3, i => `<i>${i}</i>`).
+const rep = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+// A short soft note. The browser allows sound only after a tap or key press.
+const tone = (hz = 440, sec = 0.4, type = 'sine', loud = 0.12) => {
+  if (globalThis.fidgetMute) return;
+  const C = (globalThis.toneCtx ??= new AudioContext()),
+    o = C.createOscillator(),
+    g = C.createGain(),
+    t = C.currentTime;
+  C.resume();
+  o.type = type;
+  o.frequency.value = hz;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(loud, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + sec);
+  o.connect(g).connect(C.destination);
+  o.start(t);
+  o.stop(t + sec);
+};

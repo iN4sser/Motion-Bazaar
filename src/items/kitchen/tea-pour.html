@@ -1,0 +1,87 @@
+<!--
+name: Pour Tea
+arabic: صبّ الشاي
+how: hold
+-->
+<style>
+.p {
+  transform-origin: 110px 80px;
+  transition: 0.4s;
+}
+.on .p {
+  transform: rotate(32deg);
+}
+.s {
+  opacity: 0;
+  transition: 0.2s;
+}
+.on .s {
+  opacity: 1;
+  transition: 0.2s 0.25s;
+}
+.l {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--v, 0));
+}
+.v path {
+  opacity: var(--v, 0);
+  animation: v 1.8s infinite ease-in-out alternate;
+}
+@keyframes v {
+  to {
+    transform: translateY(-8px);
+  }
+}
+</style>
+<button class="scene" aria-label="Hold to pour">
+  <svg viewBox="0 0 320 220">
+    <g class="p">
+      <path class="fa" d="M60 60h72q14 0 14 20 0 40-50 40T46 80q0-20 14-20z" />
+      <path stroke="var(--a)" stroke-width="13" d="M138 92q26-4 34-28" />
+      <path stroke="var(--a)" stroke-width="9" d="M50 74q-28 2-22 20 6 14 30 8" />
+      <rect class="fi" x="72" y="46" width="48" height="14" rx="7" />
+      <circle class="fi" cx="96" cy="40" r="7" />
+    </g>
+    <path class="s" stroke="var(--b)" stroke-width="7" d="M184 92q14 10 16 70" />
+    <g class="v" stroke-width="3" stroke="var(--p)">
+      <path d="M194 120q-6-8 0-16" />
+      <path d="M216 120q-6-8 0-16" />
+    </g>
+    <clipPath id="c"><path d="M170 134h64l-8 56h-48z" /></clipPath>
+    <path class="fp" opacity=".7" d="M170 134h64l-8 56h-48z" />
+    <g clip-path="url(#c)"><rect class="l fb" x="168" y="142" width="70" height="50" /></g>
+    <rect class="fi" x="152" y="190" width="100" height="8" rx="4" />
+  </svg>
+</button>
+<script>
+el => {
+  const b = q(el, 'button');
+  let v = 0,
+    on = 0;
+  const set = k => {
+    on = k;
+    b.classList.toggle('on', k);
+  };
+  b.onpointerdown = () => {
+    if (v >= 1) v = 0;
+    set(true);
+  };
+  b.onpointerup = b.onpointerleave = () => set(false);
+  b.onkeydown = e => {
+    if (e.key === ' ' && !on) set(true);
+  };
+  b.onkeyup = () => set(false);
+  loop(
+    el,
+    dt => {
+      if (on) {
+        v = Math.min(1, v + dt * 0.5);
+        if (v === 1) set(false);
+      }
+      b.style.setProperty('--v', v);
+    },
+    1,
+  );
+}
+</script>

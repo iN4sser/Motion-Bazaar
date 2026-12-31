@@ -1,0 +1,100 @@
+<!--
+name: Thunder Cloud
+arabic: سحابة رعد
+how: tap
+-->
+<style>
+.c {
+  transition: 0.2s;
+}
+.go .c {
+  animation: c 0.1s 5 alternate;
+}
+@keyframes c {
+  from {
+    transform: translateX(-4px);
+  }
+  to {
+    transform: translateX(4px);
+  }
+}
+.b {
+  opacity: 0;
+}
+.go .b {
+  animation: b 0.7s;
+}
+@keyframes b {
+  0%,
+  30%,
+  60% {
+    opacity: 1;
+  }
+  20%,
+  45%,
+  to {
+    opacity: 0;
+  }
+}
+.fl {
+  position: absolute;
+  inset: 0;
+  background: var(--p);
+  opacity: 0;
+  pointer-events: none;
+}
+.go ~ .fl {
+  animation: fl 0.5s;
+}
+@keyframes fl {
+  0%,
+  40% {
+    opacity: 0.8;
+  }
+  20%,
+  to {
+    opacity: 0;
+  }
+}
+.e {
+  transition: 0.15s;
+}
+.go .e {
+  transform: translateY(2px) scaleY(0.5);
+  transform-origin: 0 86px;
+}
+</style>
+<button class="scene" aria-label="Thunder">
+  <svg viewBox="0 0 320 220">
+    <path class="b fb" stroke="none" />
+    <g class="c">
+      <path class="fi" d="M88 130a34 34 0 0 1 2-68 52 52 0 0 1 98-12 40 40 0 0 1 52 38 21 21 0 0 1-4 42z" />
+      <g class="e fp">
+        <circle cx="140" cy="88" r="6" />
+        <circle cx="184" cy="88" r="6" />
+      </g>
+      <path stroke="var(--p)" stroke-width="4" d="M152 106q10-7 20 0" />
+    </g>
+  </svg>
+</button>
+<i class="fl"></i>
+<script>
+el => {
+  const b = q(el, 'button'),
+    p = q(el, '.b');
+  b.onclick = () => {
+    let X = 160,
+      L = [[X, 126]],
+      R = [];
+    for (let y = 146; y < 214; y += 18) {
+      X += rnd(-26, 26);
+      L.push([X, y]);
+      R.unshift([X + 9, y - 3]);
+    }
+    p.setAttribute('d', 'M' + [...L, ...R, [172, 126]].map(a => a.join(' ')).join('L') + 'z');
+    b.classList.remove('go');
+    void b.offsetWidth;
+    b.classList.add('go');
+  };
+}
+</script>

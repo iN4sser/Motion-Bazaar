@@ -1,0 +1,99 @@
+<!--
+name: Drum Kit
+arabic: طقم طبول
+how: tap
+-->
+<style>
+button {
+  position: absolute;
+  border-radius: 50%;
+}
+.hit {
+  animation: h 0.22s;
+}
+@keyframes h {
+  40% {
+    transform: scale(0.9);
+  }
+}
+.d {
+  background: var(--p);
+  border: 9px solid var(--a);
+}
+.c {
+  background: var(--b);
+  height: 22px;
+}
+.c.hit {
+  animation: c 0.4s;
+}
+@keyframes c {
+  25% {
+    transform: rotate(-9deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+}
+.d.s {
+  border-color: var(--i);
+}
+i.p {
+  position: absolute;
+  width: 5px;
+  background: var(--i);
+  z-index: -1;
+}
+.scene {
+  z-index: 0;
+}
+</style>
+<div class="scene">
+  <i class="p" style="left: 52px; top: 54px; height: 150px"></i>
+  <i class="p" style="left: 264px; top: 42px; height: 162px"></i>
+  <button class="c" style="left: 14px; top: 44px; width: 82px" aria-label="Hi-hat"></button>
+  <button class="c" style="left: 220px; top: 32px; width: 94px" aria-label="Cymbal"></button>
+  <button class="d" style="left: 104px; top: 86px; width: 120px; height: 120px" aria-label="Kick"></button>
+  <button class="d s" style="left: 84px; top: 32px; width: 70px; height: 70px" aria-label="High tom"></button>
+  <button class="d s" style="left: 160px; top: 28px; width: 76px; height: 76px" aria-label="Low tom"></button>
+  <button class="d" style="left: 26px; top: 120px; width: 72px; height: 72px" aria-label="Snare"></button>
+</div>
+<script>
+el => {
+  const S = [
+    [() => tone(7200, 0.08, 'square', 0.03)],
+    [
+      () => {
+        tone(5200, 0.7, 'square', 0.02);
+        tone(6700, 0.5, 'square', 0.02);
+      },
+    ],
+    [
+      () => {
+        tone(62, 0.35, 'sine', 0.5);
+        tone(110, 0.06, 'triangle', 0.3);
+      },
+    ],
+    [() => tone(210, 0.25, 'sine', 0.3)],
+    [() => tone(140, 0.3, 'sine', 0.35)],
+    [
+      () => {
+        tone(190, 0.1, 'triangle', 0.3);
+        tone(3300, 0.12, 'sawtooth', 0.04);
+      },
+    ],
+  ];
+  qa(el, 'button').forEach((b, i) => {
+    const hit = () => {
+      S[i][0]();
+      b.classList.remove('hit');
+      void b.offsetWidth;
+      b.classList.add('hit');
+    };
+    b.onpointerdown = hit;
+    b.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') hit();
+    };
+  });
+}
+</script>

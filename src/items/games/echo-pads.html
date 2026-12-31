@@ -1,0 +1,103 @@
+<!--
+name: Echo Pads
+arabic: كرّر النغمة
+how: tap
+-->
+<style>
+.g {
+  display: grid;
+  grid-template-columns: 86px 86px;
+  gap: 8px;
+}
+button {
+  height: 82px;
+  background: var(--c);
+  opacity: 0.45;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+button:nth-child(1) {
+  border-radius: 70px 14px 14px;
+  --c: var(--a);
+}
+button:nth-child(2) {
+  border-radius: 14px 70px 14px 14px;
+  --c: var(--b);
+}
+button:nth-child(3) {
+  border-radius: 14px 14px 14px 70px;
+  --c: var(--i);
+}
+button:nth-child(4) {
+  border-radius: 14px 14px 70px;
+  --c: var(--p);
+}
+.lit {
+  opacity: 1;
+  transform: scale(1.05);
+}
+p {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--g);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 20px;
+  pointer-events: none;
+}
+</style>
+<div class="g">
+  <button aria-label="Pad 1"></button>
+  <button aria-label="Pad 2"></button>
+  <button aria-label="Pad 3"></button>
+  <button aria-label="Pad 4"></button>
+</div>
+<p>Go</p>
+<script>
+el => {
+  const B = qa(el, 'button'),
+    N = [262, 330, 392, 523];
+  let S = [],
+    at = 0,
+    busy = 0;
+  const lit = i => {
+    B[i].classList.add('lit');
+    tone(N[i], 0.35, 'triangle');
+    setTimeout(() => B[i].classList.remove('lit'), 260);
+  };
+  const next = () => {
+    busy = 1;
+    at = 0;
+    S.push((Math.random() * 4) | 0);
+    q(el, 'p').textContent = S.length;
+    S.forEach((s, i) =>
+      setTimeout(
+        () => {
+          if (el.isConnected) lit(s);
+          if (i === S.length - 1) busy = 0;
+        },
+        600 + i * 420,
+      ),
+    );
+  };
+  B.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (busy) return;
+        lit(i);
+        if (!S.length) return next();
+        if (S[at] !== i) {
+          S = [];
+          q(el, 'p').textContent = 'Go';
+          tone(110, 0.5, 'sawtooth', 0.06);
+        } else if (++at === S.length) next();
+      }),
+  );
+}
+</script>

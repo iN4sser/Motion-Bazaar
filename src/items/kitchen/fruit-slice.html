@@ -1,0 +1,75 @@
+<!--
+name: Slice the Fruit
+arabic: قطّع الفاكهة
+how: tap
+-->
+<style>
+button {
+  position: absolute;
+  inset: 0;
+}
+.f {
+  transition: 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.on .x {
+  transform: translateX(-40px) rotate(-14deg);
+  transform-origin: 110px 150px;
+}
+.on .y {
+  transform: translateX(40px) rotate(14deg);
+  transform-origin: 210px 150px;
+}
+.in {
+  opacity: 0;
+  transition: 0.05s 0.08s;
+}
+.on .in {
+  opacity: 1;
+}
+.k {
+  transform: translateY(-122px);
+  transition: 0.35s;
+}
+.cut .k {
+  animation: k 0.35s ease-in;
+}
+@keyframes k {
+  45% {
+    transform: translateY(30px);
+  }
+}
+</style>
+<button class="scene" aria-label="Slice">
+  <svg viewBox="0 0 320 220">
+    <g class="f x">
+      <path class="fa" d="M160 46a64 64 0 0 0 0 128z" />
+      <path stroke="var(--p)" stroke-width="7" opacity=".5" d="M116 92q-10 18-4 38" />
+      <g class="in">
+        <path class="fp" d="M160 46a30 64 0 0 1 0 128 30 64 0 0 1 0-128z" />
+        <path class="fb" d="M160 54a24 56 0 0 1 0 112 24 56 0 0 1 0-112z" />
+        <path stroke="var(--p)" d="M160 56v108M138 88l44 44M182 88l-44 44" />
+      </g>
+    </g>
+    <g class="f y">
+      <path class="fa" d="M160 46a64 64 0 0 1 0 128z" />
+      <path fill="#2f8f4e" stroke="none" d="M162 48q10-28 46-24-8 30-46 24z" />
+    </g>
+    <g class="k">
+      <path class="fp" stroke="var(--i)" style="stroke: var(--i)" d="M152 40h16v110q-16-6-16-30z" />
+      <path class="fi" d="M150 0h20v42h-20z" />
+    </g>
+  </svg>
+</button>
+<script>
+el => {
+  const b = q(el, 'button');
+  b.onclick = () => {
+    if (b.classList.contains('on')) {
+      b.classList.remove('on', 'cut');
+      return;
+    }
+    b.classList.add('cut');
+    setTimeout(() => b.classList.add('on'), calm() ? 0 : 150);
+  };
+}
+</script>

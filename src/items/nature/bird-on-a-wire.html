@@ -1,0 +1,53 @@
+<!--
+name: Birds on a Wire
+arabic: طيور على السلك
+how: tap
+-->
+<style>
+svg {
+  cursor: pointer;
+}
+.b {
+  transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.b.off {
+  transform: translate(var(--x), -240px) !important;
+  transition: 0.8s cubic-bezier(0.5, 0, 0.8, 0.4);
+}
+.b:hover .h {
+  transform: translateY(-3px);
+}
+.h {
+  transition: 0.2s;
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220">
+    <path class="w" stroke-width="4" d="M-10 130q170 30 340 0" />
+    <g class="g"></g>
+  </svg>
+</div>
+<script>
+el => {
+  const g = q(el, '.g'),
+    C = ['fa', 'fb', 'fi', 'fa', 'fp'];
+  g.innerHTML = rep(5, i => {
+    const x = 44 + i * 58,
+      y = 130 + (1 - ((x - 160) / 170) ** 2) * 15;
+    return `<g class="b" tabindex="0" role="button" aria-label="Bird ${i + 1}" style="--x:${(i - 2) * 60}px"><g transform="translate(${x} ${y})"><path stroke-width="3" d="M-4-6v7M4-6v7"/><path class="${C[i]}" d="M-18-24q0-22 20-22 18 0 18 20 0 22-20 22-8 0-14-6l-14 8z"/><g class="h"><circle class="${C[i] === 'fi' ? 'fp' : 'fi'}" cx="8" cy="-32" r="3"/><path class="${C[i] === 'fb' ? 'fa' : 'fb'}" d="m19-32 11 4-11 4z"/></g></g></g>`;
+  });
+  qa(g, '.b').forEach((b, i, L) => {
+    const go = () => {
+      for (let k = 0; k < 5; k++) setTimeout(() => L[k].classList.add('off'), Math.abs(k - i) * 90);
+      setTimeout(() => L.forEach((x, k) => setTimeout(() => x.classList.remove('off'), k * 130)), 1900);
+    };
+    b.onclick = go;
+    b.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        go();
+      }
+    };
+  });
+}
+</script>

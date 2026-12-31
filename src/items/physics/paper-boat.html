@@ -1,0 +1,51 @@
+<!--
+name: Paper Boat
+arabic: قارب ورقي
+how: hover
+-->
+<style>
+.scene {
+  cursor: crosshair;
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220">
+    <circle class="fb" cx="262" cy="48" r="24" />
+    <g class="b"><path class="fp" d="M-46-20h92L28 8h-56z" /><path class="fp" d="M0-56 26-20h-52z" /><path stroke-width="2.500" d="M-46-20h92L28 8h-56zM0-56 26-20h-52zM0-56V-20" /></g>
+    <path class="w" fill="#3d9fe0" stroke="none" />
+  </svg>
+</div>
+<script>
+el => {
+  const N = 41,
+    y = Array(N).fill(0),
+    s = Array(N).fill(0),
+    boat = q(el, '.b'),
+    sea = q(el, '.w');
+  let x = 160,
+    vx = 0,
+    lx = 0;
+  hover(q(el, '.scene'), p => {
+    const i = Math.round(p.fx * (N - 1)),
+      f = clamp(Math.abs(p.x - lx) / 8);
+    lx = p.x;
+    for (let k = -2; k < 3; k++) if (s[i + k] !== undefined) s[i + k] += f * 46 * (1 - Math.abs(k) / 3);
+  });
+  loop(el, (dt, t) => {
+    for (let r = 0; r < 3; r++) {
+      const h = dt / 3;
+      for (let i = 0; i < N; i++) s[i] += (((y[i - 1] ?? y[i]) + (y[i + 1] ?? y[i]) - 2 * y[i]) * 420 - y[i] * 5 - s[i] * 0.9) * h;
+      for (let i = 0; i < N; i++) y[i] = clamp(y[i] + s[i] * h, -34, 34);
+    }
+    const at = i => 146 + y[clamp(Math.round(i), 0, N - 1)] + Math.sin(t * 1.6 + i / 4) * 3,
+      c = x / 8,
+      tilt = (at(c + 4) - at(c - 4)) / 64;
+    vx = (vx + tilt * 220 * dt) * (1 - dt);
+    x += vx * dt;
+    if (x < 50 || x > 270) vx *= -0.6;
+    x = clamp(x, 50, 270);
+    boat.setAttribute('transform', `translate(${x} ${(at(c - 2) + at(c) + at(c + 2)) / 3 + 4}) rotate(${clamp(tilt * 50, -28, 28)})`);
+    sea.setAttribute('d', `M0 220${rep(N, i => `L${i * 8} ${at(i).toFixed(1)}`)}V220z`);
+  });
+}
+</script>

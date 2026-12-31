@@ -1,0 +1,116 @@
+<!--
+name: Number Crane
+arabic: رافعة الأرقام
+how: tap
+-->
+<style>
+.c {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.3, 1);
+}
+.o {
+  position: absolute;
+  left: -1px;
+  top: 26px;
+  width: 3px;
+  background: var(--i);
+  height: calc(30px + var(--h) * 52px);
+  transition: 0.35s;
+}
+.h {
+  position: absolute;
+  left: -14px;
+  width: 28px;
+  height: 12px;
+  border-radius: 6px 6px 0 0;
+  background: var(--i);
+  top: calc(54px + var(--h) * 52px);
+  transition: 0.35s;
+}
+button {
+  position: absolute;
+  bottom: 22px;
+  width: 44px;
+  height: 50px;
+  border-radius: 10px;
+  background: var(--a);
+  color: var(--p);
+  font-size: 20px;
+  font-weight: 700;
+  transition: 0.6s cubic-bezier(0.4, 0, 0.3, 1);
+}
+.r {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18px;
+  height: 10px;
+  background: var(--b);
+}
+.g {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  height: 10px;
+  background: var(--i);
+}
+p {
+  position: absolute;
+  right: 14px;
+  top: 40px;
+  font-size: 30px;
+  font-weight: 700;
+}
+</style>
+<div class="scene">
+  <i class="r"></i>
+  <i class="g"></i>
+  <div class="c">
+    <i class="o"></i>
+    <i class="h"></i>
+  </div>
+  <p>0</p>
+</div>
+<script>
+el => {
+  const s = q(el, '.scene'),
+    c = q(el, '.c'),
+    p = q(el, 'p');
+  let n = 0,
+    busy;
+  s.insertAdjacentHTML(
+    'beforeend',
+    rep(6, i => `<button style="left:${12 + i * 51}px">${i + 1}</button>`),
+  );
+  const go = (x, h) => {
+      c.style.transform = `translateX(${x}px)`;
+      c.style.setProperty('--h', h);
+    },
+    z = k => new Promise(r => setTimeout(r, calm() ? 0 : k));
+  go(160, 0);
+  qa(s, 'button').forEach(
+    (b, i) =>
+      (b.onclick = async () => {
+        if (busy) return;
+        busy = 1;
+        const x = 34 + i * 51;
+        go(x, 0);
+        await z(620);
+        go(x, 1);
+        await z(360);
+        go(x, 0);
+        b.style.transitionDuration = '.35s';
+        b.style.transform = 'translateY(-52px)';
+        await z(380);
+        n += i + 1;
+        p.textContent = n;
+        await z(260);
+        b.style.transform = '';
+        busy = 0;
+      }),
+  );
+}
+</script>

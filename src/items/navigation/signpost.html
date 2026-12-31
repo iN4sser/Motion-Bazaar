@@ -1,0 +1,57 @@
+<!--
+name: Signpost
+arabic: لوحة الاتجاهات
+how: tap
+-->
+<style>
+button {
+  position: absolute;
+  left: 92px;
+  width: 142px;
+  height: 38px;
+  background: var(--c);
+  clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%);
+  font-weight: 700;
+  color: var(--t);
+  transition: 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+button:nth-of-type(2n) {
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%);
+}
+.on {
+  transform: scale(1.16);
+}
+button:not(.on) {
+  transform: rotate(var(--r)) scale(0.92);
+}
+i {
+  position: absolute;
+  left: 153px;
+  top: 14px;
+  width: 14px;
+  height: 200px;
+  border-radius: 7px 7px 0 0;
+  background: var(--i);
+}
+</style>
+<div class="scene"><i></i></div>
+<script>
+el => {
+  const s = q(el, '.scene');
+  s.insertAdjacentHTML(
+    'beforeend',
+    [
+      ['Beach', 'b', 74],
+      ['Old Town', 'a', 86],
+      ['Museum', 'p', 74],
+      ['Station', 'a', 86],
+    ]
+      .map(
+        ([n, c, l], i) =>
+          `<button style="top:${26 + i * 43}px;left:${l + 10}px;--c:var(--${c});--t:${c === 'a' ? 'var(--p)' : c === 'b' ? '#1c1a22' : 'var(--i)'};--r:${i % 2 ? 5 : -5}deg">${n}</button>`,
+      )
+      .join(''),
+  );
+  pick(qa(s, 'button'), null, 0);
+}
+</script>

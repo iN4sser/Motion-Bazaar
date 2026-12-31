@@ -1,0 +1,79 @@
+<!--
+name: Pizza Builder
+arabic: اصنع البيتزا
+how: tap
+-->
+<style>
+.p {
+  position: absolute;
+  inset: 14px 128px 14px 0;
+  width: 192px;
+  height: 192px;
+}
+.b {
+  position: absolute;
+  right: 8px;
+  top: 22px;
+  display: grid;
+  gap: 8px;
+}
+.b button {
+  width: 96px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--p);
+  font-weight: 600;
+  font-size: 14px;
+}
+.t > * {
+  animation: t 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes t {
+  from {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+</style>
+<div class="scene">
+  <svg class="p" viewBox="0 0 200 200" style="inset: 14px auto auto 14px; width: 192px; height: 192px">
+    <circle fill="#d99a4e" stroke="none" cx="100" cy="100" r="96" />
+    <circle fill="#f6c945" stroke="none" cx="100" cy="100" r="80" />
+    <g class="t"></g>
+  </svg>
+  <div class="b">
+    <button>Pepperoni</button>
+    <button>Olives</button>
+    <button>Basil</button>
+  </div>
+</div>
+<script>
+el => {
+  const g = q(el, '.t'),
+    S = [
+      '<circle fill="#cf3a24" stroke="none" cx="X" cy="Y" r="12"/>',
+      '<circle fill="none" stroke="#1c1a22" stroke-width="5" cx="X" cy="Y" r="6"/>',
+      '<ellipse fill="#2f8f4e" stroke="none" cx="X" cy="Y" rx="13" ry="7"/>',
+    ];
+  let n = 0;
+  const add = i => {
+    if (n > 34) {
+      g.innerHTML = '';
+      n = 0;
+    }
+    for (let k = 0; k < 4; k++) {
+      const a = n * 2.4,
+        r = 16 + Math.sqrt(n) * 10.5;
+      n++;
+      g.insertAdjacentHTML(
+        'beforeend',
+        S[i].replace('X', 100 + Math.cos(a) * r).replace('Y', 100 + Math.sin(a) * r),
+      );
+    }
+  };
+  add(0);
+  qa(el, 'button').forEach((b, i) => (b.onclick = () => add(i)));
+}
+</script>

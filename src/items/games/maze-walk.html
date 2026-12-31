@@ -1,0 +1,97 @@
+<!--
+name: Maze Walk
+arabic: المتاهة
+how: drag
+-->
+<style>
+.g {
+  position: relative;
+  width: 204px;
+  height: 204px;
+}
+svg {
+  width: 100%;
+  height: 100%;
+}
+.p {
+  transition: 0.12s;
+}
+.g:focus-visible {
+  outline-offset: 6px;
+}
+</style>
+<div class="g" tabindex="0" role="application" aria-label="Maze, use the arrow keys or drag">
+  <svg viewBox="-3 -3 206 206">
+    <path class="m" stroke-width="5" />
+    <path class="e fb" d="M165 165h30v30h-30z" />
+    <circle class="p fa" r="12" />
+  </svg>
+</div>
+<script>
+el => {
+  const g = q(el, '.g'),
+    p = q(el, '.p');
+  let W, X, Y;
+  const set = () => {
+    W = Array.from({ length: 25 }, () => [1, 1, 1, 1]);
+    const D = [
+        [0, -1],
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+      ],
+      seen = new Set([0]),
+      s = [0];
+    while (s.length) {
+      const c = s.at(-1),
+        o = D.map(([a, b], k) => [(c % 5) + a, ((c / 5) | 0) + b, k]).filter(
+          ([a, b]) => a >= 0 && b >= 0 && a < 5 && b < 5 && !seen.has(b * 5 + a),
+        );
+      if (!o.length) {
+        s.pop();
+        continue;
+      }
+      const [a, b, k] = o[(Math.random() * o.length) | 0],
+        n = b * 5 + a;
+      W[c][k] = 0;
+      W[n][(k + 2) % 4] = 0;
+      seen.add(n);
+      s.push(n);
+    }
+    let d = '';
+    W.forEach((w, i) => {
+      const x = (i % 5) * 40,
+        y = ((i / 5) | 0) * 40;
+      if (w[0]) d += `M${x} ${y}h40`;
+      if (w[3]) d += `M${x} ${y}v40`;
+      if (w[1]) d += `M${x + 40} ${y}v40`;
+      if (w[2]) d += `M${x} ${y + 40}h40`;
+    });
+    q(el, '.m').setAttribute('d', d);
+    X = Y = 0;
+    go();
+  };
+  const go = k => {
+    if (k !== undefined && !W[Y * 5 + X][k]) {
+      X += [0, 1, 0, -1][k];
+      Y += [-1, 0, 1, 0][k];
+    }
+    p.style.transform = `translate(${X * 40 + 20}px,${Y * 40 + 20}px)`;
+    if (X === 4 && Y === 4) setTimeout(set, 500);
+  };
+  set();
+  g.onkeydown = e => {
+    const k = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'].indexOf(e.key);
+    if (k >= 0) {
+      e.preventDefault();
+      go(k);
+    }
+  };
+  drag(g, e => {
+    const a = ((e.x / 204) * 5) | 0,
+      b = ((e.y / 204) * 5) | 0;
+    if (a !== X && b === Y) go(a > X ? 1 : 3);
+    else if (b !== Y && a === X) go(b > Y ? 2 : 0);
+  });
+}
+</script>

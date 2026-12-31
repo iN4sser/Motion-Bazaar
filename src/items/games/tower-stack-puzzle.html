@@ -1,0 +1,111 @@
+<!--
+name: Tower of Hanoi
+arabic: برج هانوي
+how: tap
+-->
+<style>
+.r {
+  display: flex;
+  gap: 4px;
+}
+button {
+  width: 98px;
+  height: 150px;
+  position: relative;
+  border-radius: 14px;
+}
+button::before {
+  content: "";
+  position: absolute;
+  left: 46px;
+  top: 30px;
+  bottom: 10px;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--i);
+}
+button::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--i);
+}
+i {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--a);
+  width: calc(30px + var(--n) * 19px);
+  bottom: calc(14px + var(--y) * 25px);
+  z-index: 1;
+  transition: 0.2s;
+}
+i:nth-of-type(2n) {
+  filter: none;
+}
+.n2 {
+  background: var(--b);
+}
+.up {
+  transform: translateY(-22px);
+}
+p {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+</style>
+<div>
+  <p>0 moves</p>
+  <div class="r">
+    <button aria-label="Left peg"></button>
+    <button aria-label="Middle peg"></button>
+    <button aria-label="Right peg"></button>
+  </div>
+</div>
+<script>
+el => {
+  const B = qa(el, 'button');
+  let S = [[3, 2, 1], [], []],
+    h = -1,
+    n = 0;
+  const draw = () => {
+    B.forEach(
+      (b, i) =>
+        (b.innerHTML = S[i]
+          .map(
+            (d, y) =>
+              `<i class="${d === 2 ? 'n2' : ''} ${h === i && y === S[i].length - 1 ? 'up' : ''}" style="--n:${d};--y:${y}"></i>`,
+          )
+          .join('')),
+    );
+    q(el, 'p').textContent = S[2].length === 3 ? `Solved in ${n}` : n + ' moves';
+  };
+  B.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (S[2].length === 3) {
+          S = [[3, 2, 1], [], []];
+          n = 0;
+          h = -1;
+        } else if (h < 0) h = S[i].length ? i : -1;
+        else {
+          const d = S[h].at(-1);
+          if (h !== i && (S[i].at(-1) ?? 9) > d) {
+            S[i].push(S[h].pop());
+            n++;
+          }
+          h = -1;
+        }
+        draw();
+      }),
+  );
+  draw();
+}
+</script>

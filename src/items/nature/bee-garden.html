@@ -1,0 +1,102 @@
+<!--
+name: Bee Garden
+arabic: حديقة النحل
+how: hover
+-->
+<style>
+canvas {
+  cursor: none;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    W = x.w,
+    H = x.h;
+  const F = Array.from({ length: 6 }, (_, i) => ({
+    x: 34 + (i * (W - 68)) / 5,
+    y: H - 56 - ((i * 53) % 70),
+    s: 0,
+  }));
+  let b = { x: W / 2, y: 50 },
+    m = null,
+    tr = [];
+  hover(
+    c,
+    p => (m = p),
+    () => (m = null),
+  );
+  drag(
+    c,
+    p => (m = p),
+    () => (m = null),
+  );
+  loop(el, (dt, t) => {
+    const g = m ?? F[((t / 1.6) | 0) % 6],
+      gx = g.x,
+      gy = g.y - (m ? 0 : 16);
+    b.x += (gx - b.x) * Math.min(1, dt * 4) + Math.sin(t * 9) * 0.7;
+    b.y += (gy - b.y) * Math.min(1, dt * 4) + Math.cos(t * 11) * 0.9;
+    tr.push([b.x, b.y]);
+    if (tr.length > 46) tr.shift();
+    x.clearRect(0, 0, W, H);
+    F.forEach((f, i) => {
+      const d = Math.hypot(f.x - b.x, f.y - b.y);
+      f.s += ((d < 40 ? 1 : 0) - f.s) * 0.12;
+      x.strokeStyle = '#2f8f4e';
+      x.lineWidth = 5;
+      x.beginPath();
+      x.moveTo(f.x, H);
+      x.quadraticCurveTo(f.x + 6, (H + f.y) / 2, f.x, f.y);
+      x.stroke();
+      x.fillStyle = i % 2 ? P : A;
+      const r = 10 + f.s * 5;
+      for (let k = 0; k < 6; k++) {
+        const a = k * 1.047 + f.s;
+        x.beginPath();
+        x.arc(f.x + Math.cos(a) * r, f.y + Math.sin(a) * r, 8 + f.s * 2, 0, 7);
+        x.fill();
+      }
+      x.fillStyle = Y;
+      x.beginPath();
+      x.arc(f.x, f.y, 8, 0, 7);
+      x.fill();
+    });
+    x.setLineDash([1, 9]);
+    x.strokeStyle = I;
+    x.lineWidth = 2.5;
+    x.beginPath();
+    tr.forEach(p => x.lineTo(...p));
+    x.stroke();
+    x.setLineDash([]);
+    x.save();
+    x.translate(b.x, b.y);
+    x.scale(gx < b.x ? -1 : 1, 1);
+    x.fillStyle = P;
+    x.globalAlpha = 0.85;
+    const w = Math.abs(Math.sin(t * 40)) * 6;
+    x.beginPath();
+    x.ellipse(-4, -13, 6, 7 + w, -0.4, 0, 7);
+    x.ellipse(5, -13, 6, 7 + w, 0.4, 0, 7);
+    x.fill();
+    x.globalAlpha = 1;
+    x.fillStyle = Y;
+    x.beginPath();
+    x.ellipse(0, 0, 16, 11, 0, 0, 7);
+    x.fill();
+    x.fillStyle = I;
+    x.fillRect(-7, -10, 5, 20);
+    x.fillRect(2, -10.5, 5, 21);
+    x.beginPath();
+    x.arc(13, -2, 2.4, 0, 7);
+    x.fill();
+    x.restore();
+  });
+}
+</script>

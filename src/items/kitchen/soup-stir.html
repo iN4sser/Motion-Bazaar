@@ -1,0 +1,95 @@
+<!--
+name: Stir the Soup
+arabic: حرّك الحساء
+how: drag
+-->
+<style>
+canvas {
+  cursor: grab;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    X = x.w / 2,
+    Z = x.h / 2,
+    R = 92;
+  let w = 0.6,
+    a = 0,
+    l;
+  const B = Array.from({ length: 14 }, (_, i) => ({ a: i * 2.4, r: 16 + i * 4.4, k: i % 3 }));
+  let s = { x: 40, y: 0 };
+  const mv = p => {
+    s = { x: p.x - X, y: p.y - Z };
+    const d = Math.hypot(s.x, s.y);
+    if (d > 74) {
+      s.x *= 74 / d;
+      s.y *= 74 / d;
+    }
+    const n = Math.atan2(s.y, s.x);
+    if (l !== undefined) {
+      let e = n - l;
+      e = Math.atan2(Math.sin(e), Math.cos(e));
+      w = clamp(w + e * 0.8, -9, 9);
+    }
+    l = n;
+  };
+  hover(c, mv, () => (l = undefined));
+  drag(c, mv);
+  loop(
+    el,
+    dt => {
+      w *= 0.985;
+      x.clearRect(0, 0, x.w, x.h);
+      x.fillStyle = P;
+      x.beginPath();
+      x.arc(X, Z, R + 12, 0, 7);
+      x.fill();
+      x.fillStyle = A;
+      x.beginPath();
+      x.arc(X, Z, R, 0, 7);
+      x.fill();
+      a += w * dt;
+      x.strokeStyle = Y;
+      x.globalAlpha = 0.5;
+      x.lineWidth = 4;
+      for (let i = 0; i < 3; i++) {
+        x.beginPath();
+        for (let k = 0; k < 24; k++) {
+          const r = 10 + k * 3.2,
+            u = a + i * 2.1 - k * 0.05 * w;
+          x.lineTo(X + Math.cos(u) * r, Z + Math.sin(u) * r);
+        }
+        x.stroke();
+      }
+      x.globalAlpha = 1;
+      B.forEach(b => {
+        b.a += w * dt * (1.4 - b.r / 100);
+        const u = X + Math.cos(b.a) * b.r,
+          v = Z + Math.sin(b.a) * b.r;
+        x.fillStyle = [Y, P, I][b.k];
+        x.beginPath();
+        b.k ? x.arc(u, v, b.k === 1 ? 7 : 4, 0, 7) : x.roundRect(u - 7, v - 7, 14, 14, 4);
+        x.fill();
+      });
+      x.strokeStyle = I;
+      x.lineWidth = 9;
+      x.beginPath();
+      x.moveTo(X + s.x, Z + s.y);
+      x.lineTo(X + s.x * 0.4 + 96, Z + s.y * 0.4 - 110);
+      x.stroke();
+      x.fillStyle = I;
+      x.beginPath();
+      x.ellipse(X + s.x, Z + s.y, 17, 12, -0.8, 0, 7);
+      x.fill();
+    },
+    1,
+  );
+}
+</script>

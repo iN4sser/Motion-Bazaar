@@ -1,0 +1,78 @@
+<!--
+name: Henna Drawing
+arabic: رسم الحناء
+how: drag
+-->
+<style>
+canvas {
+  cursor: crosshair;
+}
+button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--p);
+  font-weight: 600;
+  font-size: 14px;
+}
+</style>
+<canvas></canvas>
+<button>Clear</button>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    X = x.w / 2,
+    Y = x.h / 2,
+    N = 8;
+  let l;
+  x.strokeStyle = x.fillStyle = A;
+  x.lineWidth = 3;
+  const put = (a, b) => {
+    for (let i = 0; i < N; i++)
+      for (const m of [1, -1]) {
+        x.save();
+        x.translate(X, Y);
+        x.rotate((i * 6.2832) / N);
+        x.scale(1, m);
+        x.beginPath();
+        x.moveTo(a.x - X, a.y - Y);
+        x.lineTo(b.x - X, b.y - Y);
+        x.stroke();
+        x.restore();
+      }
+  };
+  drag(
+    c,
+    p => {
+      put(l, p);
+      l = p;
+    },
+    null,
+    p => {
+      l = p;
+      put(p, { x: p.x + 0.1, y: p.y });
+    },
+  );
+  const start = () => {
+    x.clearRect(0, 0, x.w, x.h);
+    let a = { x: X + 18, y: Y };
+    for (let t = 0; t <= 1; t += 0.04) {
+      const b = { x: X + 18 + t * 66, y: Y - Math.sin(t * 3.14) * 24 * (1 - t * 0.4) };
+      put(a, b);
+      a = b;
+    }
+    for (let t = 0; t <= 6.3; t += 0.3) {
+      const b = { x: X + 56 + Math.cos(t) * 7, y: Y - 7 + Math.sin(t) * 7 };
+      if (t) put(a, b);
+      a = b;
+    }
+  };
+  start();
+  q(el, 'button').onclick = () => x.clearRect(0, 0, x.w, x.h);
+}
+</script>

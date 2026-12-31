@@ -1,0 +1,69 @@
+<!--
+name: Fridge Magnets
+arabic: حروف الثلاجة
+how: drag
+-->
+<style>
+b {
+  position: absolute;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  transition: scale 0.15s;
+  padding: 2px;
+}
+b:active {
+  scale: 1.2;
+  cursor: grabbing;
+  z-index: 9;
+}
+.scene {
+  background: var(--p);
+  border-radius: 20px 20px 0 0;
+  top: 14px;
+  width: 290px;
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 74px;
+  width: 10px;
+  height: 80px;
+  border-radius: 5px;
+  background: var(--i);
+}
+</style>
+<div class="scene"></div>
+<script>
+el => {
+  const s = q(el, '.scene'),
+    K = ['var(--a)', '#3d9fe0', 'var(--i)', '#2f8f4e', '#d99a1e'];
+  s.innerHTML = [...'HELLOBAZAR']
+    .map(
+      (c, i) =>
+        `<b tabindex="0" aria-label="Letter ${c}" style="left:${16 + (i % 5) * 47}px;top:${i < 5 ? 34 : 116 + (i % 2) * 14}px;color:${K[i % 5]};rotate:${[-7, 5, -3, 8, -5][i % 5]}deg">${c}</b>`,
+    )
+    .join('');
+  qa(s, 'b').forEach(b => {
+    let X = b.offsetLeft,
+      Y = b.offsetTop;
+    const go = (dx, dy) => {
+      X = clamp(X + dx, 0, 236);
+      Y = clamp(Y + dy, 0, 158);
+      b.style.left = X + 'px';
+      b.style.top = Y + 'px';
+    };
+    drag(b, p => go(p.mx, p.my));
+    b.onkeydown = e => {
+      const k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+      if (k) {
+        e.preventDefault();
+        go(...k);
+      }
+    };
+  });
+}
+</script>

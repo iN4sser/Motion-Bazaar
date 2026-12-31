@@ -1,0 +1,63 @@
+<!--
+name: Squeeze Box
+arabic: أكورديون
+how: drag
+-->
+<style>
+.a {
+  position: absolute;
+  top: 44px;
+  height: 132px;
+  width: 46px;
+  background: var(--a);
+  border-radius: 14px 4px 4px 14px;
+  left: calc(114px - var(--v) * 84px);
+}
+.z {
+  left: auto;
+  right: calc(114px - var(--v) * 84px);
+  border-radius: 4px 14px 14px 4px;
+  background:
+    radial-gradient(circle, var(--p) 6px, transparent 7px) 0 6px/23px 24px,
+    var(--a);
+}
+.b {
+  position: absolute;
+  top: 52px;
+  height: 116px;
+  left: calc(158px - var(--v) * 84px);
+  right: calc(158px - var(--v) * 84px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--i) 0 6%,
+    var(--b) 6% 12.5%
+  );
+}
+</style>
+<div class="scene">
+  <i class="b"></i>
+  <i class="a"></i>
+  <i class="a z"></i>
+</div>
+<script>
+el => {
+  let l,
+    k = 0;
+  const N = [262, 330, 392, 523, 659];
+  slide(
+    q(el, '.scene'),
+    v => {
+      el.style.setProperty('--v', v);
+      if (l !== undefined && Math.abs(v - l) > 0.05) {
+        const n = N[Math.round(v * 4)];
+        tone(n, 0.3, 'sawtooth', 0.035);
+        tone(n * 1.5, 0.3, 'sawtooth', 0.02);
+        l = v;
+      }
+      l ??= v;
+    },
+    0.5,
+    { label: 'Bellows', get: p => Math.abs(p.fx - 0.5) * 2 },
+  );
+}
+</script>

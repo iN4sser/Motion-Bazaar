@@ -1,0 +1,80 @@
+<!--
+name: Sushi Belt
+arabic: حزام السوشي
+how: hover
+-->
+<style>
+.b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 120px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    100deg,
+    var(--i) 0 36px,
+    color-mix(in oklab, var(--i) 86%, var(--p)) 36px 72px
+  );
+  animation: b 3s linear infinite;
+}
+@keyframes b {
+  to {
+    background-position-x: -73px;
+  }
+}
+.t {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  display: flex;
+  animation: t 12s linear infinite;
+}
+@keyframes t {
+  to {
+    transform: translateX(-520px);
+  }
+}
+.t svg {
+  width: 104px;
+  height: 84px;
+  padding: 0 6px;
+  transition: translate 0.25s;
+  flex: none;
+}
+.t svg:hover {
+  translate: 0 -16px;
+}
+.fidget:hover * {
+  animation-play-state: paused;
+}
+div {
+  width: 100%;
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+.t {
+  overflow: visible;
+  height: auto;
+  width: max-content;
+}
+</style>
+<div>
+  <i class="b"></i>
+  <i class="t"></i>
+</div>
+<script>
+el => {
+  const S = [
+    '<rect class="fp" x="22" y="34" width="56" height="26" rx="12"/><path class="fa" d="M16 38q4-20 34-20t34 20q-34-8-68 0z"/><path stroke="var(--p)" stroke-width="2.5" d="m38 22-4 12M54 20l-4 13"/>',
+    '<rect class="fi" x="28" y="18" width="44" height="42" rx="6"/><ellipse class="fp" cx="50" cy="20" rx="22" ry="9"/><ellipse class="fb" cx="50" cy="20" rx="9" ry="4"/>',
+    '<path class="fp" d="M50 10 80 60H20z"/><path class="fi" d="M38 38h24v22H38z"/>',
+    '<rect class="fp" x="22" y="34" width="56" height="26" rx="12"/><path class="fb" d="M16 26h68v14H16z"/><path class="fi" d="M44 24h12v36H44z"/>',
+    '<rect class="fi" x="16" y="24" width="32" height="36" rx="5"/><ellipse class="fa" cx="32" cy="25" rx="16" ry="7"/><rect class="fi" x="52" y="24" width="32" height="36" rx="5"/><ellipse class="fa" cx="68" cy="25" rx="16" ry="7"/>',
+  ];
+  q(el, '.t').innerHTML = rep(
+    10,
+    i => `<svg viewBox="0 0 100 76">${S[i % 5]}<path class="fp" d="M8 62h84l-10 12H18z"/></svg>`,
+  );
+}
+</script>

@@ -1,0 +1,120 @@
+<!--
+name: Cassette Tabs
+arabic: أشرطة الكاسيت
+how: tap
+-->
+<style>
+.s {
+  position: absolute;
+  left: 62px;
+  top: 18px;
+  width: 196px;
+  height: 122px;
+  border-radius: 14px;
+  background: var(--c);
+  transition: 0.45s cubic-bezier(0.4, 0, 0.3, 1.2);
+  padding: 12px;
+}
+.s b {
+  background: var(--p);
+  border-radius: 8px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  color: var(--i);
+}
+.w {
+  position: absolute;
+  left: 38px;
+  right: 38px;
+  top: 54px;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--i);
+}
+.w::before,
+.w::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 8px dashed var(--p);
+  animation: r 3s linear infinite;
+}
+.w::before {
+  left: 9px;
+}
+.w::after {
+  right: 9px;
+}
+@keyframes r {
+  to {
+    rotate: 360deg;
+  }
+}
+.k {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+button {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 6px 6px 12px 12px;
+  background: var(--p);
+  font-weight: 600;
+  transition: 0.15s;
+  box-shadow: 0 5px 0 var(--l);
+}
+button.on {
+  transform: translateY(5px);
+  box-shadow: none;
+  background: var(--i);
+  color: var(--p);
+}
+</style>
+<div class="scene">
+  <div class="s">
+    <b></b>
+    <i class="w"></i>
+  </div>
+  <div class="k">
+    <button>Road Trip</button>
+    <button>Rainy Day</button>
+    <button>Gym</button>
+  </div>
+</div>
+<script>
+el => {
+  const s = q(el, '.s'),
+    T = ['Road Trip', 'Rainy Day', 'Gym'],
+    K = ['var(--a)', '#3d9fe0', 'var(--b)'];
+  let go = 0;
+  pick(qa(el, 'button'), i => {
+    const set = () => {
+      q(s, 'b').textContent = T[i] + ' mix';
+      s.style.setProperty('--c', K[i]);
+    };
+    if (!go || calm()) {
+      go = 1;
+      return set();
+    }
+    s.animate(
+      [
+        { transform: 'none' },
+        { transform: 'translateY(-160px) rotate(-10deg)', easing: 'ease-out' },
+        { transform: 'none' },
+      ],
+      { duration: 640, easing: 'ease-in' },
+    );
+    setTimeout(set, 320);
+  });
+}
+</script>

@@ -1,0 +1,79 @@
+<!--
+name: Clothesline Days
+arabic: أيام على الحبل
+how: tap
+-->
+<style>
+button {
+  position: absolute;
+  top: 54px;
+  width: 38px;
+  height: 78px;
+  left: calc(12px + var(--n) * 43px);
+  transform-origin: 50% 0;
+  animation: s 2.4s infinite alternate ease-in-out;
+  animation-delay: calc(var(--n) * -0.4s);
+}
+@keyframes s {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+svg.t {
+  width: 38px;
+  height: 78px;
+}
+.k {
+  fill: var(--p);
+  stroke: none;
+  transition: 0.2s;
+}
+.on .k {
+  fill: var(--a);
+}
+span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 32px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.on span {
+  color: var(--p);
+}
+p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  text-align: center;
+  font-weight: 700;
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220"><path stroke-width="4" d="M0 52q160 18 320 0" /></svg>
+  <p></p>
+</div>
+<script>
+el => {
+  const s = q(el, '.scene'),
+    D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    P = q(el, 'p');
+  s.insertAdjacentHTML(
+    'beforeend',
+    D.map(
+      (d, i) =>
+        `<button style="--n:${i};margin-top:${Math.round((1 - ((i - 3) / 3.6) ** 2) * 7)}px" aria-label="${d}" class="${i === 1 || i === 4 ? 'on' : ''}" aria-pressed="${i === 1 || i === 4}"><svg class="t" viewBox="0 0 38 78"><path class="k" d="${i % 2 ? 'M8 4h22v52q0 14-14 14H2V56h6z' : 'M10 4h4q5 6 10 0h4l10 12-7 8-3-3v45H10V21l-3 3-7-8z'}"/><path class="fi" d="M15-4h8v14h-8z"/></svg><span>${d[0]}</span></button>`,
+    ).join(''),
+  );
+  const B = qa(s, 'button'),
+    say = () => (P.textContent = D.filter((d, i) => B[i].classList.contains('on')).join(', ') || 'No days');
+  say();
+  B.forEach(b => flip(b, say));
+}
+</script>

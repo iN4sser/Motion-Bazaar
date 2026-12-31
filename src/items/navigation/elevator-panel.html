@@ -1,0 +1,134 @@
+<!--
+name: Elevator
+arabic: مصعد
+how: tap
+-->
+<style>
+.r {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+.h {
+  width: 130px;
+  height: 184px;
+  background: var(--i);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  padding-top: 30px;
+}
+.f {
+  height: 154px;
+  overflow: hidden;
+  position: relative;
+  background: var(--b);
+}
+.s {
+  transition: transform 0.9s cubic-bezier(0.5, 0, 0.4, 1);
+}
+.s b {
+  height: 154px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1c1a22;
+}
+.d {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--p);
+  transition: 0.4s;
+}
+.d.x {
+  left: 0;
+  border-right: 2px solid var(--i);
+}
+.d.y {
+  right: 0;
+}
+.open .x {
+  transform: translateX(-94%);
+}
+.open .y {
+  transform: translateX(94%);
+}
+p {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--b);
+  font-weight: 700;
+}
+.k {
+  display: grid;
+  gap: 7px;
+}
+.k button {
+  width: 46px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--p);
+  font-weight: 700;
+}
+.k .on {
+  background: var(--a);
+  color: #fff;
+}
+</style>
+<div class="r">
+  <div class="h open">
+    <p></p>
+    <div class="f">
+      <div class="s">
+        <b>Rooftop</b>
+        <b>Office</b>
+        <b>Shops</b>
+        <b>Lobby</b>
+      </div>
+      <i class="d x"></i>
+      <i class="d y"></i>
+    </div>
+  </div>
+  <div class="k">
+    <button>3</button>
+    <button>2</button>
+    <button>1</button>
+    <button>G</button>
+  </div>
+</div>
+<script>
+el => {
+  const h = q(el, '.h'),
+    s = q(el, '.s'),
+    p = q(el, 'p');
+  let c = 3,
+    id;
+  const G = '321G';
+  pick(
+    qa(el, '.k button'),
+    i => {
+      if (i === c) {
+        p.textContent = G[i];
+        s.style.transform = `translateY(${-i * 154}px)`;
+        return;
+      }
+      clearTimeout(id);
+      h.classList.remove('open');
+      p.textContent = i < c ? '▲' : '▼';
+      setTimeout(() => (s.style.transform = `translateY(${-i * 154}px)`), 380);
+      id = setTimeout(() => {
+        p.textContent = G[i];
+        h.classList.add('open');
+      }, 1300);
+      c = i;
+    },
+    3,
+  );
+}
+</script>

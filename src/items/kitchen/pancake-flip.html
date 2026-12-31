@@ -1,0 +1,81 @@
+<!--
+name: Pancake Flip
+arabic: اقلب الفطيرة
+how: tap
+-->
+<style>
+canvas {
+  cursor: pointer;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    X = x.w / 2 - 24,
+    G = 164;
+  let y = 0,
+    v = 0,
+    r = 0,
+    w = 0,
+    n = 0,
+    k = 0;
+  c.onpointerdown = () => {
+    if (!y) {
+      v = 330;
+      w = rnd(1, 2.6) * 3.14;
+      k = 1;
+    }
+  };
+  loop(
+    el,
+    dt => {
+      k *= 0.86;
+      if (y || v) {
+        y += v * dt;
+        v -= 560 * dt;
+        r += w * dt;
+        if (y <= 0) {
+          y = v = 0;
+          const f = Math.round(r / 3.1416);
+          n = Math.abs(r - f * 3.1416) < 0.6 ? n + 1 : 0;
+          r = f * 3.1416;
+        }
+      }
+      x.clearRect(0, 0, x.w, x.h);
+      const T = -k * 10;
+      x.save();
+      x.translate(0, T);
+      x.fillStyle = I;
+      x.beginPath();
+      x.roundRect(X - 74, G, 148, 18, [2, 2, 14, 14]);
+      x.fill();
+      x.beginPath();
+      x.roundRect(X + 70, G + 2, 92, 12, 6);
+      x.fill();
+      x.restore();
+      x.save();
+      x.translate(X, G - 8 - y + (y ? 0 : T));
+      x.rotate(r);
+      x.fillStyle = Math.cos(r) > 0 ? A : Y;
+      x.beginPath();
+      x.roundRect(-54, -8, 108, 16, 8);
+      x.fill();
+      x.fillStyle = Math.cos(r) > 0 ? Y : A;
+      x.beginPath();
+      x.roundRect(-54, 0, 108, 8, [0, 0, 8, 8]);
+      x.fill();
+      x.restore();
+      x.fillStyle = I;
+      x.font = '700 24px "Readex Pro Variable",system-ui';
+      x.fillText(n, 18, 36);
+    },
+    1,
+  );
+}
+</script>

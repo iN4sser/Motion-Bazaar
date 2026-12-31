@@ -1,0 +1,91 @@
+<!--
+name: Rotary Dial
+arabic: هاتف قرصي
+how: tap
+-->
+<style>
+.d {
+  position: absolute;
+  left: 70px;
+  top: 36px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: var(--a);
+  transition: rotate 0.5s;
+}
+button {
+  position: absolute;
+  left: 72px;
+  top: 72px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--p);
+  font-weight: 700;
+  transform: rotate(var(--r)) translateY(-68px) rotate(calc(var(--r) * -1));
+}
+.d::after {
+  content: "";
+  position: absolute;
+  inset: 58px;
+  border-radius: 50%;
+  background: var(--b);
+}
+.s {
+  position: absolute;
+  left: 222px;
+  top: 158px;
+  width: 34px;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--i);
+  rotate: 35deg;
+  transform-origin: 0 50%;
+}
+p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  height: 28px;
+}
+</style>
+<div class="scene">
+  <p></p>
+  <div class="d"></div>
+  <i class="s"></i>
+</div>
+<script>
+el => {
+  const d = q(el, '.d'),
+    p = q(el, 'p');
+  d.innerHTML = rep(10, i => `<button style="--r:${60 - i * 30}deg">${(i + 1) % 10}</button>`);
+  let busy,
+    n = '05';
+  const show = () => (p.textContent = n);
+  show();
+  qa(d, 'button').forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (busy) return;
+        busy = 1;
+        const a = 64 + i * 30,
+          t = calm() ? 0 : 200 + i * 45;
+        d.style.transitionDuration = t + 'ms';
+        d.style.rotate = a + 'deg';
+        setTimeout(() => {
+          d.style.transitionDuration = t * 1.6 + 'ms';
+          d.style.rotate = '0deg';
+          n = (n.length > 9 ? '' : n) + b.textContent;
+          show();
+          setTimeout(() => (busy = 0), t * 1.6);
+        }, t + 60);
+      }),
+  );
+}
+</script>

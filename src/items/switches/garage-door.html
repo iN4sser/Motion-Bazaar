@@ -1,0 +1,51 @@
+<!--
+name: Garage Door
+arabic: باب الكراج
+how: tap
+-->
+<style>
+.d {
+  transition: 0.9s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.on .d {
+  transform: translateY(-92px);
+}
+.c {
+  transform: scale(0.8);
+  transition: 0.6s;
+}
+.on .c {
+  transform: none;
+  transition: 0.6s 0.4s;
+}
+.y {
+  opacity: 0;
+}
+.on .y {
+  opacity: 1;
+  transition: 0.2s 1s;
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Garage door">
+  <svg viewBox="0 0 320 220">
+    <path class="fa" d="M50 88 160 30l110 58v102H50z" />
+    <clipPath id="c"><path d="M82 98h156v92H82z" /></clipPath>
+    <path class="fi" d="M82 98h156v92H82z" />
+    <g clip-path="url(#c)">
+      <g class="c mv">
+        <path class="fb" d="M112 156l12-28h72l12 28v26h-96z" />
+        <path class="fi" d="m126 152 8-16h52l8 16z" />
+        <circle class="y fp" cx="126" cy="167" r="7" />
+        <circle class="y fp" cx="194" cy="167" r="7" />
+      </g>
+      <g class="d">
+        <path class="fp" d="M82 98h156v92H82z" />
+        <path stroke="var(--l)" stroke-width="4" d="M82 121h156M82 144h156M82 167h156" />
+        <path stroke-width="5" d="M148 178h24" />
+      </g>
+    </g>
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

@@ -1,0 +1,100 @@
+<!--
+name: Arabic Coffee
+arabic: قهوة عربية
+how: tap
+-->
+<style>
+.d {
+  transform-origin: 96px 100px;
+  transition: 0.45s;
+}
+.pour .d {
+  transform: rotate(26deg);
+}
+.s {
+  opacity: 0;
+}
+.pour .s {
+  opacity: 1;
+  transition: 0.1s 0.35s;
+}
+.l {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  transition: 0.8s 0.4s;
+}
+.f .l {
+  transform: none;
+}
+.c.shake {
+  animation: s 0.12s 6 alternate;
+}
+@keyframes s {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(5px);
+  }
+}
+p {
+  position: absolute;
+  right: 16px;
+  top: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  max-width: 130px;
+  text-align: right;
+}
+</style>
+<button class="scene" aria-label="Pour">
+  <svg viewBox="0 0 320 220">
+    <g class="d">
+      <path class="fa" d="M70 62h48l6 26q24 30 8 72H56q-16-42 8-72z" />
+      <path class="fb" d="M66 58q28-40 56 0z" />
+      <path class="fb" d="M94 14l5 18H89z" />
+      <path class="fa" d="M118 84q36-6 60 12-26 4-50 30z" />
+      <path stroke="var(--a)" stroke-width="8" d="M66 76q-40 6-14 66" />
+      <path stroke="var(--b)" stroke-width="5" d="M56 104h76" />
+    </g>
+    <path class="s" stroke="#a8702c" stroke-width="5" d="M194 128q16 6 18 40" />
+    <g class="c">
+      <clipPath id="c"><path d="M186 148h56q0 44-28 44t-28-44z" /></clipPath>
+      <path class="fp" d="M186 148h56q0 44-28 44t-28-44z" />
+      <g clip-path="url(#c)">
+        <rect class="l" fill="#a8702c" stroke="none" x="186" y="166" width="56" height="28" />
+      </g>
+      <path stroke="var(--a)" stroke-width="4" d="M188 158h52" />
+    </g>
+  </svg>
+  <p></p>
+</button>
+<script>
+el => {
+  const b = q(el, 'button'),
+    c = q(el, '.c'),
+    p = q(el, 'p'),
+    T = ['Tap to pour', 'Tap to drink', 'Shake the cup: no more'];
+  let n = 0,
+    k = 0;
+  const say = () => (p.textContent = T[n]);
+  say();
+  b.onclick = () => {
+    c.classList.remove('shake');
+    if (n === 0) {
+      b.classList.add('pour', 'f');
+      setTimeout(() => b.classList.remove('pour'), 1200);
+      n = 1;
+    } else if (n === 1) {
+      b.classList.remove('f');
+      n = ++k % 3 ? 0 : 2;
+    } else {
+      void c.getBoundingClientRect();
+      c.classList.add('shake');
+      n = 0;
+    }
+    say();
+  };
+}
+</script>

@@ -1,0 +1,61 @@
+<!--
+name: Balloon Altitude
+arabic: ارتفاع المنطاد
+how: drag
+-->
+<style>
+.b {
+  position: absolute;
+  left: 112px;
+  top: calc((1 - var(--v)) * 104px);
+  width: 96px;
+  height: 116px;
+  transition: 0.25s;
+}
+p {
+  position: absolute;
+  left: 22px;
+  top: 22px;
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.c {
+  position: absolute;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--p);
+  transform: translateY(calc(var(--v) * var(--k)));
+}
+.h {
+  position: absolute;
+  inset: auto 0 0;
+  height: 34px;
+  background: var(--b);
+  transform: translateY(calc(var(--v) * 34px));
+}
+</style>
+<div class="scene">
+  <i class="c" style="left: 230px; top: 36px; width: 70px; --k: 70px"></i>
+  <i class="c" style="left: 24px; top: 84px; width: 56px; --k: 44px"></i>
+  <i class="h"></i>
+  <p></p>
+  <svg class="b" viewBox="0 0 96 116">
+    <path class="fa" d="M48 0c62 0 60 56 14 82H34C-12 56-14 0 48 0Z" />
+    <path stroke="var(--p)" stroke-width="5" d="M48 2v78M36 80C8 50 14 12 36 3M60 80c28-30 22-68 0-77" />
+    <path class="fi" d="M34 96h28l-4 20H38z" />
+    <path d="m34 82 2 14M62 82l-2 14" />
+  </svg>
+</div>
+<script>
+el =>
+  slide(
+    q(el, '.scene'),
+    v => {
+      el.style.setProperty('--v', v);
+      q(el, 'p').textContent = Math.round(v * 900) + ' m';
+    },
+    0.45,
+    { axis: 'y', label: 'Altitude' },
+  )
+</script>

@@ -1,0 +1,59 @@
+<!--
+name: Faucet
+arabic: صنبور
+how: tap
+-->
+<style>
+.v {
+  transform-origin: 50% 50%;
+}
+.on .v {
+  transform: rotate(180deg);
+}
+.w {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transition: 0.4s;
+}
+.on .w {
+  transform: none;
+}
+.r {
+  opacity: 0;
+  transition: 0.4s 0.2s;
+}
+.on .r {
+  opacity: 1;
+}
+.on .r ellipse {
+  animation: r 0.9s infinite;
+}
+@keyframes r {
+  from {
+    transform: scaleX(0.4);
+  }
+  to {
+    transform: scaleX(1.2);
+    opacity: 0;
+  }
+}
+.r ellipse {
+  transform-origin: 220px 188px;
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Faucet">
+  <svg viewBox="0 0 320 220">
+    <rect class="w" fill="#3d9fe0" stroke="none" x="211" y="118" width="18" height="70" rx="6" />
+    <g class="r"><ellipse cx="220" cy="188" rx="40" ry="7" stroke="#3d9fe0" stroke-width="4" /></g>
+    <path class="fa" d="M40 78h34v64H40zM74 92h110q48 0 48 36h-24q0-10-20-10H74z" />
+    <rect class="fa" x="124" y="66" width="18" height="30" />
+    <g class="v mv">
+      <rect class="fi" x="98" y="50" width="70" height="16" rx="8" />
+      <circle class="fb" cx="107" cy="58" r="5" />
+    </g>
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

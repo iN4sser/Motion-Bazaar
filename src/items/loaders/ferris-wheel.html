@@ -1,0 +1,38 @@
+<!--
+name: Ferris Wheel
+arabic: دولاب الهواء
+how: watch
+-->
+<style>
+.w {
+  transform-origin: 160px 96px;
+  animation: w 12s linear infinite;
+}
+.c {
+  transform-origin: 160px 18px;
+  animation: w 12s linear infinite reverse;
+}
+@keyframes w {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>
+<div class="scene" role="status" aria-label="Loading">
+  <svg viewBox="0 0 320 220">
+    <path stroke-width="9" d="M160 96l-44 116M160 96l44 116M98 212h124" />
+    <g class="w"></g>
+    <circle class="fi" cx="160" cy="96" r="11" />
+  </svg>
+</div>
+<script>
+el => {
+  q(el, '.w').innerHTML =
+    '<circle cx="160" cy="96" r="78" stroke="var(--i)" stroke-width="5"/>' +
+    rep(
+      8,
+      i =>
+        `<g transform="rotate(${i * 45} 160 96)"><path stroke-width="3" d="M160 96V18"/><g transform="rotate(${-i * 45} 160 18)"><g class="c"><path class="${i % 2 ? 'fb' : 'fa'}" d="M146 24h28v8q0 12-14 12t-14-12z"/><path stroke-width="3" d="M160 18l-12 7M160 18l12 7"/></g></g></g>`,
+    );
+}
+</script>

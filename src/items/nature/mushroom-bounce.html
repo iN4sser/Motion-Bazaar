@@ -1,0 +1,95 @@
+<!--
+name: Mushroom Bounce
+arabic: فطر نطّاط
+how: tap
+-->
+<style>
+canvas {
+  cursor: pointer;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    P = tint(el, 'p'),
+    I = tint(el, 'i'),
+    Y = tint(el, 'b'),
+    H = x.h,
+    M = [
+      [-92, 104, 38],
+      [0, 74, 46],
+      [94, 118, 34],
+    ].map(([d, y, r]) => ({ x: x.w / 2 + d, y, r, s: 0, v: 0 }));
+  let B = [{ x: x.w / 2 + 6, y: 10, u: 12, v: 0 }];
+  c.onpointerdown = e => {
+    const p = at(c, e);
+    B.push({ x: p.x, y: Math.min(p.y, 40), u: rnd(-30, 30), v: 0 });
+    if (B.length > 12) B.shift();
+  };
+  loop(
+    el,
+    dt => {
+      x.clearRect(0, 0, x.w, H);
+      for (const m of M) {
+        m.v += (-m.s * 300 - m.v * 9) * dt;
+        m.s += m.v * dt;
+        const y = m.y + m.s * 10;
+        x.fillStyle = P;
+        x.beginPath();
+        x.moveTo(m.x - 10, y);
+        x.lineTo(m.x + 10, y);
+        x.lineTo(m.x + 15, H);
+        x.lineTo(m.x - 15, H);
+        x.fill();
+        x.fillStyle = A;
+        x.beginPath();
+        x.ellipse(m.x, y, m.r * (1 + m.s * 0.12), m.r * 0.8 * (1 - m.s * 0.25), 0, Math.PI, 0);
+        x.fill();
+        x.fillStyle = P;
+        for (const [a, b, r] of [
+          [-0.5, -0.3, 0.14],
+          [0.1, -0.5, 0.17],
+          [0.55, -0.25, 0.11],
+        ]) {
+          x.beginPath();
+          x.arc(m.x + a * m.r, y + b * m.r * (1 - m.s * 0.25), r * m.r, 0, 7);
+          x.fill();
+        }
+      }
+      for (const b of B) {
+        b.v += 420 * dt;
+        b.x += b.u * dt;
+        b.y += b.v * dt;
+        for (const m of M) {
+          const k = (b.x - m.x) / m.r;
+          if (b.v > 0 && Math.abs(k) < 1 && b.y > m.y - Math.sqrt(1 - k * k) * m.r * 0.8 - 8 && b.y < m.y) {
+            b.v = -rnd(210, 270);
+            b.u = k * 70 + rnd(-40, 40);
+            m.v += 10;
+          }
+        }
+        if (b.y > H + 20) {
+          b.y = -10;
+          b.v = 0;
+          b.x = M[(Math.random() * 3) | 0].x + rnd(-10, 10);
+          b.u = 0;
+        }
+        b.x = clamp(b.x, 8, x.w - 8);
+        x.fillStyle = Y;
+        x.beginPath();
+        x.arc(b.x, b.y, 8, 0, 7);
+        x.fill();
+        x.fillStyle = I;
+        x.beginPath();
+        x.arc(b.x - 2, b.y - 1, 1.6, 0, 7);
+        x.arc(b.x + 3, b.y - 1, 1.6, 0, 7);
+        x.fill();
+      }
+    },
+    1,
+  );
+}
+</script>

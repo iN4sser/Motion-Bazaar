@@ -1,0 +1,68 @@
+<!--
+name: Candle Height
+arabic: طول الشمعة
+how: drag
+-->
+<style>
+.c {
+  position: absolute;
+  left: 136px;
+  bottom: 30px;
+  width: 48px;
+  height: calc(20px + var(--v) * 104px);
+  background: var(--a);
+  border-radius: 8px 8px 0 0;
+}
+.c::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: -4px;
+  width: 12px;
+  height: 30px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--a) 70%, var(--p));
+}
+.k {
+  position: absolute;
+  left: 158px;
+  bottom: calc(48px + var(--v) * 104px);
+  width: 4px;
+  height: 12px;
+  background: var(--i);
+}
+.f {
+  position: absolute;
+  left: 147px;
+  bottom: calc(56px + var(--v) * 104px);
+  width: 26px;
+  height: 38px;
+  border-radius: 50% 50% 50% 50%/65% 65% 35% 35%;
+  background: var(--b);
+  transform-origin: 50% 100%;
+  animation: f 0.4s alternate infinite;
+}
+@keyframes f {
+  to {
+    transform: scale(0.88, 1.1) skewX(3deg);
+  }
+}
+.p {
+  position: absolute;
+  left: 100px;
+  bottom: 18px;
+  width: 120px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--i);
+}
+</style>
+<div class="scene">
+  <i class="c"></i>
+  <i class="k"></i>
+  <i class="f"></i>
+  <i class="p"></i>
+</div>
+<script>
+el => slide(q(el, '.scene'), v => el.style.setProperty('--v', v), 0.6, { axis: 'y', label: 'Candle' })
+</script>

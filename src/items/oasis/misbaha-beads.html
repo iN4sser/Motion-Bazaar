@@ -1,0 +1,80 @@
+<!--
+name: Prayer Beads
+arabic: مسبحة
+how: tap
+-->
+<style>
+canvas {
+  cursor: pointer;
+}
+</style>
+<canvas tabindex="0" role="button" aria-label="Count a bead"></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    Y = tint(el, 'b'),
+    I = tint(el, 'i'),
+    X = x.w / 2,
+    Z = 104,
+    N = 33;
+  let n = 0;
+  let k = 0;
+  const s = spring(v => (k = v), { k: 180, d: 16 });
+  const go = () => {
+    n++;
+    s.to(n);
+  };
+  c.onpointerdown = go;
+  c.onkeydown = e => {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      go();
+    }
+  };
+  loop(
+    el,
+    () => {
+      x.clearRect(0, 0, x.w, x.h);
+      x.strokeStyle = I;
+      x.lineWidth = 2;
+      x.beginPath();
+      x.ellipse(X, Z, 116, 78, 0, 0, 7);
+      x.stroke();
+      for (let i = 0; i < N; i++) {
+        const p = (i + k) / N,
+          f = p % 1,
+          a = 1.5708 + 0.2 + f * (6.283 - 0.4),
+          u = X + Math.cos(a) * 116,
+          v = Z + Math.sin(a) * 78;
+        x.fillStyle = i % 11 ? A : Y;
+        x.beginPath();
+        x.arc(u, v, i % 11 ? 9 : 7, 0, 7);
+        x.fill();
+        x.fillStyle = '#ffffff66';
+        x.beginPath();
+        x.arc(u - 3, v - 3, 2.6, 0, 7);
+        x.fill();
+      }
+      x.fillStyle = Y;
+      x.beginPath();
+      x.roundRect(X - 6, Z + 74, 12, 22, 5);
+      x.fill();
+      x.strokeStyle = I;
+      x.lineWidth = 2.5;
+      for (let i = -2; i < 3; i++) {
+        x.beginPath();
+        x.moveTo(X, Z + 94);
+        x.lineTo(X + i * 4, x.h - 6);
+        x.stroke();
+      }
+      x.fillStyle = I;
+      x.font = '700 40px "Readex Pro Variable",system-ui';
+      x.textAlign = 'center';
+      x.fillText(n % N || (n ? N : 0), X, Z + 14);
+    },
+    1,
+  );
+}
+</script>

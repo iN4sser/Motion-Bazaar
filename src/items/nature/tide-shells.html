@@ -1,0 +1,80 @@
+<!--
+name: Tide Pool
+arabic: المد والجزر
+how: drag
+-->
+<style>
+.w {
+  position: absolute;
+  inset: 0 0 0 0;
+  transform: translateX(calc(var(--v) * 78% - 78%));
+}
+.scene {
+  width: 100%;
+  height: 100%;
+  background: color-mix(in oklab, var(--b) 60%, var(--g));
+  overflow: hidden;
+}
+.w::before {
+  content: "";
+  position: absolute;
+  inset: 0 26px 0 0;
+  background: #3d9fe0;
+}
+.w svg {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 52px;
+  height: 100%;
+}
+.s {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transition: 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.s.in {
+  transform: rotate(-140deg) scale(0.7);
+}
+</style>
+<div class="scene">
+  <div class="w">
+    <svg viewBox="0 0 52 220" preserveAspectRatio="none">
+      <path fill="#3d9fe0" stroke="none" d="M0 0h26q22 18 0 37t0 37 0 37 0 37 0 37 0 35H0z" />
+      <path stroke="var(--p)" stroke-width="7" d="M26 0q22 18 0 37t0 37 0 37 0 37 0 37 0 35" />
+    </svg>
+  </div>
+</div>
+<script>
+el => {
+  const s = q(el, '.scene'),
+    P = [
+      [18, 24],
+      [36, 62],
+      [52, 20],
+      [66, 56],
+      [80, 26],
+    ],
+    G = [
+      '<path class="fa" d="M22 4q20 6 18 28l-18 8-18-8Q2 10 22 4z"/><path stroke="var(--p)" d="M22 8v30M12 12l8 26M32 12l-8 26"/>',
+      '<path class="fp" d="m22 2 6 14 15 1-12 10 4 15-13-8-13 8 4-15L1 17l15-1z"/>',
+    ];
+  s.insertAdjacentHTML(
+    'afterbegin',
+    P.map(
+      ([x, y], i) => `<svg class="s" viewBox="0 0 44 44" style="left:${x}%;top:${y}%">${G[i % 2]}</svg>`,
+    ).join(''),
+  );
+  const S = qa(s, '.s');
+  slide(
+    s,
+    v => {
+      s.style.setProperty('--v', v);
+      S.forEach((n, i) => n.classList.toggle('in', v * 78 + 6 > P[i][0] + 8));
+    },
+    0.35,
+    { label: 'Tide' },
+  );
+}
+</script>

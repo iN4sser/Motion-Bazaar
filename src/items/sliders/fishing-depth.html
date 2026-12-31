@@ -1,0 +1,62 @@
+<!--
+name: Fishing Line
+arabic: عمق الصنارة
+how: drag
+-->
+<style>
+.w {
+  position: absolute;
+  inset: 64px 0 0;
+  background: #3d9fe0;
+}
+.scene,
+svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+.scene {
+  overflow: hidden;
+}
+</style>
+<div class="scene">
+  <i class="w"></i>
+  <svg viewBox="0 0 320 220">
+    <path stroke-width="5" d="M20 40 160 18" />
+    <path class="l" stroke-width="2" />
+    <path class="h" stroke-width="4" d="M0 0v14a8 8 0 0 1-16 0v-4" />
+    <g class="f fa"></g>
+  </svg>
+</div>
+<script>
+el => {
+  const F = [
+      [90, 100, 1],
+      [230, 130, 0.9],
+      [110, 168, 1.2],
+      [240, 196, 0.8],
+    ],
+    f = q(el, '.f');
+  let d = 0;
+  f.innerHTML = rep(4, () => '<path d="M-20 0q18-18 36 0l12-9v18l-12-9q-18 18-36 0Z"/>');
+  slide(
+    q(el, '.scene'),
+    v => {
+      d = 40 + v * 140;
+      q(el, '.l').setAttribute('d', `M160 18V${d}`);
+      q(el, '.h').style.transform = `translate(160px,${d}px)`;
+    },
+    0.45,
+    { axis: 'y', label: 'Depth', get: p => p.fy },
+  );
+  loop(el, (dt, t) =>
+    [...f.children].forEach((n, i) => {
+      const [x, y, s] = F[i],
+        near = Math.abs(y - d) < 22,
+        X = near ? 160 + (i % 2 ? 26 : -26) : x + Math.sin(t * 0.8 + i * 2) * 40,
+        D = near ? i % 2 : Math.cos(t * 0.8 + i * 2) < 0;
+      n.x = (n.x ?? x) + (X - (n.x ?? x)) * Math.min(1, dt * 4);
+      n.style.transform = `translate(${n.x}px,${y}px) scale(${D ? s : -s},${s})`;
+    }),
+  );
+}
+</script>

@@ -1,0 +1,122 @@
+<!--
+name: Four in a Row
+arabic: أربعة على خط
+how: tap
+-->
+<style>
+.g {
+  display: flex;
+  gap: 2px;
+  background: var(--a);
+  padding: 8px;
+  border-radius: 16px;
+}
+button {
+  display: grid;
+  gap: 4px;
+  padding: 1px 2px;
+  border-radius: 12px;
+}
+button:hover {
+  background: #fff3;
+}
+i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--g);
+  overflow: hidden;
+}
+i::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--d, none);
+  animation: d 0.4s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+.r {
+  --d: var(--i);
+}
+.y {
+  --d: var(--b);
+}
+@keyframes d {
+  from {
+    transform: translateY(-120%);
+  }
+}
+.w {
+  box-shadow: 0 0 0 4px var(--p);
+}
+</style>
+<div class="g"></div>
+<script>
+el => {
+  const g = q(el, '.g');
+  g.innerHTML = rep(7, i => `<button aria-label="Column ${i + 1}">${'<i></i>'.repeat(6)}</button>`);
+  const C = qa(g, 'button').map(b => [...b.children]);
+  let over = 0;
+  const has = (x, y, k) => C[x]?.[y]?.classList.contains(k),
+    drop = (x, k) => {
+      const y = C[x].findLastIndex(n => !n.classList.contains('r') && !n.classList.contains('y'));
+      if (y >= 0) C[x][y].classList.add(k);
+      return y;
+    };
+  const won = (x, y, k) =>
+    [
+      [1, 0],
+      [0, 1],
+      [1, 1],
+      [1, -1],
+    ]
+      .map(([a, b]) => {
+        const l = [[x, y]];
+        for (const s of [1, -1])
+          for (let i = 1; has(x + a * i * s, y + b * i * s, k); i++) l.push([x + a * i * s, y + b * i * s]);
+        return l;
+      })
+      .find(l => l.length > 3);
+  const test = (x, k) => {
+    const y = drop(x, k);
+    if (y < 0) return -1;
+    const w = won(x, y, k);
+    C[x][y].classList.remove(k);
+    return w ? 1 : 0;
+  };
+  const play = (x, k) => {
+    const y = drop(x, k);
+    if (y < 0) return 0;
+    const w = won(x, y, k);
+    if (w) {
+      over = 2;
+      w.forEach(([a, b]) => C[a][b].classList.add('w'));
+    }
+    return 1;
+  };
+  qa(g, 'button').forEach(
+    (b, x) =>
+      (b.onclick = () => {
+        if (over === 1) return;
+        const free = [3, 2, 4, 1, 5, 0, 6].filter(i => test(i, 'y') >= 0);
+        if (over || !free.length) {
+          over = 0;
+          C.flat().forEach(n => (n.className = ''));
+          return;
+        }
+        if (!play(x, 'r') || over) return;
+        over = 1;
+        setTimeout(() => {
+          over = 0;
+          const f = free.filter(i => test(i, 'y') >= 0);
+          const m =
+            f.find(i => test(i, 'y') === 1) ??
+            f.find(i => test(i, 'r') === 1) ??
+            f[(Math.random() * Math.min(3, f.length)) | 0];
+          if (m !== undefined) play(m, 'y');
+        }, 420);
+      }),
+  );
+}
+</script>

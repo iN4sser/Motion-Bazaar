@@ -1,0 +1,71 @@
+<!--
+name: Desert Tent
+arabic: خيمة
+how: tap
+-->
+<style>
+.l,
+.r {
+  transition: 0.7s cubic-bezier(0.4, 0, 0.3, 1.2);
+}
+.on .l {
+  transform: scaleX(0.22);
+  transform-origin: 112px 0;
+}
+.on .r {
+  transform: scaleX(0.22);
+  transform-origin: 208px 0;
+}
+.i {
+  opacity: 0.3;
+  transition: 0.6s;
+}
+.on .i {
+  opacity: 1;
+}
+.st {
+  animation: t 2s infinite alternate;
+}
+.st:nth-child(2n) {
+  animation-delay: -1s;
+}
+@keyframes t {
+  to {
+    opacity: 0.2;
+  }
+}
+.f {
+  animation: f 1.2s infinite alternate ease-in-out;
+  transform-origin: 160px 24px;
+}
+@keyframes f {
+  to {
+    transform: skewY(10deg);
+  }
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Tent">
+  <svg viewBox="0 0 320 220">
+    <g class="fp">
+      <circle class="st" cx="40" cy="40" r="3" />
+      <circle class="st" cx="76" cy="22" r="2" />
+      <circle class="st" cx="250" cy="30" r="3" />
+      <circle class="st" cx="286" cy="62" r="2" />
+    </g>
+    <path class="fa" d="M160 44 296 150v40H24v-40z" />
+    <path stroke="var(--p)" stroke-width="6" stroke-dasharray="12 10" d="M34 160h252" />
+    <path class="fi" d="M160 90l52 100H108z" />
+    <g class="i">
+      <circle class="fb" cx="160" cy="160" r="14" />
+      <path class="fa" d="M136 178h48v12h-48z" />
+      <path stroke-width="2" stroke="var(--b)" d="M160 112v34" />
+    </g>
+    <path class="l fp" d="M160 90v100h-52z" />
+    <path class="r fp" d="M160 90v100h52z" />
+    <path stroke-width="5" d="M160 46V22" />
+    <path class="f fb" d="M160 22l28 9-28 9z" />
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

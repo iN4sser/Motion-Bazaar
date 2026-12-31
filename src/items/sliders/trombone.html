@@ -1,0 +1,53 @@
+<!--
+name: Trombone Slide
+arabic: مزلاج الترومبون
+how: drag
+-->
+<style>
+.s {
+  transform: translateX(calc(var(--v) * 90px));
+}
+p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+}
+</style>
+<div class="scene">
+  <svg viewBox="0 0 320 220">
+    <g stroke-width="9" stroke="var(--a)">
+      <path d="M60 80h130M60 116h130" />
+      <path d="M60 80a18 18 0 0 0 0 36" />
+    </g>
+    <path class="fa" d="M22 52q30 24 60 24v8q-30 0-60 24z" />
+    <g class="s">
+      <path stroke-width="15" stroke="var(--i)" d="M104 80h94a18 18 0 0 1 0 36h-94" />
+      <path stroke="var(--b)" stroke-width="8" d="M166 74v48" />
+    </g>
+  </svg>
+  <p></p>
+</div>
+<script>
+el => {
+  const N = ['C', 'B', 'B♭', 'A', 'A♭', 'G', 'F♯'],
+    n = q(el, 'p');
+  let k;
+  const s = q(el, '.scene');
+  slide(
+    s,
+    v => {
+      el.style.setProperty('--v', v);
+      const i = Math.round(v * 6);
+      n.textContent = N[i];
+      if (k !== undefined && k !== i) tone(262 * 2 ** (-i / 12), 0.35, 'triangle');
+      k = i;
+    },
+    0.3,
+    { label: 'Slide' },
+  );
+}
+</script>

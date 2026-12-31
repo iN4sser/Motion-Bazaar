@@ -1,0 +1,105 @@
+<!--
+name: Spider Web
+arabic: بيت العنكبوت
+how: hover
+-->
+<style>
+canvas {
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    A = tint(el, 'a'),
+    I = tint(el, 'i'),
+    P = tint(el, 'p'),
+    X = x.w / 2,
+    Y = x.h / 2,
+    K = 12,
+    N = 7;
+  const V = Array.from({ length: K * N }, () => ({ x: 0, y: 0, u: 0, v: 0 }));
+  let m = null,
+    s = { x: 0, y: 0 };
+  const go = p => (m = { x: p.x - X, y: p.y - Y });
+  hover(c, go, () => (m = null));
+  drag(c, go);
+  loop(el, (dt, t) => {
+    const pt = (i, r) => {
+      const a = (i / K) * 6.283,
+        R = r * 15.5;
+      return [Math.cos(a) * R * 1.25, Math.sin(a) * R];
+    };
+    x.clearRect(0, 0, x.w, x.h);
+    x.save();
+    x.translate(X, Y);
+    x.strokeStyle = P;
+    x.lineWidth = 2;
+    V.forEach((o, k) => {
+      const [a, b] = pt(k % K, ((k / K) | 0) + 1);
+      if (m) {
+        const d = Math.hypot(a - m.x, b - m.y);
+        if (d < 34) {
+          o.u += (m.x - a) * dt * 14;
+          o.v += (m.y - b) * dt * 14;
+        }
+      }
+      o.u += -o.x * 160 * dt;
+      o.v += -o.y * 160 * dt;
+      o.u *= 0.92;
+      o.v *= 0.92;
+      o.x += o.u * dt * 4;
+      o.y += o.v * dt * 4;
+    });
+    const g = (i, r) => {
+      const [a, b] = pt(i, r),
+        o = r ? V[(r - 1) * K + (i % K)] : V[0];
+      return r ? [a + o.x, b + o.y] : [0, 0];
+    };
+    for (let i = 0; i < K; i++) {
+      x.beginPath();
+      for (let r = 0; r <= N; r++) x.lineTo(...g(i, r));
+      x.stroke();
+    }
+    for (let r = 1; r <= N; r++) {
+      x.beginPath();
+      for (let i = 0; i < K; i++) {
+        const a = g(i, r),
+          b = g((i + 1) % K, r);
+        x.moveTo(...a);
+        x.quadraticCurveTo((a[0] + b[0]) * 0.45, (a[1] + b[1]) * 0.45, ...b);
+      }
+      x.stroke();
+    }
+    const tx = m?.x ?? 0,
+      ty = m?.y ?? 0,
+      dx = clamp(tx - s.x, -90 * dt, 90 * dt),
+      dy = clamp(ty - s.y, -90 * dt, 90 * dt);
+    s.x += dx;
+    s.y += dy;
+    const mv = Math.abs(dx) + Math.abs(dy) > 0.3;
+    x.translate(s.x, s.y);
+    x.strokeStyle = I;
+    x.lineWidth = 3;
+    for (const k of [-1, 1])
+      for (let i = 0; i < 4; i++) {
+        const w = mv ? Math.sin(t * 18 + i * 2) * 3 : 0;
+        x.beginPath();
+        x.moveTo(0, 0);
+        x.lineTo(k * 16, -14 + i * 8 + w);
+        x.lineTo(k * 24, -8 + i * 9 - w);
+        x.stroke();
+      }
+    x.fillStyle = I;
+    x.beginPath();
+    x.arc(0, 0, 11, 0, 7);
+    x.fill();
+    x.fillStyle = A;
+    x.beginPath();
+    x.arc(0, 2, 4, 0, 7);
+    x.fill();
+    x.restore();
+  });
+}
+</script>

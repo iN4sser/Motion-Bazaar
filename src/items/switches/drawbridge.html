@@ -1,0 +1,51 @@
+<!--
+name: Drawbridge
+arabic: جسر متحرك
+how: tap
+-->
+<style>
+.d {
+  transform-origin: 104px 150px;
+  transform: rotate(-78deg);
+  transition: 1s cubic-bezier(0.5, 0, 0.4, 1.15);
+}
+.on .d {
+  transform: none;
+}
+.c {
+  opacity: 0;
+  transform: translateX(-70px);
+  transition: 0.3s;
+}
+.on .c {
+  opacity: 1;
+  transform: translateX(130px);
+  transition: 1.4s 0.9s ease-in-out;
+}
+.w {
+  animation: w 2s linear infinite;
+}
+@keyframes w {
+  to {
+    transform: translateX(-40px);
+  }
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Drawbridge">
+  <svg viewBox="0 0 320 220">
+    <path
+      class="fa"
+      d="M30 60h14v12h14V60h14v12h14V60h18v130H30zM216 60h14v12h14V60h14v12h14V60h18v130h-74z"
+    />
+    <path class="fi" d="M54 150a14 14 0 0 1 28 0v40H54zM238 150a14 14 0 0 1 28 0v40h-28z" />
+    <g class="c">
+      <circle class="fb" cx="66" cy="124" r="10" />
+      <path class="fb" d="M54 148c0-18 24-18 24 0z" />
+    </g>
+    <rect class="d fi" x="104" y="146" width="112" height="9" rx="3" />
+    <path class="w" stroke="#3d9fe0" stroke-width="4" d="M104 186q10-10 20 0t20 0 20 0 20 0 20 0 20 0 20 0" />
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

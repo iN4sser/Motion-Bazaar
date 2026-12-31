@@ -1,0 +1,61 @@
+<!--
+name: Raise the Sail
+arabic: ارفع الشراع
+how: tap
+-->
+<style>
+.s {
+  transform-origin: 0 100%;
+  transform: scale(1, 0.08);
+}
+.on .s {
+  transform: none;
+}
+.b {
+  animation: b 3s ease-in-out infinite alternate;
+  transform-origin: 160px 180px;
+}
+@keyframes b {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+.on .m {
+  transform: translateX(24px);
+}
+.m {
+  transition: 1.6s;
+}
+.w {
+  animation: w 1.6s linear infinite;
+}
+@keyframes w {
+  to {
+    transform: translateX(-40px);
+  }
+}
+</style>
+<button class="scene" role="switch" aria-checked="false" aria-label="Sail">
+  <svg viewBox="0 0 320 220">
+    <g class="m">
+      <g class="b">
+        <path stroke-width="6" d="M150 158V34" />
+        <path class="s mv fa" d="M156 38q74 40 66 108h-66z" />
+        <path class="s mv fb" d="M144 58q-44 40-44 88h44z" />
+        <path class="fi" d="M80 156h160q-14 34-40 34h-80q-26 0-40-34z" />
+      </g>
+    </g>
+    <path
+      class="w"
+      stroke="#3d9fe0"
+      stroke-width="6"
+      d="M-20 194q10-12 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"
+    />
+  </svg>
+</button>
+<script>
+el => flip(q(el, 'button'))
+</script>

@@ -1,0 +1,61 @@
+<!--
+name: Snail Trail
+arabic: أثر الحلزون
+how: drag
+-->
+<style>
+.t {
+  position: absolute;
+  left: 20px;
+  top: 152px;
+  height: 12px;
+  width: calc(20px + var(--v) * 220px);
+  border-radius: 6px;
+  background: var(--b);
+}
+.r {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 152px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--l);
+}
+.n {
+  position: absolute;
+  left: calc(6px + var(--v) * 216px);
+  top: 82px;
+  width: 84px;
+  height: 80px;
+}
+.e {
+  animation: e 1.6s ease-in-out infinite alternate;
+  transform-origin: 62px 50px;
+}
+@keyframes e {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+</style>
+<div class="scene">
+  <i class="r"></i>
+  <i class="t"></i>
+  <svg class="n" viewBox="0 0 84 80">
+    <path class="fi" d="M4 78q0-14 18-14h36q4-20 12-20 12 0 12 14 0 20-20 20z" />
+    <g class="e">
+      <path d="M68 46 64 28M76 46l4-17" />
+      <circle class="fi" cx="64" cy="26" r="4" />
+      <circle class="fi" cx="80" cy="27" r="4" />
+    </g>
+    <circle class="fa" cx="34" cy="38" r="30" />
+    <path stroke="var(--p)" stroke-width="4" d="M34 38a7 7 0 0 1 8 8 13 13 0 0 1-22-8 17 17 0 0 1 32-6" />
+  </svg>
+</div>
+<script>
+el => slide(q(el, '.scene'), v => el.style.setProperty('--v', v), 0.5, { label: 'Progress' })
+</script>

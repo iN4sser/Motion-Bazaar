@@ -1,0 +1,88 @@
+<!--
+name: Grow a Sprout
+arabic: ازرع نبتة
+how: tap
+-->
+<style>
+.s {
+  stroke-dasharray: 150;
+  stroke-dashoffset: calc(150 - var(--v) * 150);
+  transition: 0.6s;
+}
+.f {
+  transform-box: fill-box;
+  transform: scale(0);
+  transition: 0.5s 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.on {
+  transform: none;
+}
+.L {
+  transform-origin: 100% 100%;
+}
+.R {
+  transform-origin: 0 100%;
+}
+.C {
+  transform-origin: center;
+}
+.w path {
+  opacity: 0;
+  stroke: #3d9fe0;
+}
+.wet .w path {
+  animation: w 0.5s 2;
+}
+.w path:nth-child(2n) {
+  animation-delay: 0.2s !important;
+}
+@keyframes w {
+  0% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+</style>
+<button class="scene" aria-label="Water">
+  <svg viewBox="0 0 320 220">
+    <g class="w" stroke-width="5">
+      <path d="M136 20v14" />
+      <path d="M160 8v14" />
+      <path d="M184 20v14" />
+    </g>
+    <path class="s" stroke="#2f8f4e" stroke-width="8" d="M160 160C150 130 172 110 160 66" />
+    <path class="f L" data-n="1" fill="#2f8f4e" stroke="none" d="M156 140q-44 4-50-30 42-6 50 30z" />
+    <path class="f R" data-n="2" fill="#2f8f4e" stroke="none" d="M164 116q42 4 48-28-40-6-48 28z" />
+    <path class="f L" data-n="3" fill="#2f8f4e" stroke="none" d="M162 94q-34 2-40-22 32-6 40 22z" />
+    <g class="f C" data-n="4">
+      <circle class="fa" cx="160" cy="34" r="15" />
+      <circle class="fa" cx="137" cy="50" r="15" />
+      <circle class="fa" cx="183" cy="50" r="15" />
+      <circle class="fa" cx="146" cy="75" r="15" />
+      <circle class="fa" cx="174" cy="75" r="15" />
+      <circle class="fb" cx="160" cy="56" r="14" />
+    </g>
+    <path class="fi" d="M116 158h88v14h-88zM122 176h76l-10 36h-56z" />
+  </svg>
+</button>
+<script>
+el => {
+  const b = q(el, 'button');
+  let n = 1;
+  const set = () => {
+    b.style.setProperty('--v', 0.25 + n * 0.19);
+    qa(b, '.f').forEach(f => f.classList.toggle('on', +f.dataset.n <= n));
+  };
+  set();
+  b.onclick = () => {
+    n = (n + 1) % 5;
+    b.classList.remove('wet');
+    void b.offsetWidth;
+    b.classList.add('wet');
+    setTimeout(set, calm() ? 0 : 350);
+  };
+}
+</script>
