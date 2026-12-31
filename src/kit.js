@@ -1,4 +1,4 @@
-// Little Touches kit: the few helpers the items share. A copied item carries only the ones it uses.
+// Motion Bazaar kit: the few helpers the items share. A copied item carries only the ones it uses.
 const q = (el, s) => el.querySelector(s);
 const qa = (el, s) => [...el.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

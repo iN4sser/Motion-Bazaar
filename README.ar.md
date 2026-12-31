@@ -1,12 +1,12 @@
 <div dir="rtl">
 
-# Little Touches
+# Motion Bazaar
 
 [English](README.md) · **العربية**
 
 350 عنصراً تفاعلياً صغيراً للواجهات: مفاتيح ومنزلقات ومؤشرات تحميل وألعاب فيزيائية وغيرها. جرّب العنصر، غيّر ألوانه وكوده، ثم انسخه إلى مشروعك.
 
-![معرض Little Touches](pictures/gallery-ar.png)
+![معرض Motion Bazaar](pictures/gallery-ar.png)
 
 ## المحتويات
 
