@@ -2,50 +2,48 @@
 
 **English** · [العربية](README.ar.md)
 
-350 small interactive interface pieces, sold for nothing in a street of 18 little shops. Walk in, play with everything on the shelves, then take the code home.
+350 small interactive interface pieces, all alive on one big night board. Drag around, play with anything you see, then copy its code.
 
 **[Try it in your browser](https://in4sser.github.io/Motion-Bazaar/)**
 
-[![The Motion Bazaar street](pictures/gallery.png)](https://in4sser.github.io/Motion-Bazaar/)
+[![The Motion Bazaar board](pictures/board.png)](https://in4sser.github.io/Motion-Bazaar/)
 
-## The shops
+## On the board
 
-| Shop | Pieces | On the shelves |
+| Group | Pieces | A few of them |
 | --- | --- | --- |
-| Games | 21 | Four in a Row, Maze Walk, Whack a Mole |
-| Kitchen | 15 | Pizza Builder, Kettle, Birthday Candles |
-| Oasis | 15 | Lantern, Camel Walk, Arabic Coffee |
-| Nature | 16 | Birds on a Wire, Leaf Pile, Bee Garden |
-| Music | 10 | Pocket Piano, Drum Kit, Air Theremin |
-| Switches | 27 | Jack in the Box, Toaster, Bouncing Peg |
-| Sliders | 26 | Giraffe Neck, Accordion Bars, Balloon Altitude |
-| Buttons | 25 | Bubble Wrap, Wax Seal, Squash Button |
-| Forms | 18 | Rotary Dial, Signature Pad, Balance Scale |
-| Wayfinding | 14 | Signpost, Bookshelf Tabs, Cassette Tabs |
-| Waiting Room | 24 | Gear Mesh, Abacus, Bookworm |
-| Print Shop | 24 | Shadow Stack, Highlighter, Blur Focus Reader |
-| Icons | 22 | Sun to Moon, Battery Charge, Cloud Sync |
-| Cards | 19 | Vinyl Sleeve, Scratch Card, Ticket Tear |
-| Numbers | 20 | Radar Shape, Draw Your Curve, Goal Rings |
-| Wallpaper | 23 | Truchet Tiles, Flow Field, Voronoi Cells |
-| Good News | 12 | Streak Flame, Success Stamp, Mascot Nod |
-| Toys | 19 | Eye Followers, Ball Pit, Bead Maze |
+| Sliders | 26 | Fader Bank, Bendy Slider, Lens Aperture |
+| Physics | 19 | Cloth Curtain, Verlet Rope, Pinball Bumpers |
+| Games | 21 | Four in a Row, Maze Walk, Brick Breaker |
+| Charts | 20 | Radar Shape, Goal Rings, Draw Your Curve |
+| Music | 10 | Pocket Piano, Beat Grid, Drum Kit |
+| Switches | 27 | Day and Night, Toaster, Jack in the Box |
+| Loaders | 24 | Dot Sphere, Gear Mesh, Hamster Wheel |
+| Oasis | 15 | Lantern, Star Lattice, Camel Walk |
+| Text | 24 | Split Flap Board, Shadow Stack, Circular Text |
+| Buttons | 25 | Magnetic Button, Bubble Wrap, Neon Sign |
+| Navigation | 14 | Planet Menu, Metro Map, Cassette Tabs |
+| Backgrounds | 23 | Flow Field, Truchet Tiles, Voronoi Cells |
+| Nature | 16 | Birds on a Wire, Firefly Jar, Spider Web |
+| Cards | 19 | Hologram Card, Vinyl Sleeve, Scratch Card |
+| Inputs | 18 | Rotary Dial, Pattern Lock, Combination Lock |
+| Kitchen | 15 | Pizza Builder, Kettle, Slice the Fruit |
+| Icons | 22 | Sun to Moon, Battery Charge, Camera Shutter |
+| Feedback | 12 | Streak Flame, Success Stamp, Level Up |
 
-## Take a piece home
+## Use a piece
 
-1. Click a shop on the street, or type in the search box.
-2. Play with the pieces right on the shelves. Click a price tag to put one on the counter.
-3. Change its color, wall and speed, or press **Code** and edit it live.
+1. Drag the board to look around, or jump with the map, the group list or the search box. Scroll to move, and pinch or hold Ctrl and scroll to zoom.
+2. Play with the pieces right where they are. On a phone, tap a slider to open it first.
+3. Click a piece's name to open it. Change its colors and speed, or edit its code and watch it change.
 4. Copy it as one of these:
    - **HTML**: a complete page that works offline.
    - **React**: one component with no dependencies.
    - **AI prompt**: the working code with instructions, ready to paste into a coding assistant.
 
-![The Kitchen shop](pictures/shop.png)
+![A piece open beside its code](pictures/piece.png)
 
-![A piece on the counter with its code](pictures/counter.png)
-
-The plus on a price tag drops the piece in your basket, which your browser remembers. Click the sun to turn the street to night. Everything is in English and Arabic, and you can switch motion and sound off.
+The bookmark saves a piece in your browser. Everything is in English and Arabic, and you can switch motion and sound off. Press `/` to search, the arrow keys to move and `Esc` to go back.
 
 ## Run it
 
@@ -80,10 +78,10 @@ el => {
 
 - `how` is one of `tap`, `drag`, `hover`, `hold`, `type`, `scroll` or `watch`.
 - The script is optional. It is one function that receives the item's outer element.
-- Use the color variables so the piece works by day and night: `--a` accent, `--b` second color, `--i` ink, `--p` paper, `--g` ground, `--l` line.
+- Use the color variables so the piece can be recolored: `--a` accent, `--b` second color, `--i` ink, `--p` paper, `--g` ground, `--l` line.
 - For drawings, use `<svg class="scene" viewBox="0 0 320 220">` with the fill classes `fa`, `fb`, `fi` and `fp`.
 - Helpers for dragging, springs, frame loops, repeated markup (`rep`) and sounds (`tone`) are in [`src/kit.js`](src/kit.js). A copied piece includes only the helpers it uses.
 
 ## License
 
-[MIT](LICENSE). The Readex Pro and Lalezar fonts have their own Open Font Licenses ([Readex Pro](site/fonts/OFL-ReadexPro.txt), [Lalezar](site/fonts/OFL-Lalezar.txt)).
+[MIT](LICENSE). The Sora and Readex Pro fonts have their own Open Font Licenses ([Sora](site/fonts/OFL-Sora.txt), [Readex Pro](site/fonts/OFL-ReadexPro.txt)).

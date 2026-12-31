@@ -319,11 +319,11 @@ const ITEMS = [
     const p = at(c, e);
     boom(p.x, p.y);
   };
-  x.fillStyle = '#12122a';
+  x.fillStyle = '#081422';
   x.fillRect(0, 0, x.w, x.h);
   loop(el, dt => {
     x.globalAlpha = 0.2;
-    x.fillStyle = '#12122a';
+    x.fillStyle = '#081422';
     x.fillRect(0, 0, x.w, x.h);
     w -= dt;
     if (w < 0) {
@@ -644,7 +644,7 @@ const ITEMS = [
     const h = m || { x: x.w / 2 + Math.cos(t) * 80, y: x.h / 2 + Math.sin(t * 1.4) * 50 };
     X += (h.x - X) * 0.12;
     Y += (h.y - Y) * 0.12;
-    x.fillStyle = '#17171f';
+    x.fillStyle = '#081422';
     x.fillRect(0, 0, x.w, x.h);
     x.save();
     x.beginPath();
@@ -655,7 +655,7 @@ const ITEMS = [
     x.font = '22px sans-serif';
     x.textAlign = 'center';
     for (const [i, j, c, k] of S) {
-      x.fillStyle = k ? a : '#17171f';
+      x.fillStyle = k ? a : '#081422';
       x.fillText(c, i, j);
     }
     x.restore();
@@ -673,7 +673,7 @@ const ITEMS = [
   );
   loop(el, dt => {
     v += (g - v) * 0.05;
-    x.fillStyle = '#0b1026';
+    x.fillStyle = '#081422';
     x.fillRect(0, 0, x.w, x.h);
     x.strokeStyle = '#fff';
     for (const s of S) {
@@ -871,7 +871,7 @@ const ITEMS = [
     },
   );
 }},
-{...{"id":"neon-sign","cat":"buttons","name":"Neon Sign","ar":"لافتة نيون","how":"tap","css":"button {\n  font-size: 42px;\n  font-weight: 300;\n  padding: 10px 26px;\n  border-radius: 20px;\n  border: 4px solid currentColor;\n  color: var(--l);\n  transition: 0.1s;\n}\n.fidget {\n  background: #191428;\n  --l: #4a4166;\n}\n.on {\n  color: var(--a);\n  text-shadow:\n    0 0 18px var(--a),\n    0 0 3px #fff8;\n  box-shadow:\n    0 0 22px var(--a),\n    inset 0 0 22px color-mix(in srgb, var(--a) 60%, transparent);\n  animation: f 0.7s steps(1);\n}\n@keyframes f {\n  0%,\n  20%,\n  45% {\n    opacity: 0.2;\n  }\n  10%,\n  30%,\n  60% {\n    opacity: 1;\n  }\n}","html":"<button aria-pressed=\"false\" class=\"\">Open</button>"},js:el => {
+{...{"id":"neon-sign","cat":"buttons","name":"Neon Sign","ar":"لافتة نيون","how":"tap","css":"button {\n  font-size: 42px;\n  font-weight: 300;\n  padding: 10px 26px;\n  border-radius: 20px;\n  border: 4px solid currentColor;\n  color: var(--l);\n  transition: 0.1s;\n}\n.fidget {\n  background: #081422;\n  --l: #2b4a63;\n}\n.on {\n  color: var(--a);\n  text-shadow:\n    0 0 18px var(--a),\n    0 0 3px #fff8;\n  box-shadow:\n    0 0 22px var(--a),\n    inset 0 0 22px color-mix(in srgb, var(--a) 60%, transparent);\n  animation: f 0.7s steps(1);\n}\n@keyframes f {\n  0%,\n  20%,\n  45% {\n    opacity: 0.2;\n  }\n  10%,\n  30%,\n  60% {\n    opacity: 1;\n  }\n}","html":"<button aria-pressed=\"false\" class=\"\">Open</button>"},js:el => {
   flip(q(el, 'button'));
   q(el, 'button').click();
 }},
@@ -1015,7 +1015,7 @@ const ITEMS = [
   flip(q(el, 'button'));
   q(el, 'button').click();
 }},
-{...{"id":"pin-board","cat":"cards","name":"Pin Board","ar":"لوحة الملاحظات","how":"drag","css":"div {\n  position: absolute;\n  width: 104px;\n  height: 78px;\n  padding: 20px 12px;\n  background: var(--c);\n  font-weight: 600;\n  translate: var(--x) var(--y);\n  rotate: var(--r);\n  cursor: grab;\n  box-shadow: 0 4px 0 var(--l);\n  transition: scale 0.2s;\n}\ndiv::before {\n  content: \"\";\n  position: absolute;\n  left: 46px;\n  top: -6px;\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: var(--i);\n}\n.up {\n  scale: 1.12;\n  box-shadow: 0 14px 20px #0003;\n}","html":"<div style=\"--c:var(--a);--x:-62px;--y:-20px;--r:-7deg\">Call mum</div><div style=\"--c:var(--b);--x:58px;--y:-34px;--r:5deg\">Buy ink</div><div style=\"--c:var(--p);--x:14px;--y:48px;--r:-3deg\">Water plants</div>"},js:el => {
+{...{"id":"pin-board","cat":"cards","name":"Pin Board","ar":"لوحة الملاحظات","how":"drag","css":"div {\n  position: absolute;\n  width: 104px;\n  height: 78px;\n  padding: 20px 12px;\n  background: var(--c);\n  font-weight: 600;\n  translate: var(--x) var(--y);\n  rotate: var(--r);\n  cursor: grab;\n  box-shadow: 0 4px 0 var(--l);\n  transition: scale 0.2s;\n}\ndiv::before {\n  content: \"\";\n  position: absolute;\n  left: 46px;\n  top: -6px;\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  background: var(--i);\n}\n.up {\n  scale: 1.12;\n  box-shadow: 0 14px 20px #0003;\n}","html":"<div style=\"--c:var(--a);--x:-62px;--y:-20px;--r:-7deg;color:var(--p)\">Call mum</div><div style=\"--c:var(--b);--x:58px;--y:-34px;--r:5deg\">Buy ink</div><div style=\"--c:var(--p);--x:14px;--y:48px;--r:-3deg\">Water plants</div>"},js:el => {
   let z = 1;
   qa(el, 'div').forEach(d => {
     const g = n => parseFloat(getComputedStyle(d).getPropertyValue(n));
@@ -4127,7 +4127,7 @@ const ITEMS = [
     1,
   );
 }},
-{...{"id":"pocket-piano","cat":"music","name":"Pocket Piano","ar":"بيانو الجيب","how":"tap","css":".k {\n  position: relative;\n  display: flex;\n  gap: 3px;\n  padding: 14px 12px 12px;\n  background: var(--a);\n  border-radius: 16px;\n}\n.w {\n  width: 34px;\n  height: 130px;\n  border-radius: 4px 4px 9px 9px;\n  background: var(--p);\n  transition: 0.08s;\n  box-shadow: inset 0 -6px 0 var(--l);\n}\n.b {\n  position: absolute;\n  top: 14px;\n  width: 22px;\n  height: 78px;\n  background: var(--i);\n  border-radius: 0 0 7px 7px;\n  transition: 0.08s;\n}\n.d {\n  transform: translateY(4px);\n  background: var(--b);\n  box-shadow: none;\n}","html":"<div class=\"k\"></div>"},js:el => {
+{...{"id":"pocket-piano","cat":"music","name":"Pocket Piano","ar":"بيانو الجيب","how":"tap","css":".k {\n  position: relative;\n  display: flex;\n  gap: 3px;\n  padding: 14px 12px 12px;\n  background: var(--a);\n  border-radius: 16px;\n}\n.w {\n  width: 34px;\n  height: 130px;\n  border-radius: 4px 4px 9px 9px;\n  background: #fff;\n  transition: 0.08s;\n  box-shadow: inset 0 -6px 0 #0003;\n}\n.b {\n  position: absolute;\n  top: 14px;\n  width: 22px;\n  height: 78px;\n  background: #0b141c;\n  border-radius: 0 0 7px 7px;\n  transition: 0.08s;\n}\n.d {\n  transform: translateY(4px);\n  background: var(--b);\n  box-shadow: none;\n}","html":"<div class=\"k\"></div>"},js:el => {
   const k = q(el, '.k'),
     W = [0, 2, 4, 5, 7, 9, 11],
     B = [
@@ -4457,7 +4457,7 @@ const ITEMS = [
     x.stroke();
   });
 }},
-{...{"id":"firefly-jar","cat":"nature","name":"Firefly Jar","ar":"جرّة اليراعات","how":"tap","css":"canvas {\n  cursor: pointer;\n  background: #17203a;\n}","html":"<canvas></canvas>"},js:el => {
+{...{"id":"firefly-jar","cat":"nature","name":"Firefly Jar","ar":"جرّة اليراعات","how":"tap","css":"canvas {\n  cursor: pointer;\n  background: #0a1a2b;\n}","html":"<canvas></canvas>"},js:el => {
   const c = q(el, 'canvas'),
     x = pen(c),
     W = x.w,
@@ -4813,7 +4813,7 @@ const ITEMS = [
     1,
   );
 }},
-{...{"id":"shooting-star","cat":"nature","name":"Shooting Stars","ar":"شهب","how":"tap","css":"canvas {\n  cursor: pointer;\n  background: #17152f;\n}","html":"<canvas></canvas>"},js:el => {
+{...{"id":"shooting-star","cat":"nature","name":"Shooting Stars","ar":"شهب","how":"tap","css":"canvas {\n  cursor: pointer;\n  background: #081422;\n}","html":"<canvas></canvas>"},js:el => {
   const c = q(el, 'canvas'),
     x = pen(c),
     W = x.w,
@@ -5068,7 +5068,7 @@ const ITEMS = [
     () => b.forEach(x => x.style.setProperty('--s', 1)),
   );
 }},
-{...{"id":"elevator-panel","cat":"navigation","name":"Elevator","ar":"مصعد","how":"tap","css":".r {\n  display: flex;\n  gap: 26px;\n  align-items: center;\n}\n.h {\n  width: 130px;\n  height: 184px;\n  background: var(--i);\n  border-radius: 10px;\n  overflow: hidden;\n  position: relative;\n  padding-top: 30px;\n}\n.f {\n  height: 154px;\n  overflow: hidden;\n  position: relative;\n  background: var(--b);\n}\n.s {\n  transition: transform 0.9s cubic-bezier(0.5, 0, 0.4, 1);\n}\n.s b {\n  height: 154px;\n  display: grid;\n  place-items: center;\n  font-size: 24px;\n  font-weight: 700;\n  color: #1c1a22;\n}\n.d {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  width: 50%;\n  background: var(--p);\n  transition: 0.4s;\n}\n.d.x {\n  left: 0;\n  border-right: 2px solid var(--i);\n}\n.d.y {\n  right: 0;\n}\n.open .x {\n  transform: translateX(-94%);\n}\n.open .y {\n  transform: translateX(94%);\n}\np {\n  position: absolute;\n  top: 4px;\n  left: 0;\n  right: 0;\n  text-align: center;\n  color: var(--b);\n  font-weight: 700;\n}\n.k {\n  display: grid;\n  gap: 7px;\n}\n.k button {\n  width: 46px;\n  height: 40px;\n  border-radius: 50%;\n  background: var(--p);\n  font-weight: 700;\n}\n.k .on {\n  background: var(--a);\n  color: #fff;\n}","html":"<div class=\"r\">\n  <div class=\"h open\">\n    <p></p>\n    <div class=\"f\">\n      <div class=\"s\">\n        <b>Rooftop</b>\n        <b>Office</b>\n        <b>Shops</b>\n        <b>Lobby</b>\n      </div>\n      <i class=\"d x\"></i>\n      <i class=\"d y\"></i>\n    </div>\n  </div>\n  <div class=\"k\">\n    <button>3</button>\n    <button>2</button>\n    <button>1</button>\n    <button>G</button>\n  </div>\n</div>"},js:el => {
+{...{"id":"elevator-panel","cat":"navigation","name":"Elevator","ar":"مصعد","how":"tap","css":".r {\n  display: flex;\n  gap: 26px;\n  align-items: center;\n}\n.h {\n  width: 130px;\n  height: 184px;\n  background: var(--i);\n  border-radius: 10px;\n  overflow: hidden;\n  position: relative;\n  padding-top: 30px;\n}\n.f {\n  height: 154px;\n  overflow: hidden;\n  position: relative;\n  background: var(--b);\n}\n.s {\n  transition: transform 0.9s cubic-bezier(0.5, 0, 0.4, 1);\n}\n.s b {\n  height: 154px;\n  display: grid;\n  place-items: center;\n  font-size: 24px;\n  font-weight: 700;\n  color: #1c1a22;\n}\n.d {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  width: 50%;\n  background: var(--p);\n  transition: 0.4s;\n}\n.d.x {\n  left: 0;\n  border-right: 2px solid var(--i);\n}\n.d.y {\n  right: 0;\n}\n.open .x {\n  transform: translateX(-94%);\n}\n.open .y {\n  transform: translateX(94%);\n}\np {\n  position: absolute;\n  top: 4px;\n  left: 0;\n  right: 0;\n  text-align: center;\n  color: var(--b);\n  font-weight: 700;\n}\n.k {\n  display: grid;\n  gap: 7px;\n}\n.k button {\n  width: 46px;\n  height: 40px;\n  border-radius: 50%;\n  background: var(--p);\n  font-weight: 700;\n}\n.k .on {\n  background: var(--a);\n  color: var(--p);\n}","html":"<div class=\"r\">\n  <div class=\"h open\">\n    <p></p>\n    <div class=\"f\">\n      <div class=\"s\">\n        <b>Rooftop</b>\n        <b>Office</b>\n        <b>Shops</b>\n        <b>Lobby</b>\n      </div>\n      <i class=\"d x\"></i>\n      <i class=\"d y\"></i>\n    </div>\n  </div>\n  <div class=\"k\">\n    <button>3</button>\n    <button>2</button>\n    <button>1</button>\n    <button>G</button>\n  </div>\n</div>"},js:el => {
   const h = q(el, '.h'),
     s = q(el, '.s'),
     p = q(el, 'p');
@@ -5335,7 +5335,7 @@ const ITEMS = [
     say();
   };
 }},
-{...{"id":"crescent-watch","cat":"oasis","name":"Crescent Watch","ar":"ترائي الهلال","how":"drag","css":".scene {\n  width: 100%;\n  height: 100%;\n  background: #15122e;\n  overflow: hidden;\n}\n.m {\n  position: absolute;\n  width: 44px;\n  height: 44px;\n  border-radius: 50%;\n  box-shadow: inset 7px -7px 0 -1px var(--b);\n  left: 68%;\n  top: 22%;\n}\n.d {\n  position: absolute;\n  inset: 0;\n  background: #15122e;\n  opacity: 0.93;\n  -webkit-mask: radial-gradient(\n    circle 46px at var(--x) var(--y),\n    transparent 98%,\n    #000\n  );\n  mask: radial-gradient(\n    circle 46px at var(--x) var(--y),\n    transparent 98%,\n    #000\n  );\n}\n.o {\n  position: absolute;\n  width: 104px;\n  height: 104px;\n  margin: -52px;\n  left: var(--x);\n  top: var(--y);\n  border: 8px solid var(--a);\n  border-radius: 50%;\n}\n.o::after {\n  content: \"\";\n  position: absolute;\n  left: 78px;\n  top: 78px;\n  width: 62px;\n  height: 16px;\n  border-radius: 8px;\n  background: var(--a);\n  rotate: 45deg;\n  transform-origin: 0 50%;\n}\np {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 16px;\n  text-align: center;\n  color: #fff;\n  font-weight: 600;\n}\n.st {\n  position: absolute;\n  inset: 0;\n  background:\n    radial-gradient(2px 2px at 20% 30%, #fff, transparent),\n    radial-gradient(2px 2px at 40% 16%, #fff, transparent),\n    radial-gradient(3px 3px at 86% 50%, #fff, transparent),\n    radial-gradient(2px 2px at 30% 62%, #fff, transparent),\n    radial-gradient(2px 2px at 56% 44%, #fff, transparent);\n}","html":"<div class=\"scene\">\n  <i class=\"st\"></i>\n  <i class=\"m\"></i>\n  <i class=\"d\"></i>\n  <i class=\"o\"></i>\n  <p>Find the crescent</p>\n</div>"},js:el => {
+{...{"id":"crescent-watch","cat":"oasis","name":"Crescent Watch","ar":"ترائي الهلال","how":"drag","css":".scene {\n  width: 100%;\n  height: 100%;\n  background: #081422;\n  overflow: hidden;\n}\n.m {\n  position: absolute;\n  width: 44px;\n  height: 44px;\n  border-radius: 50%;\n  box-shadow: inset 7px -7px 0 -1px var(--b);\n  left: 68%;\n  top: 22%;\n}\n.d {\n  position: absolute;\n  inset: 0;\n  background: #081422;\n  opacity: 0.93;\n  -webkit-mask: radial-gradient(\n    circle 46px at var(--x) var(--y),\n    transparent 98%,\n    #000\n  );\n  mask: radial-gradient(\n    circle 46px at var(--x) var(--y),\n    transparent 98%,\n    #000\n  );\n}\n.o {\n  position: absolute;\n  width: 104px;\n  height: 104px;\n  margin: -52px;\n  left: var(--x);\n  top: var(--y);\n  border: 8px solid var(--a);\n  border-radius: 50%;\n}\n.o::after {\n  content: \"\";\n  position: absolute;\n  left: 78px;\n  top: 78px;\n  width: 62px;\n  height: 16px;\n  border-radius: 8px;\n  background: var(--a);\n  rotate: 45deg;\n  transform-origin: 0 50%;\n}\np {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 16px;\n  text-align: center;\n  color: #fff;\n  font-weight: 600;\n}\n.st {\n  position: absolute;\n  inset: 0;\n  background:\n    radial-gradient(2px 2px at 20% 30%, #fff, transparent),\n    radial-gradient(2px 2px at 40% 16%, #fff, transparent),\n    radial-gradient(3px 3px at 86% 50%, #fff, transparent),\n    radial-gradient(2px 2px at 30% 62%, #fff, transparent),\n    radial-gradient(2px 2px at 56% 44%, #fff, transparent);\n}","html":"<div class=\"scene\">\n  <i class=\"st\"></i>\n  <i class=\"m\"></i>\n  <i class=\"d\"></i>\n  <i class=\"o\"></i>\n  <p>Find the crescent</p>\n</div>"},js:el => {
   const s = q(el, '.scene'),
     m = q(el, '.m'),
     p = q(el, 'p');
@@ -6925,7 +6925,7 @@ const ITEMS = [
     { label: 'Aperture' },
   );
 }},
-{...{"id":"lighthouse-beam","cat":"sliders","name":"Lighthouse Beam","ar":"ضوء المنارة","how":"drag","css":".scene {\n  background: #15163a;\n}\n.r {\n  transform-origin: 70px 62px;\n  transform: rotate(calc(var(--v) * 44deg - 8deg));\n}\n.s {\n  opacity: 0.12;\n  transition: 0.3s;\n}\n.s.on {\n  opacity: 1;\n}","html":"<div class=\"scene\">\n  <svg viewBox=\"0 0 320 220\">\n    <path fill=\"#28549c\" stroke=\"none\" d=\"M0 188q40-10 80 0t80 0 80 0 80 0v32H0z\" />\n    <g class=\"s\"><path fill=\"#fff\" stroke=\"none\" d=\"M242 92h5v28h22q-6-22-22-28z\" /><path class=\"fa\" d=\"M224 124h52l-10 14h-32z\" /></g>\n    <g class=\"s\"><path fill=\"#fff\" stroke=\"none\" d=\"M172 126h5v28h22q-6-22-22-28z\" /><path class=\"fa\" d=\"M154 158h52l-10 14h-32z\" /></g>\n    <g class=\"s\"><path fill=\"#fff\" stroke=\"none\" d=\"M272 32l5-10 5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8z\" /></g>\n    <path class=\"r\" fill=\"#ffe48a\" opacity=\"0.75\" stroke=\"none\" d=\"M70 62 470 10v104z\" />\n    <path fill=\"#fff\" stroke=\"none\" d=\"M54 78h32l10 120H44z\" />\n    <path class=\"fa\" d=\"M51.500 108h37l2 24h-41zM48 156h44l2 24H46z\" />\n    <path fill=\"#0b0b1c\" stroke=\"none\" d=\"M48 72h44v8H48zM52 48q18-26 36 0z\" />\n    <rect fill=\"#ffe48a\" stroke=\"none\" x=\"58\" y=\"48\" width=\"24\" height=\"24\" />\n  </svg>\n</div>"},js:el => {
+{...{"id":"lighthouse-beam","cat":"sliders","name":"Lighthouse Beam","ar":"ضوء المنارة","how":"drag","css":".scene {\n  background: #0a1a2e;\n}\n.r {\n  transform-origin: 70px 62px;\n  transform: rotate(calc(var(--v) * 44deg - 8deg));\n}\n.s {\n  opacity: 0.12;\n  transition: 0.3s;\n}\n.s.on {\n  opacity: 1;\n}","html":"<div class=\"scene\">\n  <svg viewBox=\"0 0 320 220\">\n    <path fill=\"#28549c\" stroke=\"none\" d=\"M0 188q40-10 80 0t80 0 80 0 80 0v32H0z\" />\n    <g class=\"s\"><path fill=\"#fff\" stroke=\"none\" d=\"M242 92h5v28h22q-6-22-22-28z\" /><path class=\"fa\" d=\"M224 124h52l-10 14h-32z\" /></g>\n    <g class=\"s\"><path fill=\"#fff\" stroke=\"none\" d=\"M172 126h5v28h22q-6-22-22-28z\" /><path class=\"fa\" d=\"M154 158h52l-10 14h-32z\" /></g>\n    <g class=\"s\"><path fill=\"#fff\" stroke=\"none\" d=\"M272 32l5-10 5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8z\" /></g>\n    <path class=\"r\" fill=\"#ffe48a\" opacity=\"0.75\" stroke=\"none\" d=\"M70 62 470 10v104z\" />\n    <path fill=\"#fff\" stroke=\"none\" d=\"M54 78h32l10 120H44z\" />\n    <path class=\"fa\" d=\"M51.500 108h37l2 24h-41zM48 156h44l2 24H46z\" />\n    <path fill=\"#0b0b1c\" stroke=\"none\" d=\"M48 72h44v8H48zM52 48q18-26 36 0z\" />\n    <rect fill=\"#ffe48a\" stroke=\"none\" x=\"58\" y=\"48\" width=\"24\" height=\"24\" />\n  </svg>\n</div>"},js:el => {
   const [a, b, c] = qa(el, '.s');
   slide(q(el, '.scene'), v => {
     el.style.setProperty('--v', v);

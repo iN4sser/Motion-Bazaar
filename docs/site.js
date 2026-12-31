@@ -1,190 +1,242 @@
+// The Motion Bazaar page: one board with every piece on it, a small map, and a side panel for the piece you open.
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-// The shops, in street order: English, Arabic, wall, accent, second color, piece in the window, line in English and Arabic.
-const SHOPS = {
-  games: ['Games', 'ألعاب', '#ffd6c9', '#d3321c', '#ffc53d', 'four-in-a-row', 'Quick rounds for a short break.', 'جولات سريعة لاستراحة قصيرة.'],
-  kitchen: ['Kitchen', 'المطبخ', '#fff0b8', '#b93a12', '#f5a623', 'kettle-whistle', 'Pour, flip, stir and slice.', 'صبّ واقلب وحرّك وقطّع.'],
-  oasis: ['Oasis', 'الواحة', '#f7dcb0', '#8f3b1b', '#e09a2b', 'fanous-lantern', 'Coffee, camels and desert nights.', 'قهوة وجمال وليالي الصحراء.'],
-  nature: ['Nature', 'الطبيعة', '#cdeccb', '#c23a2b', '#ffc53d', 'bird-on-a-wire', 'Things that grow, crawl and fly.', 'أشياء تنمو وتزحف وتطير.'],
-  music: ['Music', 'الموسيقى', '#ffd1e1', '#b3155a', '#ffb52e', 'pocket-piano', 'Turn your sound on in here.', 'شغّل الصوت هنا.'],
-  switches: ['Switches', 'مفاتيح', '#c4e9ff', '#c8321c', '#ffc53d', 'jack-in-the-box', 'On and off, with some drama.', 'تشغيل وإيقاف، مع لمسة مسرحية.'],
-  sliders: ['Sliders', 'منزلقات', '#ffe48a', '#b8420c', '#38b6a6', 'giraffe-neck', 'Pick a value by dragging something silly.', 'اختر القيمة بسحب شيء طريف.'],
-  buttons: ['Buttons', 'أزرار', '#d6ddff', '#2f49d1', '#ff8fb0', 'bubble-wrap', 'Press them. All of them.', 'اضغطها كلها.'],
-  inputs: ['Forms', 'نماذج', '#c6efdc', '#0a7350', '#ffb84d', 'rotary-phone', 'New ways to give an answer.', 'طرق جديدة لإدخال الإجابة.'],
-  navigation: ['Wayfinding', 'التنقل', '#e2d6ff', '#5b2fd0', '#ffcf3a', 'signpost', 'Menus that take you somewhere.', 'قوائم تأخذك إلى مكان ما.'],
-  loaders: ['Waiting Room', 'غرفة الانتظار', '#c2e7f7', '#00629a', '#ffc340', 'gear-mesh', 'Loaders worth waiting for.', 'مؤشرات تحميل تستحق الانتظار.'],
-  text: ['Print Shop', 'المطبعة', '#e7f08e', '#a81a70', '#4fb8f5', 'shadow-stack', 'Words that will not sit still.', 'كلمات لا تهدأ.'],
-  icons: ['Icons', 'أيقونات', '#e3e3ea', '#c8125f', '#ffcf45', 'sun-to-moon', 'Small drawings that change their mind.', 'رسوم صغيرة تتبدّل.'],
-  cards: ['Cards', 'بطاقات', '#ffcfd6', '#b41d4a', '#6fcff5', 'vinyl-sleeve', 'Open, flip, tear and scratch.', 'افتح واقلب ومزّق واكشط.'],
-  charts: ['Numbers', 'الأرقام', '#b9ebdf', '#006d62', '#ff9560', 'radar-shape', 'Charts you can grab.', 'مخططات يمكنك الإمساك بها.'],
-  backgrounds: ['Wallpaper', 'ورق الجدران', '#d7d6ff', '#4036c2', '#ff9850', 'truchet-tiles', 'Patterns by the roll.', 'نقوش بالمتر.'],
-  feedback: ['Good News', 'أخبار سارّة', '#ffd985', '#9c2352', '#6cc4a4', 'streak-flame', 'Little ways to say it worked.', 'طرق صغيرة لتقول إن الأمر نجح.'],
-  physics: ['Toys', 'دمى', '#ffcb9e', '#b43300', '#7f8dff', 'eye-followers', 'Gravity included.', 'الجاذبية مشمولة.'],
+// Key: English and Arabic name, and the pieces that stand first.
+const GROUPS = {
+  sliders: ['Sliders', 'منزلقات', 'fader-bank bendy-slider iris-aperture clock-setter xy-pad hat-stack range-pair tape-measure sun-arc slingshot-slider accordion-bars'],
+  physics: ['Physics', 'فيزياء', 'cloth-curtain verlet-rope pinball-bumpers spinner-toy'],
+  games: ['Games', 'ألعاب', 'four-in-a-row maze-walk brick-breaker table-pong'],
+  charts: ['Charts', 'مخططات', 'radar-shape goal-rings draw-your-curve gauge-needle'],
+  music: ['Music', 'موسيقى', 'pocket-piano beat-grid drum-kit'],
+  switches: ['Switches', 'مفاتيح', 'day-and-night toaster-switch jack-in-the-box zipper'],
+  loaders: ['Loaders', 'مؤشرات التحميل', 'dot-sphere gear-mesh hamster-wheel moon-phases'],
+  oasis: ['Oasis', 'الواحة', 'fanous-lantern star-lattice camel-walk crescent-watch'],
+  text: ['Text', 'نصوص', 'split-flap-board shadow-stack circular-text'],
+  buttons: ['Buttons', 'أزرار', 'magnetic-button bubble-wrap neon-sign'],
+  navigation: ['Navigation', 'التنقل', 'planet-orbit-nav metro-map cassette-tabs'],
+  backgrounds: ['Backgrounds', 'خلفيات', 'flow-field truchet-tiles voronoi-cells topographic-lines'],
+  nature: ['Nature', 'الطبيعة', 'bird-on-a-wire firefly-jar spider-web'],
+  cards: ['Cards', 'بطاقات', 'hologram-card vinyl-sleeve scratch-card'],
+  inputs: ['Inputs', 'حقول الإدخال', 'rotary-phone pattern-lock combination-safe'],
+  kitchen: ['Kitchen', 'المطبخ', 'pizza-builder kettle-whistle fruit-slice'],
+  icons: ['Icons', 'أيقونات', 'sun-to-moon battery-charge camera-shutter'],
+  feedback: ['Feedback', 'تنبيهات', 'streak-flame success-stamp level-up'],
 };
 const TEXT = {
-  en: { dir: 'ltr', search: 'Search the market', basket: 'Basket', baskett: 'Your basket', basketl: 'Pieces you picked up on the way.', empty: 'Your basket is empty. Press the plus on any price tag to add a piece.', none: 'No shop sells that. Try another word.', found: 'Found', foundl: n => n === 1 ? '1 piece' : `${n} pieces`, day: 'Switch to day', night: 'Switch to night', motionOn: 'Motion on', motionOff: 'Motion off', soundOn: 'Sound on', soundOff: 'Sound off', copied: 'Copied', failed: 'Copy failed', close: 'Back to the shop', prev: 'Previous', next: 'Next', add: 'Add to basket', added: 'In basket', nextshop: 'Next door:', broken: 'This code has an error: ', nojs: 'No JavaScript needed.', how: { tap: 'Tap', drag: 'Drag', hover: 'Hover', hold: 'Hold', type: 'Type', scroll: 'Scroll', watch: 'Watch' } },
-  ar: { dir: 'rtl', search: 'ابحث في السوق', basket: 'السلة', baskett: 'سلتك', basketl: 'عناصر جمعتها في طريقك.', empty: 'سلتك فارغة. اضغط علامة الزائد على أي بطاقة سعر لإضافة عنصر.', none: 'لا يوجد متجر يبيع هذا. جرّب كلمة أخرى.', found: 'النتائج', foundl: n => `عدد العناصر: ${n}`, day: 'التبديل إلى النهار', night: 'التبديل إلى الليل', motionOn: 'الحركة تعمل', motionOff: 'الحركة متوقفة', soundOn: 'الصوت يعمل', soundOff: 'الصوت مكتوم', copied: 'تم النسخ', failed: 'تعذّر النسخ', close: 'العودة إلى المتجر', prev: 'السابق', next: 'التالي', add: 'أضف إلى السلة', added: 'في السلة', nextshop: 'المتجر المجاور:', broken: 'يوجد خطأ في الكود: ', nojs: 'لا يحتاج إلى JavaScript.', how: { tap: 'اضغط', drag: 'اسحب', hover: 'مرّر المؤشر', hold: 'اضغط مطولاً', type: 'اكتب', scroll: 'مرّر', watch: 'شاهد' },
-    intro: `تجوّل في الشارع، وادخل أي متجر، والعب بكل ما فيه. ${ITEMS.length} عنصراً، وكلها مجانية لتأخذها معك.`, surprise: 'فاجئني', foot: 'كل عنصر مكتوب من الصفر بلغات HTML وCSS وJavaScript فقط، دون مكتبات، وبرخصة MIT.', accent: 'اللون', ground: 'الجدار', speed: 'السرعة', code: 'الكود', reset: 'استعادة', chtml: 'نسخ HTML', creact: 'نسخ React', cprompt: 'نسخ طلب للذكاء الاصطناعي' },
+  en: { dir: 'ltr', search: 'Find a piece', saved: 'Saved', nosaved: 'Nothing saved yet. Open a piece and press the bookmark.', none: 'No piece has that name.', pieces: n => `${n} pieces`, motionOn: 'Motion on', motionOff: 'Motion off', soundOn: 'Sound on', soundOff: 'Sound off', copied: 'Copied', failed: 'Copy failed', close: 'Back to the board', prev: 'Previous piece', next: 'Next piece', save: 'Save', zin: 'Zoom in', zout: 'Zoom out', broken: 'This code has an error: ', nojs: 'No JavaScript needed.', how: { tap: 'Tap it', drag: 'Drag it', hover: 'Move over it', hold: 'Press and hold it', type: 'Type into it', scroll: 'Scroll over it', watch: 'Just watch' } },
+  ar: { dir: 'rtl', search: 'ابحث عن عنصر', saved: 'المحفوظات', nosaved: 'لا توجد محفوظات بعد. افتح عنصراً واضغط علامة الحفظ.', none: 'لا يوجد عنصر بهذا الاسم.', pieces: n => `العدد: ${n}`, motionOn: 'الحركة تعمل', motionOff: 'الحركة متوقفة', soundOn: 'الصوت يعمل', soundOff: 'الصوت مكتوم', copied: 'تم النسخ', failed: 'تعذّر النسخ', close: 'العودة إلى اللوحة', prev: 'العنصر السابق', next: 'العنصر التالي', save: 'حفظ', zin: 'تكبير', zout: 'تصغير', broken: 'يوجد خطأ في الكود: ', nojs: 'لا يحتاج إلى JavaScript.', how: { tap: 'اضغطه', drag: 'اسحبه', hover: 'مرّر المؤشر فوقه', hold: 'اضغط مطولاً', type: 'اكتب فيه', scroll: 'مرّر فوقه', watch: 'شاهده فقط' },
+    intro: `عدد العناصر ${ITEMS.length}. اسحب لتتجوّل.`, surprise: 'فاجئني', accent: 'اللون', second: 'الثاني', ground: 'الخلفية', speed: 'السرعة', reset: 'استعادة', chtml: 'نسخ HTML', creact: 'نسخ React', cprompt: 'نسخ طلب للذكاء' },
 };
 $$('[data-t]').forEach(e => TEXT.en[e.dataset.t] = e.textContent);
+const NIGHT = { a: '#4fd8ff', b: '#2f86b5', i: '#f2f9ff', p: '#1b4562', g: '#0d2131', l: '#a9c6da33' };
 
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('motion-bazaar-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('motion-bazaar-' + k, JSON.stringify(v)); } catch {} } };
-const KEYS = Object.keys(SHOPS), byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
-let lang = store.get('lang', 'en'), basket = new Set(store.get('favs', []).filter(i => byId[i])), shop = KEYS[0], shown = [], cur = null, edit = {}, colors = {}, tab = 'css', speed = 1;
-const t = k => TEXT[lang][k], nameOf = i => lang === 'ar' ? i.ar : i.name, shopName = k => SHOPS[k][lang === 'ar' ? 1 : 0];
-const svg = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const PLUS = svg('M12 4v16M4 12h16'), CHECK = svg('m4 13 5 5L20 6'), ARROW = svg('M4 12h16m-6-6 6 6-6 6'), BAG = svg('M4 10h16l-2 10H6zM8 10l3-6M16 10l-3-6');
-const signs = (en, ar) => lang === 'ar' ? `<span lang="ar">${ar}</span> <span lang="en">${en}</span>` : `<span lang="en">${en}</span> <span lang="ar">${ar}</span>`;
-
-// Colors. At night every shop keeps its hue: dark walls, bright pieces.
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v * k + hex(b)[i] * (1 - k)).toString(16).padStart(2, '0')).join('');
-const shade = (h, sat, light) => { const [r, g, b] = hex(h).map(v => v / 255), x = Math.max(r, g, b), n = Math.min(r, g, b), d = x - n, H = !d ? 0 : x === r ? ((g - b) / d + 6) % 6 : x === g ? (b - r) / d + 2 : (r - g) / d + 4, S = d < .06 ? .08 : sat, k = i => { const q = (i + H * 2) % 12; return Math.round(255 * (light - S * Math.min(light, 1 - light) * Math.max(-1, Math.min(q - 3, 9 - q, 1)))).toString(16).padStart(2, '0'); }; return '#' + k(0) + k(8) + k(4); };
-const media = matchMedia('(prefers-color-scheme: dark)');
-let theme = store.get('theme', null);
-const isDark = () => (theme ?? document.documentElement.dataset.theme ?? (media.matches ? 'dark' : 'light')) === 'dark';
-const HALL = ['', '', '#efe6d6'];
-const palette = (c, wall = SHOPS[c][2], dark = isDark()) => { const [, , , a, b] = SHOPS[c]; return dark ? { a: shade(a, .9, .66), b, i: '#f6f4fb', p: '#15131d', g: shade(wall, .42, .17), l: '#ffffff33' } : { a, b, i: '#1c1a22', p: '#ffffff', g: wall, l: '#1c1a2226' }; };
-const wood = c => isDark() ? shade(SHOPS[c][3], .5, .33) : mix(SHOPS[c][3], '#1c1a22', .62);
-const paint = (el, pal) => Object.entries(pal).forEach(([k, v]) => el.style.setProperty('--' + k, v));
-
-// Puts an item in its own shadow root, so its styles never leak.
-const settle = root => { if (calm()) root.getAnimations?.().forEach(a => { if (a.effect.getTiming().iterations === Infinity) { a.currentTime = 1300; a.pause(); } }); };
-const mount = (host, { html, css, js }, pal, { full, rate = 1 } = {}) => {
-  const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
-  root.innerHTML = `<style>:host{display:block}${BASE}${full ? '' : 'canvas{touch-action:pan-y!important}'}\n${css}</style><fidget-item class="fidget" dir="ltr">${html}</fidget-item>`;
-  const el = root.lastChild;
-  paint(el, pal);
-  host.style.background = pal.g;
-  el.rate = rate;
-  js?.(el);
-  if (calm()) requestAnimationFrame(() => settle(root));
-  else if (rate !== 1) root.getAnimations?.().forEach(a => a.playbackRate = rate);
-  return root;
-};
+const KEYS = Object.keys(GROUPS), byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+let lang = store.get('lang', 'en'), saved = new Set(store.get('favs', []).filter(i => byId[i])), cur = null, edit = {}, colors = {}, tab = 'css', speed = 1;
+const t = k => TEXT[lang][k], nameOf = i => lang === 'ar' ? i.ar : i.name, groupName = k => GROUPS[k][lang === 'ar' ? 1 : 0];
+const icon = (d, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const MARK = 'M6 4h12v16l-6-5-6 5z';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let still = store.get('still', reduced.matches), mute = store.get('mute', false);
 globalThis.fidgetStill = still; globalThis.fidgetMute = mute;
 
-// Items start when they come near the screen.
-const jobs = new WeakMap();
-const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); jobs.get(e.target)?.(); }), { rootMargin: '300px' });
-const later = (node, fn) => { jobs.set(node, fn); io.unobserve(node); io.observe(node); };
-
-// The street of shopfronts.
-const street = () => {
-  const s = $('#street'), x = s.scrollLeft;
-  s.innerHTML = KEYS.map(k => `<div class="front" data-k="${k}"><button class="board"></button><div class="awning"></div><div class="window"><div></div></div><div class="sill"></div></div>`).join('');
-  $$('.front').forEach(f => { const k = f.dataset.k, p = palette(k, SHOPS[k][2], false); paint(f, { ...p, w: isDark() ? shade(SHOPS[k][3], .4, .24) : mix(SHOPS[k][2], SHOPS[k][3], .8), f: mix(SHOPS[k][3], '#1c1a22', isDark() ? .4 : .62) }); f.querySelector('.board').onclick = () => enter(k, 1); later(f.querySelector('.window > div'), () => mount(f.querySelector('.window > div'), byId[SHOPS[k][5]], p)); });
-  s.scrollLeft = x; boards();
+// Puts an item in its own shadow root, so its styles never leak.
+const mount = (host, { html, css, js }, pal, rate = 1) => {
+  const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
+  root.innerHTML = `<style>:host{display:block}${BASE}\n${css}</style><fidget-item class="fidget" dir="ltr">${html}</fidget-item>`;
+  const el = root.lastChild;
+  for (const k in pal) el.style.setProperty('--' + k, pal[k]);
+  el.rate = rate;
+  js?.(el);
+  if (calm()) requestAnimationFrame(() => root.getAnimations?.().forEach(a => { if (a.effect.getTiming().iterations === Infinity) { a.currentTime = 1300; a.pause(); } }));
 };
-const boards = () => $$('.front').forEach(f => { const [en, ar] = SHOPS[f.dataset.k], a = lang === 'ar'; f.querySelector('.board').innerHTML = `<span lang="${lang}">${a ? ar : en}</span><small lang="${a ? 'en' : 'ar'}">${a ? en : ar}</small>`; f.classList.toggle('here', f.dataset.k === shop); });
-{ // Drag the street sideways with a mouse.
-  const s = $('#street'); let x = null, from;
-  s.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.target.closest('.window,button')) { x = e.clientX; from = s.scrollLeft; } });
-  addEventListener('pointermove', e => { if (x !== null) s.scrollLeft = from - (e.clientX - x); });
-  addEventListener('pointerup', () => x = null);
+
+// The layout: four rows of groups, each group four pieces tall. The next group goes to the shortest row.
+const PW = 390, PH = 306, ROWS = 4, HEAD = 190, GAP = 230, BAND = HEAD + ROWS * PH + 190;
+const ends = [0, 0, 0, 0], spots = {}, areas = {};
+for (const k of KEYS) {
+  const first = GROUPS[k][2].split(' '), rank = i => first.includes(i.id) ? first.indexOf(i.id) : 99;
+  const list = ITEMS.filter(i => i.cat === k).sort((a, b) => rank(a) - rank(b)), cols = Math.ceil(list.length / ROWS), row = ends.indexOf(Math.min(...ends)), x = ends[row], y = row * BAND;
+  list.forEach((i, n) => spots[i.id] = [x + n % cols * PW, y + HEAD + (n / cols | 0) * PH + (n % cols % 2) * 46]);
+  areas[k] = { x, y, w: cols * PW, h: HEAD + Math.ceil(list.length / cols) * PH, list };
+  ends[row] += cols * PW + GAP;
 }
+const WIDE = Math.max(...ends) - GAP, TALL = ROWS * BAND - 190;
+const world = $('#world'), view = $('#view'), map = $('#map'), hosts = {};
+world.innerHTML = `<div class="dots" style="left:-1600px;top:-1200px;width:${WIDE + 3200}px;height:${TALL + 2400}px"></div>` + KEYS.map(k => `<h2 class="group" data-k="${k}" style="left:${areas[k].x + 10}px;top:${areas[k].y}px"></h2>` + areas[k].list.map(i => `<div class="piece" data-id="${i.id}" style="left:${spots[i.id][0]}px;top:${spots[i.id][1]}px"><div class="live"></div><button></button></div>`).join('')).join('');
+const pieces = Object.fromEntries($$('.piece').map(p => [p.dataset.id, p]));
+// A piece starts when it comes near the screen.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); const id = e.target.dataset.id; if (!hosts[id]) wake(id); } }), { root: view, rootMargin: '200px' });
+const wake = id => { const h = pieces[id].firstChild; hosts[id] = h; mount(h, byId[id], NIGHT); };
+Object.values(pieces).forEach(p => io.observe(p));
 
-// Inside a shop, the basket, or the search results.
+// The camera: x and y move the board, z is the zoom.
+let x = 0, y = 0, z = 1, flight = 0;
+const MINZ = 0.36, MAXZ = 2.4, small = () => innerWidth <= 860;
+const free = () => !cur ? [innerWidth / 2, innerHeight / 2] : small() ? [innerWidth / 2, innerHeight * 0.22] : [(innerWidth - 410) / 2 + (lang === 'ar' ? 410 : 0), innerHeight / 2];
+const base = () => small() ? 0.7 : Math.min(1.15, Math.max(0.62, innerWidth / 1900));
+const boxes = {};
+let scale = 1, at0 = null;
+const layMap = () => { scale = map.clientWidth / WIDE; map.style.height = TALL * scale + 'px'; $$('#map i').forEach(e => e.remove()); map.insertAdjacentHTML('beforeend', KEYS.map(k => { const a = areas[k]; return `<i data-k="${k}" style="left:${a.x * scale}px;top:${a.y * scale}px;width:${a.w * scale}px;height:${a.h * scale}px"></i>`; }).join('')); KEYS.forEach(k => boxes[k] = $(`#map i[data-k="${k}"]`)); at0 = null; };
+const draw = () => {
+  x = Math.min(innerWidth / 2 + 200, Math.max(innerWidth / 2 - 200 - WIDE * z, x)); y = Math.min(innerHeight / 2 + 200, Math.max(innerHeight / 2 - 200 - TALL * z, y));
+  world.style.transform = `translate(${x}px,${y}px) scale(${z})`;
+  const l = Math.max(0, -x / z), u = Math.max(0, -y / z), r = Math.min(WIDE, (innerWidth - x) / z), d = Math.min(TALL, (innerHeight - y) / z);
+  map.querySelector('u').style.cssText = `left:${l * scale}px;top:${u * scale}px;width:${Math.max(6, (r - l) * scale)}px;height:${Math.max(6, (d - u) * scale)}px`;
+  const [fx, fy] = free(), cx = (fx - x) / z, cy = (fy - y) / z, far = a => Math.hypot(Math.max(a.x - cx, 0, cx - a.x - a.w), Math.max(a.y - cy, 0, cy - a.y - a.h));
+  const now = KEYS.reduce((m, k) => far(areas[k]) < far(areas[m]) ? k : m);
+  if (now !== at0) { at0 = now; KEYS.forEach(k => boxes[k].classList.toggle('on', k === now)); where(); }
+};
+const land = () => { cancelAnimationFrame(flight); flight = 0; view.classList.remove('moving'); };
+// Move so that the board point (cx, cy) lands in the middle of the free space.
+const fly = (cx, cy, nz = z, jump) => {
+  land(); const [fx, fy] = free();
+  if (jump || calm()) { z = nz; x = fx - cx * z; y = fy - cy * z; return draw(); }
+  const px = (fx - x) / z, py = (fy - y) / z, z0 = z, sx = x, sy = y, t0 = performance.now(), long = Math.min(900, 420 + Math.hypot(cx - px, cy - py) / 9);
+  view.classList.add('moving');
+  const f = now => { const k = Math.min(1, (now - t0) / long), e = 1 - (1 - k) ** 4; z = z0 + (nz - z0) * e; x = sx + (fx - cx * nz - sx) * e; y = sy + (fy - cy * nz - sy) * e; draw(); if (k < 1) flight = requestAnimationFrame(f); else land(); };
+  flight = requestAnimationFrame(f);
+};
+const zoomAt = (nz, px, py) => { nz = Math.min(MAXZ, Math.max(MINZ, nz)); x = px - (px - x) / z * nz; y = py - (py - y) / z * nz; z = nz; draw(); };
+const goGroup = (k, jump) => { shut(); const a = areas[k], nz = base(), top = small() ? 128 : 100, w = innerWidth / nz; fly(a.x + (small() ? 170 : Math.min(a.w, w - 40) / 2) - (small() || a.w < w - 40 ? 0 : 10), a.y + innerHeight / 2 / nz - top / nz, nz, jump); };
+
+// Dragging the board. A piece that needs the drag for itself keeps it.
+const pts = new Map(); let grab = null, pinch = null, vx = 0, vy = 0, lastT = 0, wheeled = 0;
+const owned = e => { for (const n of e.composedPath()) { if (n === view || n.classList?.contains('live')) return false; if (n.nodeType === 1 && (n.matches('input,textarea') || getComputedStyle(n).touchAction === 'none')) return true; } };
+const press = (e, mine, tap) => {
+  if (e.button) return; closeLists(); land(); pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z }; grab = null; return; }
+  grab = mine ? null : { x: e.clientX - x, y: e.clientY - y, sx: e.clientX, sy: e.clientY, on: false, open: tap && e.target.closest('.piece')?.dataset.id }; vx = vy = 0;
+};
+// On a touch screen a swipe always moves the board. A piece that needs dragging opens with a tap, and drags once it is open.
+view.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !cur && owned(e)) { e.stopPropagation(); press(e, false, true); } }, true);
+view.addEventListener('pointerdown', e => press(e, owned(e)));
+view.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const old = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; return zoomAt(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+  if (!grab) return;
+  if (!grab.on) { if (Math.hypot(e.clientX - grab.sx, e.clientY - grab.sy) < 7) return; grab.on = true; view.setPointerCapture(e.pointerId); view.classList.add('moving'); }
+  const dt = Math.max(1, e.timeStamp - lastT); lastT = e.timeStamp; vx = vx * 0.6 + (e.clientX - old[0]) / dt * 0.4; vy = vy * 0.6 + (e.clientY - old[1]) / dt * 0.4;
+  x = e.clientX - grab.x; y = e.clientY - grab.y; draw();
+});
+const drop = e => {
+  pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+  if (!grab) return; const { on, open: id } = grab; grab = null;
+  if (!on) { if (id && e.type === 'pointerup') { location.hash = id; return; } if (cur && !e.composedPath().includes(pieces[cur.id])) leave(); return; }
+  if (calm() || e.timeStamp - lastT > 60 || Math.hypot(vx, vy) < 0.1) return land();
+  let last = performance.now(); const f = now => { const dt = Math.min(40, now - last); last = now; x += vx * dt; y += vy * dt; const k = 0.995 ** dt; vx *= k; vy *= k; draw(); if (Math.hypot(vx, vy) > 0.03) flight = requestAnimationFrame(f); else land(); }; flight = requestAnimationFrame(f);
+};
+view.addEventListener('pointerup', drop); view.addEventListener('pointercancel', drop);
+view.addEventListener('wheel', e => {
+  const p = e.target.closest?.('.piece'), now = performance.now();
+  if (!e.ctrlKey && !e.metaKey && p && byId[p.dataset.id].how === 'scroll' && now - wheeled > 400) return;
+  e.preventDefault(); land(); closeLists();
+  const m = e.deltaMode ? 30 : 1;
+  if (e.ctrlKey || e.metaKey) return zoomAt(z * Math.exp(-e.deltaY * m * 0.006), e.clientX, e.clientY);
+  wheeled = now; x -= (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * m; y -= (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * m; draw();
+}, { passive: false });
+// Tabbing to a piece brings it into view; the browser must not scroll the board itself.
+view.addEventListener('scroll', () => { view.scrollLeft = view.scrollTop = 0; });
+let byKey = false; addEventListener('keydown', e => byKey = e.key === 'Tab', true); addEventListener('pointerdown', () => byKey = false, true);
+world.addEventListener('focusin', e => { view.scrollLeft = view.scrollTop = 0; const p = e.target.closest('.piece'); if (p && byKey && !cur) { const [a, b] = spots[p.dataset.id]; fly(a + 170, b + 130); } });
+{ const go = e => { const r = map.getBoundingClientRect(); if (cur) return; land(); fly((e.clientX - r.left) / scale, (e.clientY - r.top) / scale, z, e.type === 'pointermove'); }; map.onpointerdown = e => { map.setPointerCapture(e.pointerId); go(e); }; map.onpointermove = e => { if (map.hasPointerCapture(e.pointerId)) go(e); }; }
+$('#zin').onclick = () => { const [a, b] = free(); fly((a - x) / z, (b - y) / z, Math.min(MAXZ, z * 1.35)); };
+$('#zout').onclick = () => { const [a, b] = free(); fly((a - x) / z, (b - y) / z, Math.max(MINZ, z / 1.35)); };
+
+// Search, saved pieces and the list of groups.
 const norm = s => s.toLowerCase().normalize('NFKD').replace(/[\u064b-\u065f\u0300-\u036f]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
-const hay = Object.fromEntries(ITEMS.map(i => [i.id, norm([i.name, i.ar, i.cat, ...SHOPS[i.cat].slice(0, 2), TEXT.en.how[i.how], TEXT.ar.how[i.how]].join(' '))]));
-const isShop = () => shop in SHOPS && !$('#search').value.trim();
-const wallOf = c => isShop() ? SHOPS[c][2] : HALL[2];
-const shelves = () => {
-  const w = norm($('#search').value).split(/\s+/).filter(Boolean), m = $('#shop');
-  shown = w.length ? ITEMS.filter(i => w.every(x => hay[i.id].includes(x))) : shop === 'basket' ? [...basket].map(i => byId[i]) : ITEMS.filter(i => i.cat === shop).sort((a, b) => (b.id === SHOPS[shop][5]) - (a.id === SHOPS[shop][5]));
-  const c = isShop() ? shop : 'oasis';
-  paint(m, { ...palette(c, wallOf(c)), f: wood(c) });
-  $('#sname').innerHTML = w.length ? t('found') : shop === 'basket' ? t('baskett') : signs(SHOPS[shop][0], SHOPS[shop][1]);
-  $('#sline').textContent = w.length ? t('foundl')(shown.length) : shop === 'basket' ? t('basketl') : SHOPS[shop][lang === 'ar' ? 7 : 6];
-  $('#shelves').innerHTML = shown.length ? shown.map(i => `<article class="spot" data-id="${i.id}"><div class="live"></div><div class="plank"></div><div class="tag"><button class="name">${nameOf(i)} <small>${t('how')[i.how]}</small></button><button class="add"></button></div></article>`).join('') : `<p class="empty">${w.length ? t('none') : t('empty')}</p>`;
-  $$('.spot').forEach(s => { const i = byId[s.dataset.id], p = palette(i.cat, wallOf(i.cat)), l = s.querySelector('.live'); s.style.setProperty('--a', p.a); s.querySelector('.name').onclick = () => location.hash = i.id; s.querySelector('.add').onclick = () => carry(i.id); later(l, () => mount(l, i, p)); });
-  const n = KEYS[(KEYS.indexOf(shop) + 1) % KEYS.length], b = $('#nextshop'), np = palette(n);
-  b.hidden = !isShop(); b.className = 'flip'; b.innerHTML = `${t('nextshop')} ${shopName(n)} ${ARROW}`; b.style.setProperty('--na', np.a); b.style.setProperty('--np', np.p); b.onclick = () => enter(n, 1);
-  carried(); boards();
+const hay = Object.fromEntries(ITEMS.map(i => [i.id, norm([i.name, i.ar, GROUPS[i.cat][0], GROUPS[i.cat][1]].join(' '))]));
+const list = $('#list'), search = $('#search'); let mode = '';
+const closeLists = () => { mode = ''; list.hidden = true; $('#groups').hidden = true; $('#where').setAttribute('aria-expanded', false); search.setAttribute('aria-expanded', false); };
+const fill = (items, none) => { list.innerHTML = items.length ? items.map((i, n) => `<button role="option" data-id="${i.id}" class="${n || mode === 'saved' ? '' : 'on'}"><span>${nameOf(i)}</span><small>${groupName(i.cat)}</small></button>`).join('') : `<p>${none}</p>`; list.hidden = false; list.scrollTop = 0; };
+const look = () => { const w = norm(search.value).split(/\s+/).filter(Boolean); if (!w.length) return closeLists(); mode = 'find'; search.setAttribute('aria-expanded', true); const n = i => norm(nameOf(i)).startsWith(w[0]) ? 0 : norm(nameOf(i)).includes(w[0]) ? 1 : 2; fill(ITEMS.filter(i => w.every(q => hay[i.id].includes(q))).sort((a, b) => n(a) - n(b)), t('none')); };
+search.oninput = look; search.onfocus = look;
+search.onkeydown = e => {
+  const all = [...list.querySelectorAll('button')], n = all.findIndex(b => b.classList.contains('on'));
+  if (e.key === 'Escape') { search.value = ''; closeLists(); search.blur(); }
+  if (e.key === 'Enter' && !list.hidden && all.length) all[Math.max(0, n)].click();
+  const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && all.length) { e.preventDefault(); all[n]?.classList.remove('on'); const b = all[(n + d + all.length) % all.length]; b.classList.add('on'); b.scrollIntoView({ block: 'nearest' }); }
 };
-const enter = (k, go) => {
-  shop = k; $('#search').value = ''; shelves();
-  if (!cur) history.replaceState(null, '', '#shop/' + k);
-  const f = $(`.front[data-k="${k}"]`), s = $('#street');
-  if (f) s.scrollTo({ left: s.scrollLeft + f.getBoundingClientRect().left - s.getBoundingClientRect().left - (s.clientWidth - f.offsetWidth) / 2, behavior: calm() ? 'auto' : 'smooth' });
-  if (go) $('#shop').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
-};
-const carry = id => { basket.has(id) ? basket.delete(id) : basket.add(id); store.set('favs', [...basket]); if (shop === 'basket' && !$('#search').value.trim() && !cur) shelves(); else carried(); const b = $('#basket'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); };
-const carried = () => {
-  $('#basket').innerHTML = `${BAG}<span>${t('basket')}</span><b>${basket.size}</b>`;
-  $$('.spot').forEach(s => { const on = basket.has(s.dataset.id), b = s.querySelector('.add'); b.innerHTML = on ? CHECK : PLUS; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `${t('add')}: ${nameOf(byId[s.dataset.id])}`); });
-  if (cur) { const on = basket.has(cur.id); $('#fav').innerHTML = (on ? CHECK : PLUS) + `<span>${t(on ? 'added' : 'add')}</span>`; $('#fav').setAttribute('aria-pressed', on); }
-};
-let typing;
-$('#search').oninput = () => { clearTimeout(typing); typing = setTimeout(() => { shelves(); if ($('#shop').getBoundingClientRect().top < 0) $('#shop').scrollIntoView(); }, 160); };
-$('#search').onkeydown = e => { if (e.key === 'Enter') { clearTimeout(typing); shelves(); $('#shop').scrollIntoView(); } };
-$('#basket').onclick = () => enter('basket', 1);
-$('#surprise').onclick = () => { location.hash = ITEMS[Math.random() * ITEMS.length | 0].id; };
+list.onclick = e => { const b = e.target.closest('button'); if (b) { closeLists(); search.blur(); location.hash = b.dataset.id; } };
+$('#saved').onclick = () => { if (mode === 'saved') return closeLists(); closeLists(); mode = 'saved'; fill([...saved].map(i => byId[i]), t('nosaved')); };
+$('#where').onclick = () => { const on = $('#groups').hidden; closeLists(); $('#groups').hidden = !on; $('#where').setAttribute('aria-expanded', on); };
+$('#groups').onclick = e => { const b = e.target.closest('button'); if (b) { closeLists(); goGroup(b.dataset.k); } };
+$('#surprise').onclick = () => { closeLists(); location.hash = ITEMS[Math.random() * ITEMS.length | 0].id; };
+const where = () => { $('#where').innerHTML = `<span>${groupName(at0 || KEYS[0])}</span>${icon('m5 15 7-7 7 7')}`; $('#groups').innerHTML = KEYS.map(k => `<button data-k="${k}" class="${k === at0 ? 'on' : ''}">${groupName(k)}<small>${areas[k].list.length}</small></button>`).join(''); };
 
+const marks = () => { $('#saved').innerHTML = `<span>${t('saved')}</span><b>${saved.size}</b>`; for (const id in pieces) pieces[id].lastChild.innerHTML = (saved.has(id) ? icon(MARK) : '') + nameOf(byId[id]); $('#fav').innerHTML = icon(MARK); $('#fav').setAttribute('aria-pressed', !!cur && saved.has(cur.id)); $('#fav').setAttribute('aria-label', t('save')); };
+const title = () => { if (cur) { $('#dname').textContent = nameOf(cur); $('#dhow').textContent = `${groupName(cur.cat)} · ${t('how')[cur.how]}`; } };
 const words = () => {
   document.documentElement.lang = lang; document.documentElement.dir = t('dir');
   $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  $$('.group').forEach(g => { const k = g.dataset.k; g.lang = lang; g.dir = t('dir'); g.innerHTML = `${groupName(k)}<small>${t('pieces')(areas[k].list.length)}</small>`; });
   $('#lang').textContent = lang === 'ar' ? 'English' : 'العربية'; $('#lang').lang = lang === 'ar' ? 'en' : 'ar';
-  $('#search').placeholder = t('search'); $('#search').setAttribute('aria-label', t('search'));
-  $('#motion').textContent = t(still ? 'motionOff' : 'motionOn'); $('#sound').textContent = t(mute ? 'soundOff' : 'soundOn');
-  $('#sun').setAttribute('aria-label', t(isDark() ? 'day' : 'night')); $('#sun').title = t(isDark() ? 'day' : 'night');
-  for (const [k, d] of [['close', 'M20 12H4m6-6-6 6 6 6'], ['prev', 'm15 5-7 7 7 7'], ['next', 'm9 5 7 7-7 7']]) { const b = $('#' + k); b.innerHTML = svg(d); b.classList.add('flip'); b.setAttribute('aria-label', t(k)); }
-  if (cur) title();
+  search.placeholder = t('search'); search.setAttribute('aria-label', t('search'));
+  for (const [id, off, on, no] of [['motion', still, 'M6 4l13 8-13 8z', 'M8 5v14M16 5v14'], ['sound', mute, 'M4 9v6h4l5 4V5L8 9zM17 9q3 3 0 6', 'M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6']]) { const s = t(id + (off ? 'Off' : 'On')); $('#' + id).innerHTML = icon(off ? no : on) + s; $('#' + id).setAttribute('aria-label', s); }
+  for (const [k, d] of [['close', 'M5 5l14 14M19 5 5 19'], ['prev', 'm15 5-7 7 7 7'], ['next', 'm9 5 7 7-7 7']]) { const b = $('#' + k); b.innerHTML = icon(d, 'turn'); b.setAttribute('aria-label', t(k)); }
+  for (const k of ['zin', 'zout']) $('#' + k).setAttribute('aria-label', t(k));
+  marks(); title(); where();
 };
-$('#lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; store.set('lang', lang); words(); shelves(); $('#street').scrollLeft = 0; };
-let was;
-const refresh = force => { const d = isDark(); if (!force && d === was) return; was = d; document.documentElement.classList.toggle('dark', d); street(); shelves(); words(); if (cur) { colors = {}; swatches(); stage(); } };
-$('#sun').onclick = () => { theme = isDark() ? 'light' : 'dark'; store.set('theme', theme); refresh(); };
-$('#motion').onclick = () => { still = !still; globalThis.fidgetStill = still; store.set('still', still); refresh(1); };
+$('#lang').onclick = () => { closeLists(); lang = lang === 'ar' ? 'en' : 'ar'; store.set('lang', lang); words(); if (cur) focus(); };
+$('#motion').onclick = () => { still = !still; globalThis.fidgetStill = still; store.set('still', still); words(); for (const id in hosts) if (cur?.id !== id) mount(hosts[id], byId[id], NIGHT); if (cur) stage(); };
 $('#sound').onclick = () => { mute = !mute; globalThis.fidgetMute = mute; store.set('mute', mute); words(); };
-media.addEventListener('change', () => refresh());
-new MutationObserver(() => refresh()).observe(document.documentElement, { attributeFilter: ['data-theme'] });
 
-// The counter keeps the item's own 320 by 220 layout and scales it up.
-const fit = box => { const f = box.shadowRoot?.querySelector('.fidget'); if (!f) return; const w = box.clientWidth, h = box.clientHeight, s = Math.min(w / 340, (h - 200) / 220, 3); f.style.cssText += `;position:absolute;left:50%;top:50%;width:${w / s}px;height:${h / s}px;transform:translate(-50%,-50%) scale(${s})`; };
-const place = (box, item, pal, o) => { box.replaceChildren(); const h = document.createElement('div'); h.style.cssText = 'position:absolute;inset:0;overflow:hidden'; box.append(h); mount(h, { ...item, js: el => { fit(h); item.js?.(el); } }, pal, { full: 1, ...o }); };
+// The open piece stays on the board and grows there.
 const src = () => ({ html: edit.html ?? cur.html, css: edit.css ?? cur.css, js: edit.js ?? (cur.js ? cur.js.toString() : '') });
-const pal = () => ({ ...palette(cur.cat), ...colors });
+const pal = () => ({ ...NIGHT, ...colors });
 const stage = () => {
-  $('#err').textContent = ''; paint($('#counter'), pal());
-  const s = src(); let fn = cur.js;
+  $('#err').textContent = '';
+  const s = src(), h = pieces[cur.id].firstChild; let fn = cur.js;
   if (edit.js !== undefined) {
     globalThis.fidgetEdit = undefined;
-    const tag = document.createElement('script');
-    const bad = e => { $('#err').textContent = t('broken') + e.message; e.preventDefault(); };
+    const tag = document.createElement('script'), bad = e => { $('#err').textContent = t('broken') + e.message; e.preventDefault(); };
     addEventListener('error', bad); tag.textContent = `globalThis.fidgetEdit = ${edit.js.trim() || 'null'}`; document.head.append(tag); tag.remove(); removeEventListener('error', bad);
     fn = globalThis.fidgetEdit;
     if (fn === undefined) return;
   }
-  try { place($('#stage'), { html: s.html, css: s.css, js: fn }, pal(), { rate: speed }); } catch (e) { $('#err').textContent = t('broken') + e.message; }
+  h.style.background = colors.g || '';
+  try { mount(h, { html: s.html, css: s.css, js: fn }, pal(), speed); } catch (e) { $('#err').textContent = t('broken') + e.message; }
 };
-const swatches = () => { $('#accent').value = pal().a; $('#ground').value = pal().g; };
-const title = () => { $('#dname').textContent = nameOf(cur); $('#dhow').textContent = `${shopName(cur.cat)} · ${t('how')[cur.how]}`; carried(); };
-const code = () => { const s = src()[tab]; $('#code').value = s; $('#code').placeholder = tab === 'js' ? t('nojs') : ''; $('#code').scrollTop = 0; $$('#tabs [data-k]').forEach(b => { b.classList.toggle('on', b.dataset.k === tab); b.setAttribute('aria-pressed', b.dataset.k === tab); }); $('#reset').disabled = !Object.keys(edit).length; };
-const open = i => { cur = i; edit = {}; colors = {}; speed = 1; $('#speed').value = 1; $('#speedv').textContent = '1×'; title(); swatches(); code(); if (!$('#counter').open) $('#counter').showModal(); stage(); };
-const step = d => { const l = shown.includes(cur) ? shown : ITEMS; location.hash = l[(l.indexOf(cur) + d + l.length) % l.length].id; };
-const shut = () => { if ($('#counter').open) $('#counter').close(); };
-$('#counter').addEventListener('close', () => { $('#stage').replaceChildren(); cur = null; history.replaceState(null, '', '#shop/' + shop); });
-$('#close').onclick = shut; $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#fav').onclick = () => carry(cur.id);
-$('#openc').onclick = () => { const on = $('#counter').classList.toggle('coding'); $('#openc').setAttribute('aria-expanded', on); setTimeout(() => cur && stage(), calm() ? 0 : 470); };
-$('#tabs').onclick = e => { if (e.target.id === 'reset') { edit = {}; code(); stage(); } else if (e.target.dataset.k) { tab = e.target.dataset.k; code(); } };
-let wait, sized;
-addEventListener('resize', () => { clearTimeout(sized); sized = setTimeout(() => cur ? document.activeElement !== $('#code') && stage() : innerWidth !== width && (width = innerWidth, shelves()), 250); });
-let width = innerWidth;
-$('#code').oninput = () => { edit[tab] = $('#code').value; $('#reset').disabled = false; clearTimeout(wait); wait = setTimeout(() => cur && stage(), 300); };
+const focus = jump => { const [a, b] = spots[cur.id], w = small() ? innerWidth : innerWidth - 410, h = small() ? innerHeight * 0.44 : innerHeight; fly(a + 170, b + 110, Math.min(MAXZ, w * 0.86 / 320, h * 0.8 / 220), jump); };
+const swatches = () => { $('#accent').value = pal().a; $('#second').value = pal().b; $('#ground').value = pal().g; };
+const code = () => { const s = src()[tab]; $('#code').value = s; $('#code').placeholder = tab === 'js' ? t('nojs') : ''; $('#code').scrollTop = 0; $$('#tabs [data-k]').forEach(b => { b.classList.toggle('on', b.dataset.k === tab); b.setAttribute('aria-pressed', b.dataset.k === tab); }); touched(); };
+const touched = () => $('#reset').disabled = !Object.keys(edit).length && !Object.keys(colors).length;
+// Put a changed piece back the way it was.
+const restore = () => { if (!cur) return; pieces[cur.id].classList.remove('here'); if (Object.keys(edit).length || Object.keys(colors).length || speed !== 1) { const h = pieces[cur.id].firstChild; h.style.background = ''; mount(h, cur, NIGHT); } };
+const open = (i, jump) => {
+  if (cur === i) return; closeLists(); restore(); cur = i; edit = {}; colors = {}; speed = 1; $('#speed').value = 1; $('#speedv').textContent = '1×';
+  if (!hosts[i.id]) wake(i.id);
+  pieces[i.id].classList.add('here'); document.body.classList.add('open'); $('#panel').inert = false; $('#panel').scrollTop = 0; $('#err').textContent = '';
+  title(); swatches(); code(); marks(); focus(jump);
+};
+const shut = () => { if (!cur) return; restore(); const id = cur.id; cur = null; document.body.classList.remove('open'); $('#panel').inert = true; history.replaceState(null, '', location.pathname + location.search); return id; };
+const leave = () => { const id = shut(); if (id) { const [a, b] = spots[id]; fly(a + 170, b + 130, base()); if (byKey) pieces[id].lastChild.focus({ preventScroll: true }); } };
+const step = d => { const l = areas[cur.cat].list, n = l.indexOf(cur) + d, k = KEYS[(KEYS.indexOf(cur.cat) + d + KEYS.length) % KEYS.length]; location.hash = (l[n] || areas[k].list.at(d > 0 ? 0 : -1)).id; };
+world.addEventListener('click', e => { const b = e.target.closest('.piece > button'); if (b) location.hash = b.parentNode.dataset.id; });
+$('#close').onclick = leave; $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+$('#fav').onclick = () => { saved.has(cur.id) ? saved.delete(cur.id) : saved.add(cur.id); store.set('favs', [...saved]); marks(); };
+$('#tabs').onclick = e => { if (e.target.id === 'reset') { edit = {}; colors = {}; swatches(); code(); stage(); } else if (e.target.dataset.k) { tab = e.target.dataset.k; code(); } };
+let wait;
+$('#code').oninput = () => { edit[tab] = $('#code').value; touched(); clearTimeout(wait); const i = cur; wait = setTimeout(() => cur === i && stage(), 300); };
 $('#code').onkeydown = e => { if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); $('#code').setRangeText('  ', $('#code').selectionStart, $('#code').selectionEnd, 'end'); $('#code').oninput(); } };
-$('#accent').oninput = e => { colors.a = e.target.value; stage(); }; $('#ground').oninput = e => { colors.g = e.target.value; stage(); };
+for (const [id, k] of [['accent', 'a'], ['second', 'b'], ['ground', 'g']]) $('#' + id).oninput = e => { colors[k] = e.target.value; touched(); stage(); };
 // Speed slows CSS animations and transitions, and the item's own frame loop.
-$('#speed').oninput = e => { speed = +e.target.value; $('#speedv').textContent = speed + '×'; const f = $('#stage').firstChild?.shadowRoot?.querySelector('.fidget'); if (f) f.rate = speed; };
-setInterval(() => { if (cur && !calm()) $('#stage').firstChild?.shadowRoot?.getAnimations?.().forEach(a => { if (a.playbackRate !== speed) a.playbackRate = speed; }); }, 80);
+$('#speed').oninput = e => { speed = +e.target.value; $('#speedv').textContent = speed + '×'; const f = pieces[cur.id].firstChild.shadowRoot?.querySelector('.fidget'); if (f) f.rate = speed; };
+setInterval(() => { if (cur && !calm()) pieces[cur.id].firstChild.shadowRoot?.getAnimations?.().forEach(a => { if (a.playbackRate !== speed) a.playbackRate = speed; }); }, 80);
 addEventListener('keydown', e => {
-  const busy = e.composedPath()[0].matches?.('input,textarea,[role=slider],[tabindex]');
-  if (e.key === '/' && !busy && !cur) { e.preventDefault(); $('#search').focus(); }
-  if (cur && !busy && e.key === 'ArrowRight') step(lang === 'ar' ? -1 : 1);
-  if (cur && !busy && e.key === 'ArrowLeft') step(lang === 'ar' ? 1 : -1);
+  const n = e.composedPath()[0], busy = n.matches?.('input,textarea,[role=slider],[tabindex]');
+  if (e.key === 'Escape' && !busy) { if (mode || !$('#groups').hidden) closeLists(); else leave(); }
+  if (e.key === '/' && !busy && !cur) { e.preventDefault(); search.focus(); }
+  if (busy || e.ctrlKey || e.metaKey || e.altKey) return;
+  const d = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+  if (d && cur && d[0]) step(-d[0] * (lang === 'ar' ? -1 : 1));
+  if (d && !cur) { e.preventDefault(); land(); x += d[0] * 90; y += d[1] * 90; draw(); }
+  if (!cur && (e.key === '+' || e.key === '=')) $('#zin').click();
+  if (!cur && e.key === '-') $('#zout').click();
 });
+addEventListener('pointerdown', e => { if (!e.target.closest('.find,#saved,#nav')) closeLists(); });
+let sized; addEventListener('resize', () => { clearTimeout(sized); sized = setTimeout(() => { layMap(); if (cur) focus(1); else draw(); }, 120); });
 
 // Copying: one HTML file, a React component, or a prompt for an AI assistant.
 const needs = js => { const out = new Set(), scan = s => { for (const k in KIT) if (!out.has(k) && new RegExp(`(?<![\\w.$-])${k}\\(`).test(s)) { out.add(k); scan(KIT[k].slice(KIT[k].indexOf('='))); } }; scan(js); return Object.keys(KIT).filter(k => out.has(k)).map(k => KIT[k]).join('\n'); };
@@ -192,12 +244,11 @@ const vars = () => Object.entries(pal()).map(([k, v]) => `--${k}: ${v};`).join('
 const asHtml = () => { const s = src(); return `<!DOCTYPE html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${cur.name}</title>\n<!-- ${cur.name} from Motion Bazaar, MIT license. Colors: a accent, b second, i ink, p paper, g ground, l line. -->\n<style>\n:root { ${vars()} }\nbody { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--g); }\n.fidget { width: 320px !important; height: 220px !important; }\n${BASE}\n${s.css}\n</style>\n<fidget-item class="fidget">${s.html}</fidget-item>\n${s.js ? `<script>\n${needs(s.js)}\n(${s.js})(document.querySelector('.fidget'));\n</` + 'script>\n' : ''}</html>\n`; };
 const asReact = () => { const s = src(), n = cur.name.replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c || '').toUpperCase()), q = x => x.replace(/[\\`]|\$\{/g, '\\$&'); return `// ${cur.name} from Motion Bazaar, MIT license.\nimport { useEffect, useRef } from 'react';\n\nconst css = \`${q(BASE)}\n${q(s.css)}\`;\nconst html = \`${q(s.html)}\`;\n${s.js ? `\n${needs(s.js)}\n\nconst setup = ${s.js};\n` : ''}\nexport default function ${n}({ width = 320, height = 220, colors = {} }) {\n  const host = useRef(null);\n  useEffect(() => {\n    const root = host.current.shadowRoot ?? host.current.attachShadow({ mode: 'open' });\n    root.innerHTML = \`<style>\${css}</style><fidget-item class="fidget">\${html}</fidget-item>\`;\n${s.js ? "    setup(root.querySelector('.fidget'));\n" : ''}    return () => { root.innerHTML = ''; };\n  }, []);\n  return <div ref={host} style={{ width, height, ${Object.entries(pal()).map(([k, v]) => `'--${k}': '${v}'`).join(', ')}, ...colors }} />;\n}\n`; };
 const asPrompt = () => `Add the "${cur.name}" interaction to my project. Match my framework, file layout, colors and fonts. Keep the motion, the keyboard support and the reduced-motion handling as they are. The variables are: a accent, b second color, i ink, p paper, g ground, l line. Here is a complete working version to start from:\n\n\`\`\`html\n${asHtml()}\`\`\`\n`;
-const copy = async s => { try { await navigator.clipboard.writeText(s); return true; } catch { const a = document.createElement('textarea'); a.value = s; $('#counter').append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok; } };
+const copy = async s => { try { await navigator.clipboard.writeText(s); return true; } catch { const a = document.createElement('textarea'); a.value = s; $('#panel').append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok; } };
 $('.copy').onclick = async e => { const b = e.target.closest('button'); if (!b || b.dataset.busy) return; b.dataset.busy = 1; const ok = await copy({ html: asHtml, react: asReact, prompt: asPrompt }[b.dataset.c]()); b.textContent = ok ? t('copied') : t('failed'); setTimeout(() => { b.textContent = t(b.dataset.t); delete b.dataset.busy; }, 1300); };
 
-const route = () => { const h = decodeURIComponent(location.hash.slice(1)), i = byId[h]; if (i) { if (!cur && shop !== 'basket' && !$('#search').value) { shop = i.cat; shelves(); } return open(i); } shut(); const k = h.replace('shop/', ''); if (k !== shop && (k in SHOPS || k === 'basket')) { shop = k; shelves(); } };
-addEventListener('hashchange', route);
-refresh(1);
-route();
-globalThis.gallery = { ITEMS, SHOPS, asHtml, asReact, open };
+const route = jump => { const h = decodeURIComponent(location.hash.slice(1)), k = h.replace(/^(shop|group)\//, ''); if (byId[h]) open(byId[h], jump); else if (GROUPS[k]) goGroup(k, jump); else if (jump) goGroup(KEYS[0], 1); else leave(); };
+addEventListener('hashchange', () => route());
+layMap(); words(); route(true);
+globalThis.gallery = { ITEMS, GROUPS, asHtml, asReact, open, goGroup, center: id => fly(spots[id][0] + 170, spots[id][1] + 110, 1, 1), get cur() { return cur; } };
 }
