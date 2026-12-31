@@ -1,6 +1,7 @@
 // Turns src/items/*/*.html into docs/items.js and copies the site. No packages needed: node build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = import.meta.dirname, read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const HOW = ['tap', 'drag', 'hover', 'hold', 'type', 'scroll', 'watch'];
@@ -28,6 +29,8 @@ const out = path.join(root, 'docs');
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(path.join(root, 'site'), out, { recursive: true });
 fs.writeFileSync(path.join(out, 'items.js'), `// Built by build.mjs from src/. Do not edit.\n${kit}\nconst KIT = ${JSON.stringify(KIT)};\nconst BASE = ${JSON.stringify(read('src/base.css'))};\nconst ITEMS = [\n${list}\n];\n`);
-fs.writeFileSync(path.join(out, 'index.html'), read('site/index.html').replaceAll('{{count}}', items.length));
+// Each file carries a fingerprint in its address, so a browser never mixes old and new files after an update.
+const stamp = f => `${f}?v=${createHash('sha256').update(fs.readFileSync(path.join(out, f))).digest('hex').slice(0, 8)}`;
+fs.writeFileSync(path.join(out, 'index.html'), read('site/index.html').replaceAll('{{count}}', items.length).replace(/(?<=(?:src|href)=")[\w.]+(?=")/g, stamp));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 console.log(`${items.length} items built`);
