@@ -1,0 +1,38 @@
+<!--
+name: Marquee Pair
+arabic: شريط متحرك
+how: watch
+-->
+<style>
+div {
+  width: 130%;
+  rotate: -7deg;
+  display: grid;
+  gap: 9px;
+}
+p {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  background: var(--a);
+  color: var(--p);
+  padding: 11px 0;
+  font-size: 24px;
+  font-weight: 700;
+  animation: m 9s linear infinite;
+  white-space: nowrap;
+}
+p + p {
+  background: var(--i);
+  animation-direction: reverse;
+}
+s {
+  text-decoration: none;
+}
+@keyframes m {
+  to {
+    transform: translateX(-50%);
+  }
+}
+</style>
+<div><p><b>Fresh drop</b><s>✦</s><b>Fresh drop</b><s>✦</s><b>Fresh drop</b><s>✦</s><b>Fresh drop</b><s>✦</s><b>Fresh drop</b><s>✦</s><b>Fresh drop</b><s>✦</s><b>Fresh drop</b><s>✦</s><b>Fresh drop</b><s>✦</s></p><p><b>Limited run</b><s>✦</s><b>Limited run</b><s>✦</s><b>Limited run</b><s>✦</s><b>Limited run</b><s>✦</s><b>Limited run</b><s>✦</s><b>Limited run</b><s>✦</s><b>Limited run</b><s>✦</s><b>Limited run</b><s>✦</s></p></div>

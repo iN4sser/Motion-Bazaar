@@ -1,0 +1,50 @@
+<!--
+name: Spotlight Search
+arabic: كشاف البحث
+how: hover
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    a = tint(el, 'a');
+  const W = '★●▲■◆';
+  const S = Array.from({ length: 60 }, (_, i) => [
+    ((i % 10) * x.w) / 10 + 16,
+    (((i / 10) | 0) * x.h) / 6 + 24,
+    W[rnd(0, 5) | 0],
+    i % 7 === 3,
+  ]);
+  let m = null,
+    X = x.w / 2,
+    Y = x.h / 2;
+  hover(
+    el,
+    p => (m = p),
+    () => (m = null),
+  );
+  loop(el, (dt, t) => {
+    const h = m || { x: x.w / 2 + Math.cos(t) * 80, y: x.h / 2 + Math.sin(t * 1.4) * 50 };
+    X += (h.x - X) * 0.12;
+    Y += (h.y - Y) * 0.12;
+    x.fillStyle = '#17171f';
+    x.fillRect(0, 0, x.w, x.h);
+    x.save();
+    x.beginPath();
+    x.arc(X, Y, 56, 0, 7);
+    x.clip();
+    x.fillStyle = '#fff';
+    x.fillRect(0, 0, x.w, x.h);
+    x.font = '22px sans-serif';
+    x.textAlign = 'center';
+    for (const [i, j, c, k] of S) {
+      x.fillStyle = k ? a : '#17171f';
+      x.fillText(c, i, j);
+    }
+    x.restore();
+  });
+}
+</script>

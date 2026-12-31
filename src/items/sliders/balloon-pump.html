@@ -1,0 +1,70 @@
+<!--
+name: Balloon Pump
+arabic: منفاخ البالون
+how: drag
+-->
+<style>
+.fidget {
+  align-content: end;
+  padding-bottom: 24px;
+}
+.o {
+  height: 130px;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  transform-origin: 50% 100%;
+}
+i {
+  width: 100px;
+  height: 116px;
+  border-radius: 50% 50% 50% 50%/45% 45% 55% 55%;
+  background: var(--a);
+  scale: calc(0.25 + var(--v) * 0.85);
+  transform-origin: 50% 100%;
+  position: relative;
+}
+i::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 20px;
+  width: 20px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff8;
+  rotate: 24deg;
+}
+i::after {
+  content: "";
+  position: absolute;
+  left: 41px;
+  bottom: -9px;
+  border: 9px solid transparent;
+  border-bottom-color: var(--a);
+  border-top: 0;
+}
+.s {
+  width: 190px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--p);
+  position: relative;
+  margin-top: 16px;
+}
+b {
+  position: absolute;
+  left: calc(var(--v) * 160px);
+  top: -4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--i);
+}
+</style>
+<div class="o"><i></i></div><div class="s"><b></b></div>
+<script>
+el => {
+  slide(q(el, '.s'), v => el.style.setProperty('--v', v), 0.6, { label: 'Air' });
+}
+</script>

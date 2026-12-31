@@ -1,0 +1,29 @@
+<!--
+name: Neon Outline Fill
+arabic: ملء الحدود
+how: hover
+-->
+<style>
+p {
+  font-size: 72px;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-weight: 700;
+  position: relative;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--i);
+  line-height: 1;
+}
+p::after {
+  content: attr(data-t);
+  position: absolute;
+  inset: 0;
+  color: var(--a);
+  -webkit-text-stroke: 3px var(--a);
+  clip-path: inset(var(--h, 72%) -4px -4px);
+  transition: clip-path 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+p:is(:hover, :focus) {
+  --h: -4px;
+}
+</style>
+<p tabindex="0" data-t="FILL">FILL</p>

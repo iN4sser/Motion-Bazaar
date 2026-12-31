@@ -1,0 +1,65 @@
+<!--
+name: Unit Dot People
+arabic: مخطط الأشخاص
+how: drag
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 12px;
+}
+div {
+  display: grid;
+  grid-template-columns: repeat(10, 20px);
+  gap: 5px 3px;
+  cursor: ew-resize;
+}
+i {
+  height: 46px;
+  position: relative;
+  color: var(--l);
+  transition: color 0.2s;
+}
+i::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+i::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 15px;
+  width: 18px;
+  height: 29px;
+  border-radius: 9px 9px 4px 4px;
+  background: currentColor;
+}
+.u {
+  color: var(--a);
+}
+p {
+  font-weight: 700;
+}
+</style>
+<div><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i></div><p></p>
+<script>
+el => {
+  const o = qa(el, 'i');
+  slide(
+    q(el, 'div'),
+    v => {
+      const n = Math.round(v * 20);
+      o.forEach((x, i) => x.classList.toggle('u', i < n));
+      q(el, 'p').textContent = `${n} in 20 people`;
+    },
+    0.65,
+    { label: 'People' },
+  );
+}
+</script>

@@ -1,0 +1,32 @@
+<!--
+name: Topographic Lines
+arabic: خطوط الكنتور
+how: watch
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    a = tint(el, 'a'),
+    ink = tint(el, 'i');
+  loop(el, (dt, t) => {
+    x.clearRect(0, 0, x.w, x.h);
+    for (let r = 1; r < 15; r++) {
+      x.beginPath();
+      for (let i = 0; i <= 90; i++) {
+        const A = (i / 90) * 6.283,
+          R = r * 15 + Math.sin(A * 3 + t * 0.5 + r * 0.16) * (5 + r) + Math.cos(A * 2 - t * 0.35) * r * 1.6;
+        x.lineTo(x.w * 0.42 + Math.cos(A) * R * 1.25, x.h * 0.55 + Math.sin(A) * R);
+      }
+      x.strokeStyle = r % 4 ? ink : a;
+      x.globalAlpha = r % 4 ? 0.35 : 1;
+      x.lineWidth = r % 4 ? 2 : 4;
+      x.stroke();
+    }
+    x.globalAlpha = 1;
+  });
+}
+</script>

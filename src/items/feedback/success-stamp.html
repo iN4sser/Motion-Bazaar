@@ -1,0 +1,59 @@
+<!--
+name: Success Stamp
+arabic: ختم النجاح
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 9;
+}
+circle {
+  stroke: var(--a);
+  stroke-dasharray: 1 2;
+  animation:
+    d 0.6s cubic-bezier(0.5, 0, 0.3, 1) both,
+    f 0.3s 0.5s both;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+path {
+  stroke: var(--p);
+  stroke-dasharray: 1 2;
+  animation: d 0.35s 0.65s both cubic-bezier(0.4, 0, 0.2, 1);
+}
+svg {
+  animation: p 0.45s 0.5s cubic-bezier(0.4, 0, 0.2, 1.5);
+}
+@keyframes d {
+  from {
+    stroke-dashoffset: 1.1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+@keyframes f {
+  from {
+    fill: transparent;
+  }
+  to {
+    fill: var(--a);
+  }
+}
+@keyframes p {
+  50% {
+    transform: scale(1.15);
+  }
+}
+</style>
+<button aria-label="Replay"><svg viewBox="0 0 100 100" width="140"><circle cx="50" cy="50" r="42" pathLength="1"/><path pathLength="1" d="m30 52 14 14 28-31"/></svg></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  b.onclick = () => {
+    const h = b.innerHTML;
+    b.innerHTML = h;
+  };
+}
+</script>

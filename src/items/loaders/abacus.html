@@ -1,0 +1,47 @@
+<!--
+name: Abacus
+arabic: معداد
+how: watch
+-->
+<style>
+.load {
+  border: solid var(--i);
+  border-width: 0 7px;
+  border-radius: 6px;
+  padding: 6px 0;
+  display: grid;
+  gap: 9px;
+  width: 170px;
+}
+b {
+  display: flex;
+  height: 24px;
+  background: linear-gradient(var(--l) 0 0) 50%/100% 4px no-repeat;
+}
+i {
+  width: 21px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--a);
+  animation: a 2.6s calc(0.45s - var(--n) * 0.12s) infinite both cubic-bezier(0.6, 0, 0.2, 1);
+}
+b:nth-child(2) i {
+  background: var(--b);
+  animation-duration: 3.2s;
+}
+@keyframes a {
+  0%,
+  15% {
+    transform: none;
+  }
+  45%,
+  60% {
+    transform: translateX(72px);
+  }
+  90%,
+  100% {
+    transform: none;
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><b style="--n:0"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></b><b style="--n:1"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></b><b style="--n:2"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></b></div>

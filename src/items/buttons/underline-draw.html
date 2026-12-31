@@ -1,0 +1,21 @@
+<!--
+name: Underline Draw
+arabic: خط مرسوم
+how: hover
+-->
+<style>
+button {
+  font-size: 22px;
+  font-weight: 700;
+}
+path {
+  stroke: var(--a);
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.5, 0, 0.2, 1);
+}
+button:is(:hover, :focus-visible) path {
+  stroke-dashoffset: 0;
+}
+</style>
+<button><b>Read the story</b><svg viewBox="0 0 160 16" width="170" preserveAspectRatio="none"><path pathLength="1" d="M3 9c26-8 40 6 66 0s44-6 88 1" stroke-width="5"/></svg></button>

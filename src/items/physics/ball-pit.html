@@ -1,0 +1,104 @@
+<!--
+name: Ball Pit
+arabic: حوض الكرات
+how: drag
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    C = ['a', 'b', 'i', 'p'].map(n => tint(el, n)),
+    B = Array.from({ length: 26 }, (_, i) => ({
+      x: rnd(20, x.w - 20),
+      y: rnd(-120, x.h - 20),
+      r: rnd(11, 20),
+      vx: 0,
+      vy: 0,
+      c: C[i % 4],
+    }));
+  let m = null;
+  hover(
+    c,
+    p => (m = p),
+    () => (m = null),
+  );
+  drag(
+    c,
+    p => (m = p),
+    () => (m = null),
+    p => (m = p),
+  );
+  loop(
+    el,
+    dt => {
+      for (let k = 0; k < 2; k++) {
+        const h = dt / 2;
+        for (const b of B) {
+          b.vy += 700 * h;
+          if (m) {
+            const dx = b.x - m.x,
+              dy = b.y - m.y,
+              d = Math.hypot(dx, dy) || 1;
+            if (d < 62) {
+              b.vx += (dx / d) * 3800 * h;
+              b.vy += (dy / d) * 3800 * h;
+            }
+          }
+          b.vx *= 0.995;
+          b.x += b.vx * h;
+          b.y += b.vy * h;
+          if (b.x < b.r) {
+            b.x = b.r;
+            b.vx *= -0.5;
+          }
+          if (b.x > x.w - b.r) {
+            b.x = x.w - b.r;
+            b.vx *= -0.5;
+          }
+          if (b.y > x.h - b.r) {
+            b.y = x.h - b.r;
+            b.vy *= -0.4;
+            b.vx *= 0.97;
+          }
+        }
+        for (let i = 0; i < B.length; i++)
+          for (let j = 0; j < i; j++) {
+            const a = B[i],
+              b = B[j],
+              dx = a.x - b.x,
+              dy = a.y - b.y,
+              d = Math.hypot(dx, dy) || 1,
+              o = a.r + b.r - d;
+            if (o > 0) {
+              const nx = dx / d,
+                ny = dy / d;
+              a.x += (nx * o) / 2;
+              a.y += (ny * o) / 2;
+              b.x -= (nx * o) / 2;
+              b.y -= (ny * o) / 2;
+              const v = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+              if (v < 0) {
+                a.vx -= v * nx * 0.7;
+                a.vy -= v * ny * 0.7;
+                b.vx += v * nx * 0.7;
+                b.vy += v * ny * 0.7;
+              }
+            }
+          }
+      }
+      x.clearRect(0, 0, x.w, x.h);
+      for (const b of B) {
+        x.fillStyle = b.c;
+        x.beginPath();
+        x.arc(b.x, b.y, b.r, 0, 7);
+        x.fill();
+      }
+    },
+    1,
+  );
+}
+</script>

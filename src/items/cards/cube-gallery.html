@@ -1,0 +1,61 @@
+<!--
+name: Cube Gallery
+arabic: معرض المكعب
+how: drag
+-->
+<style>
+.s {
+  perspective: 700px;
+  padding: 16px 60px;
+}
+.c {
+  width: 130px;
+  height: 130px;
+  transform-style: preserve-3d;
+  transform: translateZ(-65px) rotateY(var(--r, -28deg));
+}
+b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  background: var(--a);
+  color: var(--p);
+  transform: rotateY(calc(var(--n) * 90deg)) translateZ(65px);
+  backface-visibility: hidden;
+}
+b:nth-child(2) {
+  background: var(--i);
+}
+b:nth-child(3) {
+  background: var(--p);
+  color: var(--i);
+}
+b:nth-child(4) {
+  background: var(--b);
+  color: var(--i);
+}
+</style>
+<div class="s"><div class="c"><b style="--n:0">Spin</b><b style="--n:1">the</b><b style="--n:2">cube</b><b style="--n:3">now</b></div></div>
+<script>
+el => {
+  const s = q(el, '.s'),
+    R = spring(v => q(el, '.c').style.setProperty('--r', v + 'deg'), { from: -28, k: 120, d: 16 });
+  let r0;
+  drag(
+    s,
+    p => R.set(r0 + p.dx),
+    p => R.to(Math.round((R.v + (p.mx || 0) * 3) / 90) * 90),
+    () => (r0 = R.v),
+  );
+  s.tabIndex = 0;
+  s.setAttribute('role', 'group');
+  s.setAttribute('aria-label', 'Cube, use arrow keys');
+  s.onkeydown = e => {
+    const d = { ArrowLeft: 90, ArrowRight: -90 }[e.key];
+    if (d) R.to(Math.round(R.v / 90) * 90 + d);
+  };
+}
+</script>

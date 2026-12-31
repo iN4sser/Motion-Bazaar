@@ -1,0 +1,51 @@
+<!--
+name: Undo Timer
+arabic: مؤقت التراجع
+how: tap
+-->
+<style>
+.btn {
+  width: 150px;
+  height: 54px;
+}
+svg {
+  width: 0;
+  transition: width 0.3s;
+}
+circle {
+  stroke: var(--a);
+  stroke-dasharray: 1 2;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+.on svg {
+  width: 24px;
+}
+.on circle {
+  animation: u 3s linear forwards;
+}
+@keyframes u {
+  to {
+    stroke-dashoffset: 1.1;
+  }
+}
+</style>
+<button class="btn"><svg viewBox="0 0 24 24" width="24"><circle pathLength="1" cx="12" cy="12" r="9" stroke-width="4"/></svg><b>Archive</b></button>
+<script>
+el => {
+  const b = q(el, '.btn'),
+    t = q(el, 'b');
+  let id;
+  b.onclick = () => {
+    clearTimeout(id);
+    if (b.classList.toggle('on')) {
+      t.textContent = 'Undo';
+      id = setTimeout(() => {
+        b.classList.remove('on');
+        t.textContent = 'Archived';
+        id = setTimeout(() => (t.textContent = 'Archive'), 1200);
+      }, 3000);
+    } else t.textContent = 'Archive';
+  };
+}
+</script>

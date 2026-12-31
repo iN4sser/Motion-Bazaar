@@ -1,0 +1,40 @@
+<!--
+name: Rose Chart
+arabic: مخطط الوردة
+how: hover
+-->
+<style>
+path {
+  stroke: var(--g);
+  stroke-width: 3;
+  fill: var(--a);
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1.6);
+  animation: r 0.7s calc(var(--n) * 60ms) both cubic-bezier(0.3, 0, 0.2, 1.2);
+}
+path:nth-child(3n + 1) {
+  fill: var(--i);
+}
+path:nth-child(3n + 2) {
+  fill: var(--b);
+}
+path:hover {
+  scale: 1.14;
+}
+@keyframes r {
+  from {
+    transform: scale(0) rotate(-60deg);
+  }
+}
+</style>
+<svg viewBox="-90 -90 180 180" width="190"></svg>
+<script>
+el => {
+  q(el, 'svg').innerHTML = [60, 82, 48, 70, 55, 78, 40, 64, 74]
+    .map((r, i) => {
+      const a = i * 0.698,
+        b = a + 0.698;
+      return `<path style="--n:${i}" d="M0 0L${Math.sin(a) * r} ${-Math.cos(a) * r}A${r} ${r} 0 0 1 ${Math.sin(b) * r} ${-Math.cos(b) * r}Z"/>`;
+    })
+    .join('');
+}
+</script>

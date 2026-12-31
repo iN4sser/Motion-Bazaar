@@ -1,0 +1,38 @@
+<!--
+name: Layers Spread
+arabic: تباعد الطبقات
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+.a {
+  fill: var(--a);
+}
+.b {
+  fill: var(--b);
+}
+.c {
+  fill: var(--p);
+}
+.on .a {
+  transform: translateY(-10px);
+}
+.on .c {
+  transform: translateY(10px);
+}
+</style>
+<button aria-pressed="false" aria-label="Layers Spread"><svg viewBox="0 0 48 48" width="124"><path class="c" d="m8 24 16 8 16-8-16-8Z"/><path class="b" d="m8 24 16 8 16-8-16-8Z"/><path class="a" d="m8 24 16 8 16-8-16-8Z"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

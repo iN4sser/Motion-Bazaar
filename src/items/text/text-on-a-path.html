@@ -1,0 +1,30 @@
+<!--
+name: Text on a Path
+arabic: نص على مسار
+how: watch
+-->
+<style>
+text {
+  fill: var(--i);
+  stroke: none;
+  font-size: 23px;
+  font-weight: 700;
+}
+path {
+  stroke: var(--a);
+  stroke-width: 6;
+}
+</style>
+<svg viewBox="0 0 280 150" width="280"><path id="tp"/><text><textPath href="#tp">riding along the wave, over and over again</textPath></text></svg>
+<script>
+el => {
+  const p = q(el, 'path'),
+    t = q(el, 'textPath');
+  loop(el, (dt, n) => {
+    let d = 'M-20 85';
+    for (let x = -10; x <= 420; x += 10) d += `L${x} ${(85 + Math.sin(x / 38 + n * 2) * 24).toFixed(1)}`;
+    p.setAttribute('d', d);
+    t.setAttribute('startOffset', 20 - ((n * 26) % 120));
+  });
+}
+</script>

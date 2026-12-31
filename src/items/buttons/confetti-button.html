@@ -1,0 +1,33 @@
+<!--
+name: Confetti Button
+arabic: زر الاحتفال
+how: tap
+-->
+<style>
+.btn {
+  background: var(--a);
+  height: 56px;
+  padding: 0 30px;
+  transition: transform 0.15s;
+}
+.btn:active {
+  transform: scale(0.93);
+}
+</style>
+<button class="btn">Celebrate</button>
+<script>
+el => {
+  q(el, '.btn').onclick = e => {
+    const p = at(
+      el,
+      e.detail
+        ? e
+        : {
+            clientX: el.getBoundingClientRect().x + el.getBoundingClientRect().width / 2,
+            clientY: el.getBoundingClientRect().y + el.getBoundingClientRect().height / 2,
+          },
+    );
+    burst(el, p.x, p.y, { n: 34, far: 130, size: 9, round: '2px' });
+  };
+}
+</script>

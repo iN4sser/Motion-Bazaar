@@ -1,0 +1,59 @@
+<!--
+name: Rocket Launch
+arabic: إطلاق الصاروخ
+how: watch
+-->
+<style>
+.load {
+  width: 150px;
+  height: 140px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+svg {
+  stroke: none;
+  animation: s 0.12s infinite alternate;
+}
+.r {
+  fill: var(--p);
+}
+.w {
+  fill: var(--a);
+}
+circle {
+  fill: var(--a);
+}
+.f {
+  fill: var(--b);
+  transform-origin: 25px 62px;
+  animation: f 0.16s infinite alternate;
+}
+i {
+  position: absolute;
+  left: calc(8px + var(--n) * 42px);
+  width: 5px;
+  height: 30px;
+  border-radius: 3px;
+  background: var(--l);
+  top: -40px;
+  animation: l 0.7s calc(var(--n) * -0.31s) linear infinite;
+}
+@keyframes s {
+  to {
+    transform: translateX(1.5px);
+  }
+}
+@keyframes f {
+  to {
+    transform: scaleY(0.6);
+  }
+}
+@keyframes l {
+  to {
+    transform: translateY(200px);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><svg viewBox="0 0 50 90" width="64"><path class="f" d="M17 62q8 28 8 26t8-26Z"/><path class="w" d="M12 40 3 58l12-2M38 40l9 18-12-2"/><path class="r" d="M25 4c14 12 15 36 9 58H16C10 40 11 16 25 4Z"/><circle cx="25" cy="30" r="6"/></svg><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></div>

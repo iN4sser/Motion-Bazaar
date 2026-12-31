@@ -1,0 +1,39 @@
+<!--
+name: Triangle Chase
+arabic: مثلث مطارد
+how: watch
+-->
+<style>
+.load {
+  position: relative;
+  width: 100px;
+}
+svg {
+  stroke: var(--l);
+  stroke-width: 6;
+}
+i {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--a);
+  offset-path: path("M50 11 89 78H11Z");
+  animation: c 2.1s calc(var(--n) * -0.7s) infinite cubic-bezier(0.6, 0, 0.4, 1);
+}
+i:nth-child(2) {
+  background: var(--i);
+}
+i:nth-child(3) {
+  background: var(--b);
+}
+@keyframes c {
+  to {
+    offset-distance: 100%;
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><svg viewBox="0 0 90 80" width="100"><path d="M45 10 80 70H10Z"/></svg></div>

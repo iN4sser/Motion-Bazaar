@@ -1,0 +1,68 @@
+<!--
+name: Badge Pop
+arabic: شارة العدد
+how: tap
+-->
+<style>
+button {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border-radius: 28px;
+  background: var(--p);
+  display: grid;
+  place-items: center;
+}
+b {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 21px;
+  background: var(--a);
+  color: var(--p);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  border: 5px solid var(--g);
+}
+.go b {
+  animation: p 0.4s cubic-bezier(0.4, 0, 0.2, 1.6);
+}
+.go svg {
+  animation: s 0.4s;
+}
+@keyframes p {
+  0% {
+    transform: scale(0.3);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+}
+@keyframes s {
+  30% {
+    rotate: -9deg;
+  }
+  70% {
+    rotate: 7deg;
+  }
+}
+</style>
+<button aria-label="Add notification"><svg viewBox="0 0 24 24" width="54" height="54" aria-hidden="true"><path d="M3 6h18v13H3Zm0 1 9 7 9-7"/></svg><b>3</b></button>
+<script>
+el => {
+  const b = q(el, 'button'),
+    t = q(el, 'b');
+  let n = 3;
+  b.onclick = () => {
+    n = n > 11 ? 1 : n + 1;
+    t.textContent = n > 9 ? '9+' : n;
+    b.classList.remove('go');
+    b.offsetWidth;
+    b.classList.add('go');
+  };
+}
+</script>

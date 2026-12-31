@@ -1,0 +1,39 @@
+<!--
+name: Checkbox Splash
+arabic: خانة اختيار
+how: tap
+-->
+<style>
+button {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  border: 5px solid var(--i);
+  display: grid;
+  place-items: center;
+  color: var(--p);
+  transition: 0.25s;
+  box-shadow: inset 0 0 0 0 var(--a);
+}
+path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+  transition: stroke-dashoffset 0.3s 0.15s;
+}
+.on {
+  border-color: var(--a);
+  box-shadow: inset 0 0 0 32px var(--a);
+}
+.on path {
+  stroke-dashoffset: 0;
+}
+button:active {
+  transform: scale(0.88);
+}
+</style>
+<button aria-pressed="false" aria-label="Done"><svg viewBox="0 0 24 24" width="40"><path pathLength="1" d="m5 12.5 4.5 4.500L19 7.5" stroke-width="3.5"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'), on => on && burst(el, el.clientWidth / 2, el.clientHeight / 2, { far: 80 }));
+}
+</script>

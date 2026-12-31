@@ -1,0 +1,40 @@
+<!--
+name: Lock Open
+arabic: قفل مفتوح
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+rect {
+  fill: var(--i);
+}
+circle {
+  fill: var(--p);
+  stroke: none;
+}
+.h {
+  transform-origin: 33px 22px;
+}
+.on .h {
+  transform: rotateY(180deg);
+}
+.on rect {
+  fill: var(--a);
+  stroke: var(--a);
+}
+</style>
+<button aria-pressed="false" aria-label="Lock"><svg viewBox="0 0 48 48" width="124"><path class="h" d="M15 22v-7a9 9 0 0 1 18 0v7"/><rect x="9" y="21" width="30" height="21" rx="5"/><circle cx="24" cy="31" r="3"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

@@ -1,0 +1,88 @@
+<!--
+name: Range Pair
+arabic: نطاق سعري
+how: drag
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 20px;
+}
+p {
+  font-weight: 700;
+  font-size: 20px;
+}
+.s {
+  width: 210px;
+  height: 34px;
+  position: relative;
+  touch-action: none;
+}
+.s::before,
+i {
+  content: "";
+  position: absolute;
+  top: 14px;
+  height: 6px;
+  left: 0;
+  right: 0;
+  background: var(--l);
+  border-radius: 3px;
+}
+i {
+  left: var(--x);
+  right: calc(100% - var(--y));
+  background: var(--a);
+}
+b {
+  position: absolute;
+  top: 3px;
+  left: calc(var(--x) - 14px);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--p);
+  border: 6px solid var(--a);
+  cursor: grab;
+}
+b + b {
+  left: calc(var(--y) - 14px);
+}
+</style>
+<p></p><div class="s"><i></i><b tabindex="0"></b><b tabindex="0"></b></div>
+<script>
+el => {
+  const s = q(el, '.s'),
+    v = [0.25, 0.7],
+    bs = qa(el, 'b');
+  const draw = () => {
+    s.style.setProperty('--x', v[0] * 100 + '%');
+    s.style.setProperty('--y', v[1] * 100 + '%');
+    q(el, 'p').textContent = `${Math.round(v[0] * 500)} to ${Math.round(v[1] * 500)}`;
+    bs.forEach((b, i) => b.setAttribute('aria-valuenow', Math.round(v[i] * 500)));
+  };
+  const set = (k, n) => {
+    v[k] = k ? clamp(n, v[0] + 0.05, 1) : clamp(n, 0, v[1] - 0.05);
+    draw();
+  };
+  let k = 0;
+  drag(
+    s,
+    p => set(k, p.fx),
+    null,
+    p => {
+      k = Math.abs(p.fx - v[0]) < Math.abs(p.fx - v[1]) ? 0 : 1;
+      set(k, p.fx);
+    },
+  );
+  bs.forEach((b, i) => {
+    b.setAttribute('role', 'slider');
+    b.setAttribute('aria-label', i ? 'Maximum' : 'Minimum');
+    b.onkeydown = e => {
+      const d = { ArrowLeft: -0.02, ArrowRight: 0.02 }[e.key];
+      if (d) set(i, v[i] + d);
+    };
+  });
+  draw();
+}
+</script>

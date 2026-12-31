@@ -1,0 +1,42 @@
+<!--
+name: Magnetic Button
+arabic: زر مغناطيسي
+how: hover
+-->
+<style>
+div {
+  padding: 50px 60px;
+}
+.btn {
+  border-radius: 26px;
+  height: 52px;
+}
+</style>
+<div><button class="btn">Come closer</button></div>
+<script>
+el => {
+  const d = q(el, 'div'),
+    b = q(el, '.btn');
+  let x = 0,
+    y = 0;
+  const X = spring(v => {
+      x = v;
+      b.style.translate = `${x}px ${y}px`;
+    }),
+    Y = spring(v => {
+      y = v;
+      b.style.translate = `${x}px ${y}px`;
+    });
+  hover(
+    d,
+    p => {
+      X.to((p.fx - 0.5) * 70);
+      Y.to((p.fy - 0.5) * 50);
+    },
+    () => {
+      X.to(0);
+      Y.to(0);
+    },
+  );
+}
+</script>

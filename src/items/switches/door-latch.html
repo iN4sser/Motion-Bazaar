@@ -1,0 +1,54 @@
+<!--
+name: Door Latch
+arabic: مزلاج الباب
+how: tap
+-->
+<style>
+button {
+  width: 130px;
+  height: 44px;
+  position: relative;
+}
+b {
+  position: absolute;
+  top: 0;
+  width: 26px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--i);
+  left: 14px;
+}
+b:last-child {
+  left: auto;
+  right: 0;
+}
+i {
+  position: absolute;
+  top: 13px;
+  left: 0;
+  width: 76px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--a);
+  transition: 0.35s cubic-bezier(0.6, 0, 0.3, 1.3);
+}
+i::after {
+  content: "";
+  position: absolute;
+  left: 48px;
+  top: -9px;
+  width: 10px;
+  height: 18px;
+  border-radius: 5px;
+  background: inherit;
+}
+.on i {
+  left: 48px;
+}
+</style>
+<button role="switch" aria-checked="false" aria-label="Latch"><b></b><i></i><b></b></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

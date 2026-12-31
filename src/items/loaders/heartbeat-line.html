@@ -1,0 +1,23 @@
+<!--
+name: Heartbeat Line
+arabic: نبض القلب
+how: watch
+-->
+<style>
+path {
+  stroke: var(--l);
+  stroke-width: 7;
+}
+.v {
+  stroke: var(--a);
+  stroke-dasharray: 24 100;
+  stroke-dashoffset: 24;
+  animation: h 1.7s infinite cubic-bezier(0.4, 0.2, 0.6, 0.8);
+}
+@keyframes h {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><svg viewBox="0 0 180 70" width="210"><path d="M4 36h46l9-14 13 32 14-48 13 44 8-14h69"/><path class="v" pathLength="100" d="M4 36h46l9-14 13 32 14-48 13 44 8-14h69"/></svg></div>

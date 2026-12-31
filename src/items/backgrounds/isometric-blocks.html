@@ -1,0 +1,59 @@
+<!--
+name: Isometric Blocks
+arabic: مكعبات متساوية
+how: watch
+-->
+<style>
+.g {
+  display: grid;
+  grid-template-columns: repeat(5, 34px);
+  transform: rotateX(55deg) rotateZ(45deg);
+  transform-style: preserve-3d;
+}
+i {
+  width: 34px;
+  height: 34px;
+  transform-style: preserve-3d;
+  position: relative;
+  background: var(--b);
+  animation: u 2.8s infinite ease-in-out;
+  animation-delay: var(--d);
+}
+i::before {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 30px;
+  height: 34px;
+  background: var(--i);
+  transform-origin: 0 0;
+  transform: rotateY(90deg);
+}
+i::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  height: 30px;
+  width: 34px;
+  background: var(--a);
+  transform-origin: 0 0;
+  transform: rotateX(-90deg);
+}
+@keyframes u {
+  0%,
+  100% {
+    transform: translateZ(0);
+  }
+  50% {
+    transform: translateZ(26px);
+  }
+}
+</style>
+<div class="g"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i><i style="--n:20"></i><i style="--n:21"></i><i style="--n:22"></i><i style="--n:23"></i><i style="--n:24"></i></div>
+<script>
+el => {
+  qa(el, 'i').forEach((x, i) => x.style.setProperty('--d', ((i % 5) + ((i / 5) | 0)) * 0.2 - 3 + 's'));
+}
+</script>

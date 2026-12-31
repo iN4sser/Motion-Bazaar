@@ -1,0 +1,36 @@
+<!--
+name: Dough Roll
+arabic: عجين يتدحرج
+how: watch
+-->
+<style>
+.load {
+  width: 180px;
+}
+i {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--a);
+  animation: r 1.6s infinite cubic-bezier(0.5, 0, 0.3, 1) alternate;
+}
+b {
+  height: 7px;
+  border-radius: 4px;
+  background: var(--i);
+  margin-top: 3px;
+}
+@keyframes r {
+  from {
+    transform: none;
+    border-radius: 12px;
+  }
+  50% {
+    border-radius: 50%;
+  }
+  to {
+    transform: translateX(134px) rotate(360deg);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><i></i><b></b></div>

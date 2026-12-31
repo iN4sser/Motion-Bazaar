@@ -1,0 +1,45 @@
+<!--
+name: Star Pop
+arabic: نجوم قافزة
+how: tap
+-->
+<style>
+div {
+  display: flex;
+  gap: 3px;
+}
+button {
+  color: var(--i);
+}
+svg {
+  transition: 0.25s;
+}
+.u svg {
+  fill: var(--a);
+  color: var(--a);
+  animation: s 0.45s calc(var(--n) * 60ms) both cubic-bezier(0.4, 0, 0.2, 1.5);
+}
+@keyframes s {
+  from {
+    transform: scale(0) rotate(-140deg);
+  }
+}
+</style>
+<div><button><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.300L12 17.2 6.4 20.3 7.6 14 3 9.600l6.3-.8Z"/></svg></button><button><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.300L12 17.2 6.4 20.3 7.6 14 3 9.600l6.3-.8Z"/></svg></button><button><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.300L12 17.2 6.4 20.3 7.6 14 3 9.600l6.3-.8Z"/></svg></button><button><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.300L12 17.2 6.4 20.3 7.6 14 3 9.600l6.3-.8Z"/></svg></button><button><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.300L12 17.2 6.4 20.3 7.6 14 3 9.600l6.3-.8Z"/></svg></button></div>
+<script>
+el => {
+  const b = qa(el, 'button'),
+    go = n =>
+      b.forEach((x, i) => {
+        x.style.setProperty('--n', i);
+        x.classList.remove('u');
+        x.offsetWidth;
+        x.classList.toggle('u', i <= n);
+      });
+  b.forEach((x, i) => {
+    x.setAttribute('aria-label', `${i + 1} stars`);
+    x.onclick = () => go(i);
+  });
+  go(2);
+}
+</script>

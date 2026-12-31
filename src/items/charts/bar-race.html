@@ -1,0 +1,63 @@
+<!--
+name: Bar Race
+arabic: سباق الأعمدة
+how: watch
+-->
+<style>
+div {
+  width: 230px;
+  height: 160px;
+  position: relative;
+}
+p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+b {
+  width: 46px;
+}
+i {
+  height: 28px;
+  border-radius: 8px;
+  background: var(--a);
+}
+p:nth-child(2) i {
+  background: var(--i);
+}
+p:nth-child(3) i {
+  background: var(--b);
+}
+p:nth-child(4) i {
+  background: var(--p);
+}
+</style>
+<div><p><b>Oslo</b><i></i></p><p><b>Cairo</b><i></i></p><p><b>Lima</b><i></i></p><p><b>Seoul</b><i></i></p></div>
+<script>
+el => {
+  const P = qa(el, 'p'),
+    V = [40, 60, 52, 34],
+    G = [2, 2, 2, 2];
+  let a = 9;
+  loop(el, dt => {
+    a += dt;
+    if (a > 1) {
+      a = 0;
+      G.forEach((_, i) => (G[i] = rnd(0, 46)));
+    }
+    V.forEach((_, i) => (V[i] += G[i] * dt));
+    const m = Math.max(...V);
+    [0, 1, 2, 3]
+      .sort((x, y) => V[y] - V[x])
+      .forEach((k, r) => {
+        P[k].style.transform = `translateY(${r * 41}px)`;
+        P[k].lastChild.style.width = (V[k] / m) * 172 + 'px';
+      });
+  });
+}
+</script>

@@ -1,0 +1,51 @@
+<!--
+name: Card Number
+arabic: رقم البطاقة
+how: type
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 12px;
+}
+.c {
+  width: 206px;
+  height: 112px;
+  border-radius: 16px;
+  background: var(--a);
+  color: var(--p);
+  padding: 16px;
+  display: grid;
+  align-content: space-between;
+}
+i {
+  width: 34px;
+  height: 25px;
+  border-radius: 6px;
+  background: var(--b);
+}
+p {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+input {
+  width: 206px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--p);
+  padding: 0 14px;
+}
+</style>
+<div class="c"><i></i><p>•••• •••• •••• ••••</p></div><input inputmode="numeric" aria-label="Sample card number" maxlength="19" placeholder="Type any digits">
+<script>
+el => {
+  q(el, 'input').oninput = e => {
+    const v = e.target.value.replace(/\D/g, '').slice(0, 16);
+    e.target.value = v.replace(/(.{4})(?=.)/g, '$1 ');
+    q(el, 'p').textContent = v.padEnd(16, '•').replace(/(.{4})(?=.)/g, '$1 ');
+  };
+}
+</script>

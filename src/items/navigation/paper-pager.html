@@ -1,0 +1,77 @@
+<!--
+name: Paper Pager
+arabic: ترقيم الصفحات
+how: tap
+-->
+<style>
+div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+button {
+  min-width: 42px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--p);
+  font-weight: 700;
+  font-size: 16px;
+}
+div > button {
+  font-size: 24px;
+  background: none;
+}
+span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.on {
+  background: var(--a);
+  color: var(--p);
+  animation: p 0.3s cubic-bezier(0.4, 0, 0.2, 1.7);
+}
+s {
+  text-decoration: none;
+  width: 14px;
+  text-align: center;
+}
+@keyframes p {
+  from {
+    scale: 0.5;
+    rotate: -20deg;
+  }
+}
+</style>
+<div><button aria-label="Previous">‹</button><span></span><button aria-label="Next">›</button></div>
+<script>
+el => {
+  let v = 2;
+  const M = 9,
+    s = q(el, 'span'),
+    draw = () => {
+      const l = v < 3 ? [1, 2, 3, 0] : v > M - 2 ? [0, M - 2, M - 1, M] : [0, v, 0, M];
+      s.replaceChildren(
+        ...l.map(n => {
+          const b = document.createElement(n ? 'button' : 's');
+          b.textContent = n || '…';
+          if (n === v) b.className = 'on';
+          if (n)
+            b.onclick = () => {
+              v = n;
+              draw();
+            };
+          return b;
+        }),
+      );
+    };
+  qa(el, 'div>button').forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        v = clamp(v + (i ? 1 : -1), 1, M);
+        draw();
+      }),
+  );
+  draw();
+}
+</script>

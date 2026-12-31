@@ -1,0 +1,43 @@
+<!--
+name: Mega Hover Rail
+arabic: سكة التنقل
+how: hover
+-->
+<style>
+nav {
+  display: flex;
+  position: relative;
+}
+button {
+  padding: 13px 16px;
+  font-weight: 700;
+  font-size: 17px;
+  position: relative;
+}
+b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 12px;
+  background: var(--p);
+  opacity: 0;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+</style>
+<nav><b></b><button>Work</button><button>Studio</button><button>Journal</button></nav>
+<script>
+el => {
+  const b = q(el, 'b').style,
+    go = e => {
+      b.opacity = 1;
+      b.width = e.target.offsetWidth + 'px';
+      b.transform = `translateX(${e.target.offsetLeft}px)`;
+    };
+  qa(el, 'button').forEach(x => {
+    x.onpointerenter = go;
+    x.onfocus = go;
+  });
+  q(el, 'nav').onpointerleave = () => (b.opacity = 0);
+}
+</script>

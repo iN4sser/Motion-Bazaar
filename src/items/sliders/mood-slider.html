@@ -1,0 +1,51 @@
+<!--
+name: Mood Slider
+arabic: منزلق المزاج
+how: drag
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 16px;
+}
+.f {
+  stroke-width: 7;
+}
+.f circle {
+  stroke: none;
+  fill: color-mix(in oklch, var(--a), var(--b) calc(var(--v) * 100%));
+}
+.f path {
+  stroke: var(--p);
+}
+.s {
+  width: 190px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--p);
+  position: relative;
+}
+b {
+  position: absolute;
+  left: calc(var(--v) * 164px + 3px);
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--i);
+}
+</style>
+<svg class="f" viewBox="0 0 100 100" width="104"><circle cx="50" cy="50" r="46"/><path class="e" d="M34 36v10M66 36v10"/><path class="m"/></svg><div class="s"><b></b></div>
+<script>
+el => {
+  slide(
+    q(el, '.s'),
+    v => {
+      el.style.setProperty('--v', v);
+      q(el, '.m').setAttribute('d', `M30 ${74 - v * 10}Q50 ${50 + v * 42} 70 ${74 - v * 10}`);
+    },
+    0.75,
+    { label: 'Mood' },
+  );
+}
+</script>

@@ -1,0 +1,39 @@
+<!--
+name: Curved Side Menu
+arabic: قائمة منحنية
+how: hover
+-->
+<style>
+.fidget {
+  justify-items: start;
+  align-content: center;
+}
+nav {
+  width: 210px;
+  height: 300px;
+  border-radius: 0 50% 50% 0;
+  background: var(--a);
+  color: var(--p);
+  display: grid;
+  align-content: center;
+  gap: 0;
+  margin-left: -70px;
+  padding-left: 84px;
+}
+button {
+  text-align: left;
+  font-size: 20px;
+  height: 37px;
+  font-weight: 700;
+  translate: calc(26px - max(var(--n), -1 * var(--n)) * 13px);
+  transition: 0.25s;
+  opacity: 0.8;
+}
+button:hover,
+button:focus-visible {
+  opacity: 1;
+  scale: 1.25;
+  transform-origin: 0 50%;
+}
+</style>
+<nav><button style="--n:-2">Inbox</button><button style="--n:-1">Drafts</button><button style="--n:0">Sent</button><button style="--n:1">Spam</button><button style="--n:2">Bin</button></nav>

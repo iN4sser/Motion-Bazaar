@@ -1,0 +1,83 @@
+<!--
+name: Add to Cart
+arabic: أضف إلى السلة
+how: tap
+-->
+<style>
+.btn {
+  position: relative;
+  width: 180px;
+  height: 58px;
+  overflow: hidden;
+  background: var(--a);
+}
+b {
+  transition: 0.2s;
+}
+i {
+  position: absolute;
+  left: -40px;
+}
+s {
+  position: absolute;
+  left: 84px;
+  top: -20px;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--b);
+}
+.go b {
+  animation: b 1.8s;
+}
+.go i {
+  animation: c 1.8s cubic-bezier(0.5, 0, 0.5, 1);
+}
+.go s {
+  animation: p 1.8s cubic-bezier(0.6, 0, 0.6, 1);
+}
+@keyframes b {
+  8%,
+  86% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes c {
+  30%,
+  58% {
+    transform: translateX(118px);
+  }
+  72% {
+    transform: translateX(112px);
+  }
+  100% {
+    transform: translateX(260px);
+  }
+}
+@keyframes p {
+  28% {
+    transform: none;
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(38px);
+  }
+  51%,
+  100% {
+    transform: translateY(38px);
+    opacity: 0;
+  }
+}
+</style>
+<button class="btn"><b>Add to cart</b><i><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 4h3l2 11h10l2-8H7M9 20h.01M17 20h.01"/></svg></i><s></s></button>
+<script>
+el => {
+  const b = q(el, '.btn');
+  b.onclick = () => {
+    b.classList.remove('go');
+    b.offsetWidth;
+    b.classList.add('go');
+  };
+}
+</script>

@@ -1,0 +1,78 @@
+<!--
+name: Dandelion Blow
+arabic: هندباء
+how: tap
+-->
+<style>
+canvas {
+  cursor: pointer;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    cx = x.w / 2 - 30,
+    cy = 78,
+    ink = tint(el, 'i'),
+    a = tint(el, 'a');
+  let S;
+  const seed = () =>
+    (S = Array.from({ length: 46 }, (_, i) => ({
+      a: i * 2.4,
+      r: 12 + Math.sqrt(i) * 6,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      f: 0,
+    })));
+  seed();
+  c.onpointerdown = () => {
+    if (S.every(s => s.f)) return seed();
+    S.forEach(s => {
+      s.f = 1;
+      s.vx = rnd(40, 190);
+      s.vy = rnd(-70, 20);
+    });
+  };
+  loop(
+    el,
+    (dt, t) => {
+      x.clearRect(0, 0, x.w, x.h);
+      x.strokeStyle = ink;
+      x.lineWidth = 4;
+      x.beginPath();
+      x.moveTo(cx, cy);
+      x.quadraticCurveTo(cx + 8, cy + 70, cx - 6, x.h);
+      x.stroke();
+      x.fillStyle = a;
+      x.beginPath();
+      x.arc(cx, cy, 8, 0, 7);
+      x.fill();
+      x.lineWidth = 1.5;
+      for (const s of S) {
+        if (s.f) {
+          s.x += (s.vx + Math.sin(t * 3 + s.a) * 30) * dt;
+          s.y += s.vy * dt;
+        }
+        const w = s.f ? 0 : Math.sin(t * 1.5 + s.a) * 1.5,
+          X = cx + Math.cos(s.a) * s.r + s.x + w,
+          Y = cy + Math.sin(s.a) * s.r + s.y;
+        x.beginPath();
+        x.moveTo(s.f ? X - Math.cos(s.a) * 12 : cx, s.f ? Y - Math.sin(s.a) * 12 : cy);
+        x.lineTo(X, Y);
+        x.globalAlpha = 0.4;
+        x.stroke();
+        x.globalAlpha = 1;
+        x.beginPath();
+        x.arc(X, Y, 3.6, 0, 7);
+        x.fillStyle = s.a % 0.5 > 0.25 ? a : ink;
+        x.fill();
+      }
+    },
+    1,
+  );
+}
+</script>

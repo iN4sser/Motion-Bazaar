@@ -1,0 +1,29 @@
+<!--
+name: Halftone Fade
+arabic: تنقيط متدرج
+how: hover
+-->
+<style>
+.fill {
+  background:
+    radial-gradient(circle at var(--x, 30%) var(--y, 30%), #000, #fff 95%),
+    radial-gradient(circle, #000, #fff) 0 0/13px 13px;
+  background-blend-mode: screen;
+  filter: contrast(22);
+  mix-blend-mode: multiply;
+}
+.fidget {
+  background: var(--a);
+  isolation: isolate;
+}
+</style>
+<div class="fill"></div>
+<script>
+el => {
+  const f = q(el, '.fill').style;
+  hover(el, p => {
+    f.setProperty('--x', p.fx * 100 + '%');
+    f.setProperty('--y', p.fy * 100 + '%');
+  });
+}
+</script>

@@ -1,0 +1,42 @@
+<!--
+name: Coffee Fill
+arabic: فنجان يمتلئ
+how: watch
+-->
+<style>
+svg {
+  stroke-width: 5;
+}
+.f {
+  fill: var(--a);
+  stroke: none;
+  animation: f 2.4s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+.s {
+  stroke: var(--a);
+  animation: u 1.2s infinite;
+}
+@keyframes f {
+  0% {
+    transform: translateY(44px);
+  }
+  70%,
+  100% {
+    transform: translateY(6px);
+  }
+}
+@keyframes u {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><svg viewBox="0 0 90 80" width="116"><clipPath id="cp"><path d="M12 28h52v24a18 18 0 0 1-18 18H30a18 18 0 0 1-18-18Z"/></clipPath><rect clip-path="url(#cp)" class="f" x="10" y="28" width="56" height="44"/><path d="M12 28h52v24a18 18 0 0 1-18 18H30a18 18 0 0 1-18-18ZM64 34h7a9 9 0 0 1 0 18h-7"/><path class="s" d="M28 18q-5-5 0-10M40 18q-5-5 0-10M52 18q-5-5 0-10"/></svg></div>

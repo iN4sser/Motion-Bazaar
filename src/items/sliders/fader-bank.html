@@ -1,0 +1,53 @@
+<!--
+name: Fader Bank
+arabic: لوحة فيدرات
+how: drag
+-->
+<style>
+.g {
+  display: flex;
+  gap: 16px;
+  background: var(--i);
+  padding: 18px 20px;
+  border-radius: 18px;
+}
+.s {
+  width: 26px;
+  height: 120px;
+  position: relative;
+}
+.s::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    0deg,
+    var(--a) calc(var(--v) * 100%),
+    color-mix(in srgb, var(--p) 25%, transparent) 0
+  );
+}
+b {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--v) * 100px);
+  width: 26px;
+  height: 20px;
+  border-radius: 5px;
+  background: linear-gradient(var(--p) 42%, var(--a) 42% 58%, var(--p) 58%);
+}
+</style>
+<div class="g"><div class="s"><b></b></div><div class="s"><b></b></div><div class="s"><b></b></div><div class="s"><b></b></div><div class="s"><b></b></div></div>
+<script>
+el => {
+  qa(el, '.s').forEach((s, i) =>
+    slide(s, v => s.style.setProperty('--v', v), [0.7, 0.4, 0.85, 0.55, 0.3][i], {
+      axis: 'y',
+      label: 'Channel ' + (i + 1),
+    }),
+  );
+}
+</script>

@@ -1,0 +1,62 @@
+<!--
+name: Rubber Duck
+arabic: بطة مطاطية
+how: tap
+-->
+<style>
+svg {
+  stroke: none;
+}
+.b {
+  fill: #ffcf33;
+}
+.k {
+  fill: #f0702a;
+}
+.e {
+  fill: #222;
+}
+.w {
+  fill: none;
+  stroke: #d99e0b;
+  stroke-width: 5;
+}
+button {
+  transform-origin: 50% 100%;
+  animation: f 2.2s infinite alternate ease-in-out;
+}
+@keyframes f {
+  from {
+    rotate: -5deg;
+    translate: 0 4px;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+s {
+  position: absolute;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--i);
+  font-size: 20px;
+}
+</style>
+<button aria-label="Squeak"><svg viewBox="0 0 120 100" width="150"><path class="b" d="M18 56c14 6 30 4 34-6 14-4 54 2 60-8 6 34-12 52-46 52S14 82 18 56Z"/><circle class="b" cx="42" cy="32" r="24"/><path class="k" d="M22 30 4 36l17 8Z"/><circle class="e" cx="36" cy="27" r="4"/><path class="w" d="M62 66c12 8 26 4 30-8" /></svg></button>
+<script>
+el => {
+  const b = q(el, 'button'),
+    S = spring(v => (b.style.transform = `scale(${1 + v * 0.2},${1 - v * 0.3})`), { k: 380, d: 9 });
+  b.onclick = () => {
+    S.set(1);
+    S.to(0);
+    const s = document.createElement('s');
+    s.textContent = ['quack', 'squeak', 'honk'][rnd(0, 3) | 0];
+    s.style.left = rnd(15, 65) + '%';
+    s.style.top = '20px';
+    el.append(s);
+    s.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-24px)' }], 800).onfinish = () =>
+      s.remove();
+  };
+}
+</script>

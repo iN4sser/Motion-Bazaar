@@ -1,0 +1,72 @@
+<!--
+name: Draw Your Curve
+arabic: ارسم المنحنى
+how: drag
+-->
+<style>
+canvas {
+  cursor: crosshair;
+}
+p {
+  position: absolute;
+  top: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+</style>
+<canvas></canvas><p>Draw your guess</p>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    n = 24,
+    U = Array(n).fill(null),
+    T = i => 0.25 + 0.3 * Math.sin(i / 5) + i * 0.018,
+    g = x.w / (n - 1),
+    a = tint(el, 'a'),
+    ink = tint(el, 'i');
+  let l = -1,
+    S = null;
+  const draw = k => {
+    x.clearRect(0, 0, x.w, x.h);
+    x.lineWidth = 6;
+    if (k) {
+      x.strokeStyle = a;
+      x.beginPath();
+      for (let i = 0; i < n * k; i++) x.lineTo(i * g, x.h * (1 - T(i)));
+      x.stroke();
+    }
+    x.strokeStyle = ink;
+    x.setLineDash([3, 11]);
+    x.beginPath();
+    U.forEach((v, i) => v !== null && x.lineTo(i * g, v));
+    x.stroke();
+    x.setLineDash([]);
+  };
+  drag(
+    c,
+    p => {
+      const i = clamp(Math.round(p.x / g), 0, n - 1);
+      if (l >= 0) for (let k = Math.min(l, i); k <= Math.max(l, i); k++) U[k] = p.y;
+      U[i] = p.y;
+      l = i;
+      draw(0);
+    },
+    () => {
+      const f = U.map((v, i) => (v === null ? null : Math.abs(1 - v / x.h - T(i)))).filter(v => v !== null);
+      if (f.length < 3) return;
+      S.set(0);
+      S.to(1);
+      q(el, 'p').textContent =
+        `${Math.max(0, Math.round(100 - (f.reduce((s, v) => s + v, 0) / f.length) * 220))}% close`;
+    },
+    () => {
+      l = -1;
+      U.fill(null);
+    },
+  );
+  S = spring(v => draw(clamp(v)), { k: 30, d: 12 });
+  for (let i = 0; i < n; i++) U[i] = x.h * (0.72 - i * 0.016);
+  draw(0);
+}
+</script>

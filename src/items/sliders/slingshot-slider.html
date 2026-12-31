@@ -1,0 +1,59 @@
+<!--
+name: Slingshot Slider
+arabic: منزلق المقلاع
+how: drag
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 22px;
+}
+.s {
+  width: 230px;
+  height: 46px;
+  border-radius: 23px;
+  background: var(--p);
+  position: relative;
+  overflow: hidden;
+}
+b {
+  position: absolute;
+  top: 5px;
+  left: calc(5px + var(--x) * 1px);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--a);
+}
+i {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  height: 6px;
+  background: var(--b);
+  width: calc(var(--w, 0) * 1px);
+}
+</style>
+<div class="s"><i></i><b></b></div><p>Pull back and let go</p>
+<script>
+el => {
+  const s = q(el, '.s');
+  const X = spring(
+    v => {
+      s.style.setProperty('--x', clamp(v, 0, 184));
+      s.style.setProperty('--w', v + 10);
+    },
+    { k: 60, d: 9, from: 90 },
+  );
+  let p0 = 0;
+  drag(
+    s,
+    p => X.set(clamp(90 + p.dx, 0, 184)),
+    p => {
+      p0 = 90 - X.v;
+      X.to(90, p0 * 26);
+      q(el, 'p').textContent = `Power ${Math.abs(Math.round(p0))}`;
+    },
+  );
+}
+</script>

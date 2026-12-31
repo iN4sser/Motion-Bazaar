@@ -1,0 +1,57 @@
+<!--
+name: Language Flip
+arabic: مبدل اللغة
+how: tap
+-->
+<style>
+button {
+  width: 170px;
+  height: 64px;
+  position: relative;
+  perspective: 300px;
+}
+b {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  background: var(--p);
+  transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: rotateX(-90deg);
+  transform-origin: 50% 100%;
+  opacity: 0;
+}
+b:nth-child(2) {
+  background: var(--a);
+  color: var(--p);
+}
+b:nth-child(3) {
+  background: var(--i);
+  color: var(--p);
+}
+.c {
+  transform: none;
+  opacity: 1;
+}
+.p {
+  transform: rotateX(90deg);
+  transform-origin: 50% 0;
+  opacity: 0;
+}
+</style>
+<button><b>English</b><b lang="ar">العربية</b><b>Français</b></button>
+<script>
+el => {
+  const b = qa(el, 'b');
+  let k = 0;
+  const f = () => b.forEach((x, i) => (x.className = i === k ? 'c' : i === (k + 2) % 3 ? 'p' : ''));
+  q(el, 'button').onclick = () => {
+    k = (k + 1) % 3;
+    f();
+  };
+  f();
+}
+</script>

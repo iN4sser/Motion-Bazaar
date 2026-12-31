@@ -1,0 +1,36 @@
+<!--
+name: Highlighter
+arabic: قلم التمييز
+how: tap
+-->
+<style>
+p {
+  font-size: 23px;
+  font-weight: 600;
+  width: 230px;
+  line-height: 1.6;
+}
+mark {
+  color: inherit;
+  background: linear-gradient(var(--b) 0 0) 0 70%/0 68% no-repeat;
+  cursor: pointer;
+  transition: background-size 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 4px;
+  border-bottom: 3px solid var(--b);
+}
+.on {
+  background-size: 100% 68%;
+}
+</style>
+<p>Read <mark>the good part</mark> twice, and <mark>skip the rest</mark>.</p>
+<script>
+el => {
+  qa(el, 'mark').forEach((m, i) => {
+    m.tabIndex = 0;
+    m.setAttribute('role', 'button');
+    m.onclick = () => m.classList.toggle('on');
+    m.onkeydown = e => e.key === 'Enter' && m.click();
+    if (!i) m.classList.add('on');
+  });
+}
+</script>

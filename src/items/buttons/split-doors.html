@@ -1,0 +1,43 @@
+<!--
+name: Split Doors
+arabic: أبواب منفصلة
+how: hover
+-->
+<style>
+button {
+  position: relative;
+  width: 170px;
+  height: 58px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--a);
+  color: var(--p);
+  font-weight: 700;
+}
+button::before,
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: var(--i);
+  left: 0;
+  transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+button::after {
+  left: auto;
+  right: 0;
+}
+b {
+  position: relative;
+  z-index: 1;
+}
+button:is(:hover, :focus-visible)::before {
+  transform: translateX(-92%);
+}
+button:is(:hover, :focus-visible)::after {
+  transform: translateX(92%);
+}
+</style>
+<button data-t="Open"><b>Enter</b></button>

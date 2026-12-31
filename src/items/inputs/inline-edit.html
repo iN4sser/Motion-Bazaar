@@ -1,0 +1,62 @@
+<!--
+name: Inline Edit
+arabic: تحرير مباشر
+how: tap
+-->
+<style>
+form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 25px;
+  font-weight: 700;
+}
+b {
+  border-bottom: 4px dashed var(--l);
+  cursor: text;
+  font-weight: 700;
+}
+b:hover {
+  border-color: var(--a);
+}
+input {
+  width: 190px;
+  border-bottom: 4px solid var(--a);
+}
+button {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--a);
+  color: var(--p);
+  display: grid;
+  place-items: center;
+}
+[hidden] {
+  display: none;
+}
+</style>
+<form><b tabindex="0" role="button">Weekend trip</b><input aria-label="Title" hidden><button hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg></button></form>
+<script>
+el => {
+  const f = q(el, 'form'),
+    b = q(el, 'b'),
+    i = q(el, 'input'),
+    k = q(el, 'button');
+  const m = on => {
+    b.hidden = on;
+    i.hidden = k.hidden = !on;
+  };
+  b.onclick = b.onfocus = () => {
+    m(true);
+    i.value = b.textContent;
+    i.focus();
+    i.select();
+  };
+  f.onsubmit = e => {
+    e.preventDefault();
+    b.textContent = i.value.trim() || b.textContent;
+    m(false);
+  };
+}
+</script>

@@ -1,0 +1,81 @@
+<!--
+name: Loading Dots Button
+arabic: زر التحميل
+how: tap
+-->
+<style>
+.btn {
+  width: 174px;
+  height: 54px;
+  transition:
+    width 0.4s cubic-bezier(0.5, 0, 0.2, 1.2),
+    background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+i,
+svg {
+  position: absolute;
+  opacity: 0;
+}
+i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--p);
+  left: 18px;
+}
+i:nth-of-type(2) {
+  left: 33px;
+}
+i:nth-of-type(3) {
+  left: 48px;
+}
+.wait {
+  width: 76px;
+}
+.wait b,
+.ok b {
+  opacity: 0;
+}
+.wait i {
+  opacity: 1;
+  animation: j 0.6s infinite alternate ease-in-out;
+}
+i:nth-of-type(2) {
+  animation-delay: 0.15s !important;
+}
+i:nth-of-type(3) {
+  animation-delay: 0.3s !important;
+}
+.ok {
+  width: 54px;
+  background: var(--a);
+  padding: 0;
+  border-radius: 27px;
+}
+.ok svg {
+  opacity: 1;
+  left: 16px;
+}
+@keyframes j {
+  from {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(-7px);
+  }
+}
+</style>
+<button class="btn"><b>Save changes</b><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m5 12.5 4.5 4.500L19 7.5"/></svg></button>
+<script>
+el => {
+  const b = q(el, '.btn');
+  b.onclick = () => {
+    if (b.classList.length > 1) return;
+    b.classList.add('wait');
+    setTimeout(() => b.classList.replace('wait', 'ok'), 1500);
+    setTimeout(() => b.classList.remove('ok'), 2900);
+  };
+}
+</script>

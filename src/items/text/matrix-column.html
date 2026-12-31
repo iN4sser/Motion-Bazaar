@@ -1,0 +1,42 @@
+<!--
+name: Matrix Column
+arabic: أعمدة رقمية
+how: watch
+-->
+<style>
+.fidget {
+  background: #07130c;
+}
+b {
+  position: relative;
+  font-size: 32px;
+  color: #eafff2;
+  background: #07130c;
+  padding: 5px 14px;
+  font-family: ui-monospace, Menlo, monospace;
+}
+</style>
+<canvas></canvas><b>WAKE UP</b>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    n = Math.ceil(x.w / 15),
+    y = Array.from({ length: n }, () => rnd(-20, 14));
+  let a = 0;
+  x.font = '600 14px ui-monospace,monospace';
+  x.fillStyle = '#07130c';
+  x.fillRect(0, 0, x.w, x.h);
+  loop(el, dt => {
+    a += dt;
+    if (a < 0.06) return;
+    a = 0;
+    x.fillStyle = '#07130c30';
+    x.fillRect(0, 0, x.w, x.h);
+    y.forEach((v, i) => {
+      x.fillStyle = '#3df07f';
+      x.fillText(String.fromCharCode(0x30a0 + rnd(0, 90)), i * 15, v * 16);
+      y[i] = v * 16 > x.h && Math.random() > 0.93 ? 0 : v + 1;
+    });
+  });
+}
+</script>

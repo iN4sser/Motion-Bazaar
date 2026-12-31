@@ -1,0 +1,53 @@
+<!--
+name: Scratch Card
+arabic: بطاقة خدش
+how: drag
+-->
+<style>
+div {
+  width: 210px;
+  height: 130px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background: var(--a);
+  color: var(--p);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  cursor: crosshair;
+}
+</style>
+<div><b>You win!</b><canvas></canvas></div>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c);
+  x.fillStyle = tint(el, 'i');
+  x.fillRect(0, 0, x.w, x.h);
+  x.fillStyle = tint(el, 'p');
+  x.font = '600 18px "Readex Pro Variable",sans-serif';
+  x.textAlign = 'center';
+  x.fillText('Scratch here', x.w / 2, x.h / 2 + 6);
+  x.globalCompositeOperation = 'destination-out';
+  x.lineWidth = 34;
+  let l,
+    n = 0;
+  const go = p => {
+    x.beginPath();
+    x.moveTo(l.x, l.y);
+    x.lineTo(p.x, p.y);
+    x.stroke();
+    n += Math.hypot(p.x - l.x, p.y - l.y);
+    l = p;
+    if (n > 900) {
+      c.style.transition = 'opacity .5s';
+      c.style.opacity = 0;
+    }
+  };
+  drag(c, go, null, p => {
+    l = p;
+    go({ ...p, x: p.x + 0.1 });
+  });
+}
+</script>

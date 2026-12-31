@@ -1,0 +1,42 @@
+<!--
+name: Wave Slider
+arabic: منزلق موجي
+how: drag
+-->
+<style>
+path {
+  stroke: var(--l);
+  stroke-width: 7;
+}
+.v {
+  stroke: var(--a);
+}
+circle {
+  fill: var(--a);
+  stroke: var(--p);
+  stroke-width: 5;
+}
+</style>
+<div class="s"><svg viewBox="0 0 240 60" width="240"><path class="t"/><path class="v"/><circle r="13"/></svg></div>
+<script>
+el => {
+  let v = 0.55;
+  const [a, b] = qa(el, 'path'),
+    c = q(el, 'circle');
+  slide(q(el, '.s'), n => (v = n), v);
+  loop(
+    el,
+    (dt, t) => {
+      const y = x => 30 + Math.sin(x * 0.09 - t * 4) * 11 * Math.min(1, (v * 220 + 10 - x) / 26),
+        X = 10 + v * 220;
+      let d = '';
+      for (let x = 10; x <= X; x += 4) d += (d ? 'L' : 'M') + x + ' ' + y(x).toFixed(1);
+      b.setAttribute('d', d + `L${X} 30`);
+      a.setAttribute('d', `M${X} 30H230`);
+      c.setAttribute('cx', X);
+      c.setAttribute('cy', 30);
+    },
+    1,
+  );
+}
+</script>

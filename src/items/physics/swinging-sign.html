@@ -1,0 +1,49 @@
+<!--
+name: Swinging Sign
+arabic: لافتة متأرجحة
+how: hover
+-->
+<style>
+.fidget {
+  align-items: start;
+}
+.s {
+  transform-origin: 50% 0;
+  width: 150px;
+  transform: rotate(var(--r, 0deg));
+  padding-bottom: 20px;
+}
+i {
+  height: 66px;
+  margin: 0 24px;
+  border: solid var(--i);
+  border-width: 0 5px;
+  clip-path: none;
+}
+b {
+  background: var(--a);
+  color: var(--p);
+  border-radius: 16px;
+  padding: 18px 0;
+  text-align: center;
+  font-size: 29px;
+}
+</style>
+<div class="s"><i></i><b>OPEN</b></div>
+<script>
+el => {
+  const s = q(el, '.s');
+  let r = 14,
+    w = 0;
+  s.addEventListener('pointermove', e => (w += clamp(e.movementX, -14, 14) * 5));
+  loop(
+    el,
+    dt => {
+      w += (-r * 32 - w * 0.7) * dt;
+      r = clamp(r + w * dt, -70, 70);
+      s.style.setProperty('--r', r + 'deg');
+    },
+    1,
+  );
+}
+</script>

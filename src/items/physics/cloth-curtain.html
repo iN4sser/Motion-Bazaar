@@ -1,0 +1,100 @@
+<!--
+name: Cloth Curtain
+arabic: ستارة قماشية
+how: hover
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    W = 15,
+    H = 9,
+    g = 14,
+    x0 = (x.w - (W - 1) * g) / 2,
+    P = [];
+  for (let j = 0; j < H; j++)
+    for (let i = 0; i < W; i++)
+      P.push({
+        x: x0 + i * g,
+        y: 22 + j * g,
+        px: x0 + i * g,
+        py: 22 + j * g,
+        f: !j && i % 2 === 0,
+        hx: x0 + i * g,
+      });
+  const col = [tint(el, 'a'), tint(el, 'b')];
+  let m = null,
+    l;
+  hover(
+    c,
+    p => {
+      l = m || p;
+      m = p;
+    },
+    () => (m = null),
+  );
+  loop(
+    el,
+    dt => {
+      for (const p of P) {
+        if (p.f) {
+          p.x = p.hx;
+          p.y = 22;
+          continue;
+        }
+        const vx = (p.x - p.px) * 0.98,
+          vy = (p.y - p.py) * 0.98;
+        p.px = p.x;
+        p.py = p.y;
+        p.x += vx;
+        p.y += vy + 520 * dt * dt;
+        if (m && Math.hypot(p.x - m.x, p.y - m.y) < 26) {
+          p.x += clamp(m.x - l.x, -6, 6) * 0.5;
+          p.y += clamp(m.y - l.y, -6, 6) * 0.5;
+        }
+      }
+      if (m) l = m;
+      const link = (a, b) => {
+        const dx = b.x - a.x,
+          dy = b.y - a.y,
+          d = Math.hypot(dx, dy) || 1,
+          f = (d - g) / d / 2;
+        a.x += dx * f;
+        a.y += dy * f;
+        b.x -= dx * f;
+        b.y -= dy * f;
+      };
+      for (let k = 0; k < 4; k++)
+        for (let j = 0; j < H; j++)
+          for (let i = 0; i < W; i++) {
+            const p = P[j * W + i];
+            if (i < W - 1) link(p, P[j * W + i + 1]);
+            if (j < H - 1) link(p, P[(j + 1) * W + i]);
+          }
+      x.clearRect(0, 0, x.w, x.h);
+      for (let j = 0; j < H - 1; j++)
+        for (let i = 0; i < W - 1; i++) {
+          const a = P[j * W + i],
+            b = P[j * W + i + 1],
+            d = P[(j + 1) * W + i + 1],
+            e = P[(j + 1) * W + i];
+          x.fillStyle = x.strokeStyle = col[(i >> 1) % 2];
+          x.lineWidth = 1;
+          x.beginPath();
+          x.moveTo(a.x, a.y);
+          x.lineTo(b.x, b.y);
+          x.lineTo(d.x, d.y);
+          x.lineTo(e.x, e.y);
+          x.closePath();
+          x.fill();
+          x.stroke();
+        }
+    },
+    1,
+  );
+}
+</script>

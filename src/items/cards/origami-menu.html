@@ -1,0 +1,54 @@
+<!--
+name: Origami Menu
+arabic: أوريغامي
+how: tap
+-->
+<style>
+.fidget {
+  align-items: start;
+  padding-top: 18px;
+}
+button {
+  perspective: 600px;
+  width: 180px;
+}
+b {
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--p);
+  transform-origin: 50% 0;
+  transition:
+    transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    margin 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+b:nth-child(even) {
+  background: var(--a);
+  color: var(--p);
+  transform-origin: 50% 100%;
+}
+b:first-child {
+  border-radius: 12px 12px 0 0;
+  background: var(--i);
+  color: var(--p);
+}
+button:not(.on) b:nth-child(2) {
+  transform: rotateX(75deg);
+  margin-top: -40px;
+}
+button:not(.on) b:nth-child(3) {
+  transform: rotateX(-75deg);
+  margin-top: -6px;
+}
+button:not(.on) b:nth-child(4) {
+  transform: rotateX(75deg);
+  margin-top: -72px;
+}
+</style>
+<button aria-pressed="false"><b>Fold</b><b>Fold</b><b>Fold</b><b>Fold</b></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+  q(el, 'button').click();
+}
+</script>

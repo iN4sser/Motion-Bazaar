@@ -1,0 +1,29 @@
+<!--
+name: Deep Key
+arabic: زر عميق
+how: tap
+-->
+<style>
+button {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--a) 65%, #000);
+  padding: 0;
+}
+b {
+  display: block;
+  padding: 15px 34px;
+  border-radius: 16px;
+  background: var(--a);
+  color: var(--p);
+  font-weight: 700;
+  transform: translateY(-10px);
+  transition: transform 0.12s;
+}
+button:hover b {
+  transform: translateY(-12px);
+}
+button:active b {
+  transform: translateY(-1px);
+}
+</style>
+<button><b>Enter</b></button>

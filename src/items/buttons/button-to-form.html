@@ -1,0 +1,80 @@
+<!--
+name: Button to Form
+arabic: زر يصبح نموذجاً
+how: tap
+-->
+<style>
+form {
+  position: relative;
+  width: 150px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--a);
+  transition: 0.45s cubic-bezier(0.5, 0, 0.2, 1.1);
+}
+.o {
+  position: absolute;
+  inset: 0;
+  color: var(--p);
+  font-weight: 700;
+  transition: 0.2s;
+  width: 100%;
+}
+input {
+  pointer-events: none;
+  position: absolute;
+  left: 18px;
+  top: 0;
+  height: 56px;
+  width: 170px;
+  opacity: 0;
+  font-size: 16px;
+}
+.s {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--a);
+  color: var(--p);
+  display: grid;
+  place-items: center;
+  transform: scale(0);
+  transition: 0.3s 0.15s;
+}
+.on {
+  width: 250px;
+  background: var(--p);
+}
+.on .o {
+  opacity: 0;
+  pointer-events: none;
+}
+.on input {
+  pointer-events: auto;
+  opacity: 1;
+}
+.on .s {
+  transform: none;
+}
+</style>
+<form><button type="button" class="o">Subscribe</button><input type="email" aria-label="Email" placeholder="you@example.com"><button class="s" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></form>
+<script>
+el => {
+  const f = q(el, 'form'),
+    o = q(el, '.o'),
+    i = q(el, 'input');
+  o.onclick = () => {
+    f.classList.add('on');
+    i.focus();
+  };
+  f.onsubmit = e => {
+    e.preventDefault();
+    f.classList.remove('on');
+    o.textContent = 'Thank you';
+    i.value = '';
+  };
+}
+</script>

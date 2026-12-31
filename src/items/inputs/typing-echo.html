@@ -1,0 +1,45 @@
+<!--
+name: Typing Echo
+arabic: صدى الكتابة
+how: type
+-->
+<style>
+input {
+  width: 220px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--p);
+  padding: 0 18px;
+  font-size: 18px;
+  position: relative;
+  z-index: 1;
+}
+s {
+  position: absolute;
+  top: 50%;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--a);
+  text-decoration: none;
+  pointer-events: none;
+}
+</style>
+<input aria-label="Type here" placeholder="Type here">
+<script>
+el => {
+  q(el, 'input').oninput = e => {
+    if (!e.data) return;
+    const s = document.createElement('s');
+    s.textContent = e.data.slice(-1);
+    s.style.left = el.clientWidth / 2 - 90 + Math.min(170, e.target.value.length * 10) + 'px';
+    el.append(s);
+    s.animate(
+      [
+        { transform: 'translateY(-20px)', opacity: 1 },
+        { transform: `translate(${rnd(-40, 40)}px,-110px) rotate(${rnd(-50, 50)}deg)`, opacity: 0 },
+      ],
+      { duration: 900, easing: 'ease-out' },
+    ).onfinish = () => s.remove();
+  };
+}
+</script>

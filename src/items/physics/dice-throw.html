@@ -1,0 +1,98 @@
+<!--
+name: Dice Throw
+arabic: رمي النرد
+how: tap
+-->
+<style>
+button {
+  perspective: 600px;
+  padding: 34px;
+}
+span {
+  display: block;
+  width: 76px;
+  height: 76px;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1.08);
+  transform: rotateX(-24deg) rotateY(-32deg);
+}
+b {
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  background: var(--a);
+  --d: radial-gradient(circle, var(--p) 8px, transparent 9px);
+  background-image: var(--d);
+  background-repeat: no-repeat;
+}
+b:nth-child(1) {
+  transform: translateZ(38px);
+}
+b:nth-child(2) {
+  transform: rotateY(90deg) translateZ(38px);
+  background-image: var(--d), var(--d);
+  background-position:
+    -20px -20px,
+    20px 20px;
+}
+b:nth-child(3) {
+  transform: rotateX(90deg) translateZ(38px);
+  background-image: var(--d), var(--d), var(--d);
+  background-position:
+    -22px -22px,
+    0 0,
+    22px 22px;
+}
+b:nth-child(4) {
+  transform: rotateX(-90deg) translateZ(38px);
+  background-image: var(--d), var(--d), var(--d), var(--d);
+  background-position:
+    -20px -20px,
+    20px 20px,
+    -20px 20px,
+    20px -20px;
+}
+b:nth-child(5) {
+  transform: rotateY(-90deg) translateZ(38px);
+  background-image: var(--d), var(--d), var(--d), var(--d), var(--d);
+  background-position:
+    -20px -20px,
+    20px 20px,
+    -20px 20px,
+    20px -20px,
+    0 0;
+}
+b:nth-child(6) {
+  transform: rotateY(180deg) translateZ(38px);
+  background-image: var(--d), var(--d), var(--d), var(--d), var(--d), var(--d);
+  background-position:
+    -18px -23px,
+    -18px 0,
+    -18px 23px,
+    18px -23px,
+    18px 0,
+    18px 23px;
+}
+</style>
+<button aria-label="Roll the dice"><span><b style="--n:0"></b><b style="--n:1"></b><b style="--n:2"></b><b style="--n:3"></b><b style="--n:4"></b><b style="--n:5"></b></span></button>
+<script>
+el => {
+  const F = [
+      [0, 0],
+      [0, -90],
+      [-90, 0],
+      [90, 0],
+      [0, 90],
+      [0, 180],
+    ],
+    s = q(el, 'span');
+  let t = 0;
+  q(el, 'button').onclick = () => {
+    t++;
+    const n = rnd(0, 6) | 0,
+      [a, b] = F[n];
+    s.style.transform = `rotateX(${-20 + 0}deg) rotateY(-24deg) rotateX(${a + t * 360}deg) rotateY(${b + t * 720}deg)`;
+    q(el, 'button').setAttribute('aria-label', `Rolled ${n + 1}, roll again`);
+  };
+}
+</script>

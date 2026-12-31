@@ -1,0 +1,67 @@
+<!--
+name: Envelope Open
+arabic: ظرف يفتح
+how: tap
+-->
+<style>
+button {
+  width: 170px;
+  height: 108px;
+  position: relative;
+  margin-top: 52px;
+  background: color-mix(in srgb, var(--a) 72%, #000);
+  border-radius: 8px;
+}
+i {
+  position: absolute;
+}
+.l {
+  left: 14px;
+  right: 14px;
+  top: 8px;
+  height: 88px;
+  background: var(--p);
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+.f {
+  inset: 0;
+  background:
+    linear-gradient(33deg, var(--a) 50%, transparent 50.5%),
+    linear-gradient(-33deg, var(--a) 50%, transparent 50.5%);
+  border-radius: 8px;
+}
+.t {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 64px;
+  background: var(--b);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transition: 0.4s 0.25s;
+}
+.on .t {
+  transform: rotateX(180deg);
+  transition-delay: 0s;
+  z-index: -1;
+  background: color-mix(in srgb, var(--b) 80%, #000);
+}
+.on .l {
+  transform: translateY(-52px);
+  transition-delay: 0.3s;
+}
+button {
+  isolation: isolate;
+}
+</style>
+<button aria-pressed="false" aria-label="Open letter"><i class="l">Hello!</i><i class="f"></i><i class="t"></i></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

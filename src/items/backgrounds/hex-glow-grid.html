@@ -1,0 +1,52 @@
+<!--
+name: Hex Glow Grid
+arabic: شبكة سداسية
+how: hover
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    r = 17,
+    w = r * 1.732,
+    H = [],
+    a = tint(el, 'a'),
+    l = tint(el, 'l');
+  for (let j = 0; j * r * 1.5 < x.h + r; j++)
+    for (let i = 0; i * w < x.w + w; i++) H.push({ x: i * w + ((j % 2) * w) / 2, y: j * r * 1.5, g: 0 });
+  hover(c, p => {
+    for (const h of H) if (Math.hypot(h.x - p.x, h.y - p.y) < r * 1.5) h.g = 1;
+  });
+  let k = 0;
+  loop(
+    el,
+    dt => {
+      k -= dt;
+      if (k < 0) {
+        k = 0.12;
+        H[rnd(0, H.length) | 0].g = 0.8;
+      }
+      x.clearRect(0, 0, x.w, x.h);
+      for (const h of H) {
+        h.g *= 0.965;
+        x.beginPath();
+        for (let i = 0; i < 6; i++)
+          x.lineTo(h.x + Math.sin(i * 1.047) * (r - 2), h.y + Math.cos(i * 1.047) * (r - 2));
+        x.closePath();
+        x.strokeStyle = l;
+        x.lineWidth = 2;
+        x.stroke();
+        x.globalAlpha = h.g;
+        x.fillStyle = a;
+        x.fill();
+        x.globalAlpha = 1;
+      }
+    },
+    1,
+  );
+}
+</script>

@@ -1,0 +1,59 @@
+<!--
+name: Fish Tank
+arabic: حوض السمك
+how: watch
+-->
+<style>
+.load {
+  width: 200px;
+  height: 110px;
+  border-radius: 20px;
+  border: 5px solid var(--i);
+  border-top: 0;
+  background: color-mix(in srgb, var(--a) 25%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+svg {
+  position: absolute;
+  top: 34px;
+  left: 62px;
+  stroke: none;
+  fill: var(--a);
+  animation: s 4s infinite ease-in-out;
+}
+circle {
+  fill: var(--i);
+}
+i {
+  position: absolute;
+  bottom: -12px;
+  left: calc(40px + var(--n) * 48px);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 3px solid var(--p);
+  animation: b 2.2s calc(var(--n) * 0.7s) infinite;
+}
+@keyframes s {
+  0%,
+  100% {
+    transform: translateX(-66px) scaleX(-1);
+  }
+  45% {
+    transform: translateX(66px) scaleX(-1);
+  }
+  50% {
+    transform: translateX(66px);
+  }
+  95% {
+    transform: translateX(-66px);
+  }
+}
+@keyframes b {
+  to {
+    transform: translateY(-120px);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><svg viewBox="0 0 60 36" width="66"><path d="M4 18c8-15 28-17 38-2l13-10v24L42 20C32 35 12 33 4 18Z"/><circle cx="17" cy="15" r="3"/></svg><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div>

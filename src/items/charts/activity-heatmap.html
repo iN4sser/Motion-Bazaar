@@ -1,0 +1,40 @@
+<!--
+name: Activity Heatmap
+arabic: خريطة النشاط
+how: hover
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 12px;
+}
+div {
+  display: grid;
+  grid-template-rows: repeat(7, 15px);
+  grid-auto-flow: column;
+  gap: 4px;
+}
+i {
+  width: 15px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--a) var(--v), var(--l));
+  transition: 0.15s;
+}
+i:hover {
+  scale: 1.5;
+  border-radius: 3px;
+}
+p {
+  font-weight: 600;
+}
+</style>
+<div><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i><i style="--n:20"></i><i style="--n:21"></i><i style="--n:22"></i><i style="--n:23"></i><i style="--n:24"></i><i style="--n:25"></i><i style="--n:26"></i><i style="--n:27"></i><i style="--n:28"></i><i style="--n:29"></i><i style="--n:30"></i><i style="--n:31"></i><i style="--n:32"></i><i style="--n:33"></i><i style="--n:34"></i><i style="--n:35"></i><i style="--n:36"></i><i style="--n:37"></i><i style="--n:38"></i><i style="--n:39"></i><i style="--n:40"></i><i style="--n:41"></i><i style="--n:42"></i><i style="--n:43"></i><i style="--n:44"></i><i style="--n:45"></i><i style="--n:46"></i><i style="--n:47"></i><i style="--n:48"></i><i style="--n:49"></i><i style="--n:50"></i><i style="--n:51"></i><i style="--n:52"></i><i style="--n:53"></i><i style="--n:54"></i><i style="--n:55"></i><i style="--n:56"></i><i style="--n:57"></i><i style="--n:58"></i><i style="--n:59"></i><i style="--n:60"></i><i style="--n:61"></i><i style="--n:62"></i><i style="--n:63"></i><i style="--n:64"></i><i style="--n:65"></i><i style="--n:66"></i><i style="--n:67"></i><i style="--n:68"></i><i style="--n:69"></i><i style="--n:70"></i><i style="--n:71"></i><i style="--n:72"></i><i style="--n:73"></i><i style="--n:74"></i><i style="--n:75"></i><i style="--n:76"></i><i style="--n:77"></i><i style="--n:78"></i><i style="--n:79"></i><i style="--n:80"></i><i style="--n:81"></i><i style="--n:82"></i><i style="--n:83"></i></div><p>Hover a day</p>
+<script>
+el => {
+  qa(el, 'i').forEach((x, i) => {
+    const v = Math.max(0, Math.round((Math.sin(i * 0.37) + Math.sin(i * 1.7) + 1) * 4));
+    x.style.setProperty('--v', v * 8 + '%');
+    x.onpointerenter = () => (q(el, 'p').textContent = `${v} tasks, week ${((i / 7) | 0) + 1}`);
+  });
+}
+</script>

@@ -1,0 +1,43 @@
+<!--
+name: Speaker Mute
+arabic: كتم الصوت
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+.s {
+  fill: var(--i);
+}
+.w {
+  stroke: var(--a);
+}
+.m {
+  opacity: 0;
+  transform: scale(0.4);
+  transform-origin: 37px 24px;
+  stroke: var(--a);
+}
+.on .w {
+  opacity: 0;
+  transform: translateX(-7px);
+}
+.on .m {
+  opacity: 1;
+  transform: none;
+}
+</style>
+<button aria-pressed="false" aria-label="Speaker Mute"><svg viewBox="0 0 48 48" width="124"><path class="s" d="M8 19h7l10-8v26l-10-8H8Z"/><path class="w" d="M31 18q5 6 0 12"/><path class="w x" d="M36 13q9 11 0 22"/><path class="m" d="m32 19 10 10m0-10L32 29"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

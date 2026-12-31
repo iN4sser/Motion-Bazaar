@@ -1,0 +1,58 @@
+<!--
+name: Bento Swap
+arabic: تبديل المربعات
+how: tap
+-->
+<style>
+div {
+  width: 220px;
+  height: 160px;
+  position: relative;
+}
+button {
+  position: absolute;
+  border-radius: 18px;
+  background: var(--p);
+  transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1.15);
+  left: 148px;
+  width: 72px;
+  height: 48px;
+  top: calc(var(--s) * 56px);
+}
+button:nth-child(2) {
+  background: var(--a);
+}
+button:nth-child(3) {
+  background: var(--b);
+}
+button:nth-child(4) {
+  background: var(--i);
+}
+.on {
+  left: 0;
+  top: 0;
+  width: 140px;
+  height: 160px;
+}
+</style>
+<div><button aria-label="Enlarge"></button><button aria-label="Enlarge"></button><button aria-label="Enlarge"></button><button aria-label="Enlarge"></button></div>
+<script>
+el => {
+  const b = qa(el, 'button');
+  let o = [0, 1, 2, 3];
+  const f = () =>
+    o.forEach((k, i) => {
+      b[k].classList.toggle('on', !i);
+      b[k].style.setProperty('--s', i - 1);
+    });
+  b.forEach(
+    (x, k) =>
+      (x.onclick = () => {
+        const i = o.indexOf(k);
+        [o[0], o[i]] = [o[i], o[0]];
+        f();
+      }),
+  );
+  f();
+}
+</script>

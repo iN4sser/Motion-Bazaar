@@ -1,0 +1,34 @@
+<!--
+name: Morph Shape
+arabic: شكل متحول
+how: watch
+-->
+<style>
+i {
+  width: 84px;
+  height: 84px;
+  background: var(--a);
+  animation: m 3.6s infinite cubic-bezier(0.6, 0, 0.2, 1);
+}
+@keyframes m {
+  0%,
+  100% {
+    border-radius: 50%;
+    transform: none;
+  }
+  25% {
+    border-radius: 14px;
+    transform: rotate(90deg);
+  }
+  50% {
+    border-radius: 50% 0;
+    transform: rotate(180deg);
+    background: var(--b);
+  }
+  75% {
+    border-radius: 50% 50% 14px 14px;
+    transform: rotate(270deg);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><i></i></div>

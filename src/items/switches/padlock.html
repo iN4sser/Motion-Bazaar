@@ -1,0 +1,39 @@
+<!--
+name: Padlock
+arabic: قفل
+how: tap
+-->
+<style>
+rect {
+  fill: var(--i);
+  stroke: none;
+}
+.k {
+  stroke: var(--p);
+  transition: 0.3s;
+  transform-origin: 30px 47px;
+}
+.h {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.3, 1.6);
+  transform: translateY(-9px) rotate(-12deg);
+  transform-origin: 18px 32px;
+}
+rect {
+  transition: 0.3s;
+}
+.on .h {
+  transform: none;
+}
+.on rect {
+  fill: var(--a);
+}
+.on .k {
+  transform: rotate(90deg);
+}
+</style>
+<button role="switch" aria-checked="false" aria-label="Lock"><svg viewBox="0 0 60 70" width="80"><path class="h" d="M18 32V20a12 12 0 0 1 24 0v12" stroke-width="6"/><rect x="8" y="30" width="44" height="34" rx="8"/><path class="k" d="M30 43v8" stroke-width="5"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

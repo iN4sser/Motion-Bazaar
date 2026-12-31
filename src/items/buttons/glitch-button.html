@@ -1,0 +1,56 @@
+<!--
+name: Glitch Button
+arabic: زر مشوش
+how: hover
+-->
+<style>
+.btn {
+  position: relative;
+  height: 60px;
+  font-size: 22px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.btn::before,
+.btn::after {
+  content: attr(data-t);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+.btn::before {
+  color: var(--a);
+}
+.btn::after {
+  color: var(--b);
+}
+.btn:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  animation: g 0.5s steps(3) infinite;
+}
+.btn:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  animation: g 0.4s steps(4) infinite reverse;
+}
+@keyframes g {
+  0% {
+    clip-path: inset(10% 0 70%);
+    transform: translate(-6px);
+  }
+  33% {
+    clip-path: inset(50% 0 20%);
+    transform: translate(5px);
+  }
+  66% {
+    clip-path: inset(75% 0 5%);
+    transform: translate(-4px);
+  }
+  100% {
+    clip-path: inset(30% 0 50%);
+    transform: translate(6px);
+  }
+}
+</style>
+<button class="btn" data-t="System">System</button>

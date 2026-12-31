@@ -1,0 +1,59 @@
+<!--
+name: Copy Trail Toast
+arabic: نسخ إلى المؤشر
+how: tap
+-->
+<style>
+div {
+  display: grid;
+  gap: 8px;
+}
+button {
+  padding: 11px 26px;
+  border-radius: 12px;
+  background: var(--p);
+  font-weight: 700;
+  font-family: ui-monospace, Menlo, monospace;
+}
+button:active {
+  scale: 0.95;
+}
+s {
+  position: absolute;
+  text-decoration: none;
+  background: var(--a);
+  color: var(--p);
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-weight: 700;
+  pointer-events: none;
+  white-space: nowrap;
+}
+</style>
+<div><button>Alpha</button><button>Beta</button><button>Gamma</button></div>
+<script>
+el => {
+  qa(el, 'button').forEach(
+    b =>
+      (b.onclick = () => {
+        navigator.clipboard?.writeText(b.textContent).catch(() => 0);
+        const r = b.getBoundingClientRect(),
+          p = at(el, { clientX: r.right, clientY: r.top + r.height / 2 }),
+          s = document.createElement('s');
+        s.textContent = 'Copied';
+        s.style.left = p.x - 20 + 'px';
+        s.style.top = p.y - 18 + 'px';
+        el.append(s);
+        s.animate(
+          [
+            { transform: 'scale(.3)', opacity: 0 },
+            { transform: 'none', opacity: 1, offset: 0.2 },
+            { transform: 'none', opacity: 1, offset: 0.7 },
+            { transform: 'translateY(-26px)', opacity: 0 },
+          ],
+          1200,
+        ).onfinish = () => s.remove();
+      }),
+  );
+}
+</script>

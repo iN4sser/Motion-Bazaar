@@ -1,0 +1,50 @@
+<!--
+name: Hologram Card
+arabic: بطاقة هولوغرام
+how: hover
+-->
+<style>
+.w {
+  perspective: 600px;
+}
+.c {
+  width: 130px;
+  height: 176px;
+  border-radius: 18px;
+  background: var(--i);
+  color: var(--p);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  transform: rotateX(var(--x, 8deg)) rotateY(var(--y, -14deg));
+  transition: transform 0.12s;
+  border: 6px solid var(--p);
+}
+i {
+  position: absolute;
+  inset: -50%;
+  background: repeating-linear-gradient(115deg, #ff8ad4, #ffe48a, #8affc1, #8ad0ff, #c79bff, #ff8ad4 190px);
+  mix-blend-mode: color-dodge;
+  opacity: 0.65;
+  transform: translate(var(--s, 10%), 0);
+}
+</style>
+<div class="w"><div class="c"><b><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.300L12 17.2 6.4 20.3 7.6 14 3 9.600l6.3-.8Z"/></svg></b><i></i></div></div>
+<script>
+el => {
+  const c = q(el, '.c').style;
+  hover(
+    q(el, '.w'),
+    p => {
+      c.setProperty('--x', (0.5 - p.fy) * 36 + 'deg');
+      c.setProperty('--y', (p.fx - 0.5) * 44 + 'deg');
+      c.setProperty('--s', p.fx * 50 - 25 + '%');
+    },
+    () => {
+      c.setProperty('--x', '8deg');
+      c.setProperty('--y', '-14deg');
+    },
+  );
+}
+</script>

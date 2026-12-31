@@ -1,0 +1,44 @@
+<!--
+name: Bubble Wrap
+arabic: فقاعات التغليف
+how: tap
+-->
+<style>
+div {
+  display: grid;
+  grid-template-columns: repeat(6, 34px);
+  gap: 7px;
+}
+button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 30%,
+    #fff 0 12%,
+    color-mix(in srgb, var(--a) 45%, var(--p)) 14%,
+    var(--a)
+  );
+  transition: 0.1s;
+}
+.x {
+  transform: scale(0.86);
+  background: var(--l);
+  box-shadow: inset 0 3px 0 var(--l);
+}
+</style>
+<div><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button><button aria-label="Pop"></button></div>
+<script>
+el => {
+  const b = qa(el, 'button');
+  b.forEach(
+    x =>
+      (x.onpointerdown = x.onclick =
+        () => {
+          x.classList.add('x');
+          if (b.every(y => y.classList.contains('x')))
+            setTimeout(() => b.forEach((y, i) => setTimeout(() => y.classList.remove('x'), i * 25)), 500);
+        }),
+  );
+}
+</script>

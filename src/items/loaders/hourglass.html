@@ -1,0 +1,48 @@
+<!--
+name: Hourglass
+arabic: ساعة رملية
+how: watch
+-->
+<style>
+svg {
+  animation: t 3s infinite cubic-bezier(0.6, 0, 0.2, 1);
+}
+.s {
+  fill: var(--a);
+  stroke: none;
+  transform-origin: 30px 38px;
+  animation: d 3s infinite linear;
+}
+.u {
+  transform-origin: 30px 70px;
+  animation-name: f;
+}
+@keyframes t {
+  0%,
+  80% {
+    transform: none;
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+@keyframes d {
+  0% {
+    transform: none;
+  }
+  78%,
+  100% {
+    transform: scale(0);
+  }
+}
+@keyframes f {
+  0% {
+    transform: scale(1, 0);
+  }
+  78%,
+  100% {
+    transform: none;
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><svg viewBox="0 0 60 80" width="84"><path class="s" d="M14 10h32L30 38Z"/><path class="s u" d="M14 70h32L30 42Z"/><path d="M8 6h44M8 74h44M13 6c0 20 17 26 17 34S13 54 13 74M47 6c0 20-17 26-17 34s17 14 17 34" stroke-width="5"/></svg></div>

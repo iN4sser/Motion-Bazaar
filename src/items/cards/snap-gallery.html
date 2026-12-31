@@ -1,0 +1,45 @@
+<!--
+name: Snap Gallery
+arabic: معرض التمرير
+how: scroll
+-->
+<style>
+div {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 20px calc(50% - 65px);
+  scrollbar-width: none;
+  perspective: 600px;
+}
+section {
+  flex: none;
+  width: 130px;
+  height: 150px;
+  scroll-snap-align: center;
+  border-radius: 22px;
+  background: color-mix(in oklch, var(--a), var(--b) calc(var(--n) * 20%));
+  display: grid;
+  place-items: center;
+  font-size: 50px;
+  font-weight: 700;
+  color: var(--i);
+}
+</style>
+<div tabindex="0" aria-label="Gallery"><section style="--n:0">1</section><section style="--n:1">2</section><section style="--n:2">3</section><section style="--n:3">4</section><section style="--n:4">5</section><section style="--n:5">6</section></div>
+<script>
+el => {
+  const d = q(el, 'div'),
+    s = qa(el, 'section'),
+    f = () =>
+      s.forEach(x => {
+        const o = clamp((x.offsetLeft - d.scrollLeft - d.clientWidth / 2 + 65) / 140, -1, 1);
+        x.style.transform = `rotateY(${-o * 34}deg) scale(${1 - Math.abs(o) * 0.14})`;
+      });
+  d.onscroll = f;
+  d.scrollLeft = 142;
+  f();
+}
+</script>

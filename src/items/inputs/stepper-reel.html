@@ -1,0 +1,62 @@
+<!--
+name: Stepper Reel
+arabic: عداد دوار
+how: tap
+-->
+<style>
+div {
+  display: flex;
+  align-items: center;
+  background: var(--p);
+  border-radius: 18px;
+  padding: 6px;
+}
+button {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  background: var(--a);
+  color: var(--p);
+  font-size: 26px;
+}
+button:active {
+  scale: 0.9;
+}
+span {
+  width: 66px;
+  height: 50px;
+  overflow: hidden;
+  position: relative;
+}
+i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 700;
+}
+</style>
+<div><button aria-label="Less">−</button><span><i>2</i></span><button aria-label="More">+</button></div>
+<script>
+el => {
+  let v = 2;
+  const s = q(el, 'span');
+  qa(el, 'button').forEach(
+    (b, k) =>
+      (b.onclick = () => {
+        const d = k ? 1 : -1;
+        if (v + d < 0 || v + d > 99) return;
+        v += d;
+        const o = s.lastElementChild,
+          n = document.createElement('i'),
+          t = { duration: calm() ? 1 : 260, easing: 'cubic-bezier(.4,0,.2,1.3)' };
+        n.textContent = v;
+        s.replaceChildren(o, n);
+        o.animate([{ transform: 'none' }, { transform: `translateY(${-d * 50}px)` }], t).onfinish = () =>
+          o.remove();
+        n.animate([{ transform: `translateY(${d * 50}px)` }, { transform: 'none' }], t);
+      }),
+  );
+}
+</script>

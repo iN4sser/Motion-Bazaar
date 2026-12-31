@@ -1,0 +1,45 @@
+<!--
+name: Brick Shuffle
+arabic: خلط الطوب
+how: watch
+-->
+<style>
+.load {
+  width: 76px;
+  height: 76px;
+  position: relative;
+}
+i {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--a);
+  animation: m 2.4s calc(var(--n) * -0.8s) infinite cubic-bezier(0.6, 0, 0.2, 1);
+}
+i + i {
+  background: var(--i);
+}
+i + i + i {
+  background: var(--b);
+}
+@keyframes m {
+  0%,
+  8% {
+    transform: none;
+  }
+  25%,
+  33% {
+    transform: translate(42px);
+  }
+  50%,
+  58% {
+    transform: translate(42px, 42px);
+  }
+  75%,
+  83% {
+    transform: translateY(42px);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div>

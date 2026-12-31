@@ -1,0 +1,91 @@
+<!--
+name: Mascot Nod
+arabic: رد التعويذة
+how: tap
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 14px;
+}
+svg {
+  stroke: none;
+}
+.a {
+  stroke: var(--i);
+  stroke-width: 5;
+}
+.t,
+.e {
+  fill: var(--b);
+}
+rect {
+  fill: var(--a);
+}
+.s {
+  fill: var(--i);
+}
+.h {
+  transform-origin: 55px 80px;
+}
+.e {
+  transform-origin: 55px 45px;
+  animation: k 3.5s infinite;
+}
+div {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  height: 42px;
+  padding: 0 18px;
+}
+.y .h {
+  animation: y 0.7s;
+}
+.n .h {
+  animation: n 0.7s;
+}
+@keyframes y {
+  25%,
+  75% {
+    transform: translateY(7px) scaleY(0.92);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes n {
+  20%,
+  60% {
+    transform: translateX(-10px) rotate(-6deg);
+  }
+  40%,
+  80% {
+    transform: translateX(10px) rotate(6deg);
+  }
+}
+@keyframes k {
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+</style>
+<svg viewBox="0 0 110 90" width="130"><g class="h"><path class="a" d="M55 14V4"/><circle class="t" cx="55" cy="4" r="5"/><rect x="14" y="14" width="82" height="66" rx="24"/><rect class="s" x="24" y="28" width="62" height="34" rx="15"/><g class="e"><circle cx="42" cy="45" r="6"/><circle cx="68" cy="45" r="6"/></g></g></svg><div><button class="btn">Yes?</button><button class="btn">No?</button></div>
+<script>
+el => {
+  qa(el, 'button').forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        el.classList.remove('y', 'n');
+        el.offsetWidth;
+        el.classList.add(i ? 'n' : 'y');
+      }),
+  );
+}
+</script>

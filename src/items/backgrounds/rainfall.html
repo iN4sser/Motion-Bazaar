@@ -1,0 +1,47 @@
+<!--
+name: Rainfall
+arabic: هطول المطر
+how: watch
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    a = tint(el, 'a'),
+    ink = tint(el, 'i'),
+    D = Array.from({ length: 60 }, () => ({ x: rnd(0, x.w + 50), y: rnd(-x.h, x.h), v: rnd(240, 460) })),
+    R = [];
+  loop(el, dt => {
+    x.clearRect(0, 0, x.w, x.h);
+    x.lineWidth = 3;
+    for (const d of D) {
+      d.y += d.v * dt;
+      d.x -= d.v * 0.12 * dt;
+      if (d.y > x.h - 18 + (d.v % 17)) {
+        R.push({ x: d.x, y: d.y, r: 1 });
+        d.y = -20;
+        d.x = rnd(0, x.w + 50);
+      }
+      x.strokeStyle = d.v > 350 ? a : ink;
+      x.globalAlpha = d.v / 460;
+      x.beginPath();
+      x.moveTo(d.x, d.y);
+      x.lineTo(d.x + 2, d.y - d.v * 0.045);
+      x.stroke();
+    }
+    for (const r of R) {
+      r.r += dt * 34;
+      x.globalAlpha = Math.max(0, 1 - r.r / 15);
+      x.strokeStyle = a;
+      x.beginPath();
+      x.ellipse(r.x, r.y, r.r, r.r * 0.35, 0, 0, 7);
+      x.stroke();
+    }
+    while (R[0]?.r > 15) R.shift();
+    x.globalAlpha = 1;
+  });
+}
+</script>

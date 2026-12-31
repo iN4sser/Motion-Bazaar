@@ -1,0 +1,30 @@
+<!--
+name: Skewed Shine
+arabic: لمعة مائلة
+how: hover
+-->
+<style>
+.btn {
+  position: relative;
+  overflow: hidden;
+  background: var(--a);
+  height: 58px;
+  padding: 0 32px;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  height: 140%;
+  width: 38px;
+  left: -70px;
+  background: #fff;
+  opacity: 0.55;
+  transform: skewX(-24deg);
+}
+.btn:is(:hover, :focus-visible)::after {
+  left: 115%;
+  transition: left 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+</style>
+<button class="btn">Go premium</button>

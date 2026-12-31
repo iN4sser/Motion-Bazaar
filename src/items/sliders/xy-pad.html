@@ -1,0 +1,65 @@
+<!--
+name: XY Pad
+arabic: لوحة ثنائية
+how: drag
+-->
+<style>
+.s {
+  width: 210px;
+  height: 150px;
+  border-radius: 18px;
+  background: var(--p);
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+}
+i {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--l), var(--l)) var(--x) 0/3px 100% no-repeat,
+    linear-gradient(var(--l), var(--l)) 0 var(--y) / 100% 3px no-repeat;
+}
+b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+  border-radius: 50%;
+  background: var(--a);
+  translate: var(--x) var(--y);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--a) 25%, transparent);
+}
+</style>
+<div class="s" tabindex="0"><i></i><b></b></div>
+<script>
+el => {
+  const s = q(el, '.s');
+  let x = 130,
+    y = 60;
+  const set = (a, b) => {
+    x = clamp(a, 0, 210);
+    y = clamp(b, 0, 150);
+    s.style.setProperty('--x', x + 'px');
+    s.style.setProperty('--y', y + 'px');
+    s.setAttribute('aria-label', `Pad, x ${Math.round(x / 2.1)}, y ${Math.round(100 - y / 1.5)}`);
+  };
+  s.setAttribute('role', 'application');
+  drag(
+    s,
+    p => set(p.x, p.y),
+    null,
+    p => set(p.x, p.y),
+  );
+  s.onkeydown = e => {
+    const d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+    if (d) {
+      e.preventDefault();
+      set(x + d[0], y + d[1]);
+    }
+  };
+  set(x, y);
+}
+</script>

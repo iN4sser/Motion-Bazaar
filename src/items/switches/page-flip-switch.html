@@ -1,0 +1,63 @@
+<!--
+name: Page Flip Switch
+arabic: مفتاح الصفحة
+how: tap
+-->
+<style>
+button {
+  width: 132px;
+  height: 70px;
+  position: relative;
+  perspective: 400px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+button > b,
+i {
+  position: absolute;
+  top: 0;
+  width: 66px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px 0 0 12px;
+  background: var(--p);
+  left: 0;
+}
+button > b:last-child {
+  left: 66px;
+  border-radius: 0 12px 12px 0;
+  background: var(--a);
+  color: var(--p);
+}
+i {
+  left: 66px;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  background: none;
+}
+i b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  border-radius: 0 12px 12px 0;
+  background: var(--i);
+  color: var(--p);
+}
+i b:last-child {
+  transform: rotateY(180deg);
+  border-radius: 12px 0 0 12px;
+}
+.on i {
+  transform: rotateY(-180deg);
+}
+</style>
+<button role="switch" aria-checked="false" aria-label="Switch"><b>OFF</b><i><b>OFF</b><b>ON</b></i><b>ON</b></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

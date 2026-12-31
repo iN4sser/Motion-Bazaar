@@ -1,0 +1,56 @@
+<!--
+name: Compass Needle
+arabic: إبرة البوصلة
+how: hover
+-->
+<style>
+div {
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  background: var(--p);
+  border: 9px solid var(--i);
+  position: relative;
+}
+div::before {
+  content: "N";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  text-align: center;
+  font-weight: 700;
+}
+i {
+  position: absolute;
+  left: 58px;
+  top: 14px;
+  width: 24px;
+  height: 112px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: linear-gradient(var(--a) 50%, var(--i) 50%);
+  rotate: var(--r, 20deg);
+}
+b {
+  position: absolute;
+  inset: 62px;
+  border-radius: 50%;
+  background: var(--p);
+}
+</style>
+<div><i></i><b></b></div>
+<script>
+el => {
+  const d = q(el, 'div'),
+    S = spring(v => q(el, 'i').style.setProperty('--r', v + 'deg'), { k: 60, d: 4, from: 20 });
+  let g = 20;
+  el.addEventListener('pointermove', e => {
+    const r = d.getBoundingClientRect();
+    let a = Math.atan2(e.clientX - r.x - r.width / 2, r.y + r.height / 2 - e.clientY) * 57.3;
+    while (a - g > 180) a -= 360;
+    while (a - g < -180) a += 360;
+    S.to((g = a));
+  });
+  el.addEventListener('pointerleave', () => S.to((g = Math.round(g / 360) * 360)));
+}
+</script>

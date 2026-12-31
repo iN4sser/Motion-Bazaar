@@ -1,0 +1,42 @@
+<!--
+name: Flip Card
+arabic: بطاقة قلابة
+how: tap
+-->
+<style>
+button {
+  width: 200px;
+  height: 130px;
+  perspective: 700px;
+  position: relative;
+}
+b {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--p);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: 700;
+  backface-visibility: hidden;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+b + b {
+  background: var(--a);
+  color: var(--p);
+  transform: rotateY(180deg);
+}
+.on b {
+  transform: rotateY(-180deg);
+}
+.on b + b {
+  transform: none;
+}
+</style>
+<button aria-pressed="false"><b>Question</b><b>Answer</b></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

@@ -1,0 +1,88 @@
+<!--
+name: Weather Card
+arabic: بطاقة الطقس
+how: tap
+-->
+<style>
+button {
+  width: 200px;
+  height: 150px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  text-align: left;
+  background: #38a3e8;
+  transition: background 0.5s;
+}
+b {
+  position: absolute;
+  left: 18px;
+  bottom: 12px;
+  font-size: 38px;
+}
+i {
+  position: absolute;
+  right: 22px;
+  top: 20px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffd23f;
+  transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1.3);
+}
+span {
+  position: absolute;
+  inset: 0;
+}
+s {
+  position: absolute;
+  top: -20px;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: #cfe9ff;
+  animation: f 0.7s linear infinite;
+}
+.w1 {
+  background: #5b6b80;
+}
+.w1 i {
+  width: 110px;
+  height: 44px;
+  border-radius: 22px;
+  background: #dfe6ee;
+  box-shadow: -20px -20px 0 -6px #dfe6ee;
+}
+.w2 {
+  background: #1d2352;
+}
+.w2 i {
+  background: transparent;
+  box-shadow: inset -14px -6px 0 #f3eccb;
+}
+@keyframes f {
+  to {
+    transform: translateY(190px);
+  }
+}
+</style>
+<button aria-label="Change weather"><i></i><b>34°</b><span></span></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  let k = 0;
+  b.onclick = () => {
+    k = (k + 1) % 3;
+    b.className = 'w' + k;
+    q(b, 'b').textContent = ['34°', '19°', '12°'][k];
+    q(b, 'span').innerHTML =
+      k === 1
+        ? Array.from(
+            { length: 16 },
+            () => `<s style="left:${rnd(0, 100)}%;animation-delay:${-rnd(0, 1)}s"></s>`,
+          ).join('')
+        : '';
+  };
+}
+</script>

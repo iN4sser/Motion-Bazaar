@@ -1,0 +1,106 @@
+<!--
+name: Clock Setter
+arabic: ضبط الساعة
+how: drag
+-->
+<style>
+.fidget {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+}
+.k {
+  flex: none;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--p);
+  border: 7px solid var(--i);
+  position: relative;
+}
+.k::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -1deg, var(--i) 0 2deg, transparent 0 30deg);
+  -webkit-mask: radial-gradient(transparent 54px, #000 55px);
+  mask: radial-gradient(transparent 54px, #000 55px);
+}
+i {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 4px;
+  background: var(--i);
+  width: 8px;
+  height: 34px;
+  margin-left: -4px;
+  rotate: var(--h);
+}
+.m {
+  width: 6px;
+  height: 52px;
+  margin-left: -3px;
+  background: var(--a);
+  rotate: var(--m);
+}
+b {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--i);
+}
+p {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+</style>
+<div class="k"><i class="h"></i><i class="m"></i><b></b></div><p></p>
+<script>
+el => {
+  let t = 610,
+    l;
+  const k = q(el, '.k');
+  const set = n => {
+    t = (Math.round(n) + 720) % 720;
+    k.style.setProperty('--h', t / 2 + 'deg');
+    k.style.setProperty('--m', t * 6 + 'deg');
+    q(el, 'p').textContent = `${Math.floor(t / 60) || 12}:${String(t % 60).padStart(2, 0)}`;
+    k.setAttribute('aria-valuetext', q(el, 'p').textContent);
+    k.setAttribute('aria-valuenow', t);
+  };
+  const ang = p => Math.atan2(p.fx - 0.5, 0.5 - p.fy) * 57.3;
+  k.tabIndex = 0;
+  k.setAttribute('role', 'slider');
+  k.setAttribute('aria-label', 'Time');
+  let f = t;
+  drag(
+    k,
+    p => {
+      let d = ang(p) - l;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      l = ang(p);
+      f += d / 6;
+      set(f);
+    },
+    null,
+    p => {
+      l = ang(p);
+      f = t;
+    },
+  );
+  k.onkeydown = e => {
+    const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key];
+    if (d) set(t + d);
+  };
+  set(t);
+}
+</script>

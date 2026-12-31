@@ -1,0 +1,43 @@
+<!--
+name: Mail Open
+arabic: فتح البريد
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+.b {
+  fill: var(--p);
+}
+.l {
+  fill: var(--a);
+  stroke: none;
+}
+.n {
+  fill: var(--p);
+}
+.on .l {
+  transform: translateY(-13px);
+}
+.f {
+  fill: var(--p);
+}
+.on .f {
+  fill: none;
+  d: path("M6 16 24 4 42 16");
+}
+</style>
+<button aria-pressed="false" aria-label="Mail Open"><svg viewBox="0 0 48 48" width="124"><path class="b" d="M6 16h36v24H6Z"/><path class="l" d="M12 20h24v14H12Z"/><path class="n" d="M6 40 20 28h8l14 12"/><path class="f" d="M6 16 24 30 42 16"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

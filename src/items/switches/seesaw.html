@@ -1,0 +1,57 @@
+<!--
+name: Seesaw
+arabic: أرجوحة
+how: tap
+-->
+<style>
+button {
+  width: 150px;
+  height: 80px;
+  position: relative;
+}
+i {
+  position: absolute;
+  left: 0;
+  top: 44px;
+  width: 150px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--i);
+  transform: rotate(-14deg);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.3, 1.6);
+}
+b {
+  position: absolute;
+  left: 112px;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--a);
+  transform: translate(-104px, 34px);
+  transition: transform 0.5s cubic-bezier(0.5, 0, 0.3, 1);
+}
+s {
+  position: absolute;
+  left: 61px;
+  top: 52px;
+  border: 14px solid transparent;
+  border-top: 0;
+  border-bottom: 24px solid var(--i);
+}
+button:not(.on) i {
+  transform: rotate(-14deg) scaleX(1);
+}
+.on i {
+  transform: rotate(14deg);
+}
+.on b {
+  transform: translate(0, 34px);
+}
+</style>
+<button role="switch" aria-checked="false" aria-label="Switch"><i></i><b></b><s></s></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

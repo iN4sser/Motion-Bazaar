@@ -1,0 +1,82 @@
+<!--
+name: Confirm Dialog Spring
+arabic: نافذة التأكيد
+how: tap
+-->
+<style>
+.btn {
+  background: var(--a);
+}
+div {
+  position: absolute;
+  inset: 0;
+  background: #0006;
+  display: grid;
+  place-items: center;
+  animation: f 0.2s;
+}
+[hidden] {
+  display: none;
+}
+section {
+  background: var(--p);
+  border-radius: 22px;
+  padding: 20px;
+  width: 220px;
+  animation: s 0.45s cubic-bezier(0.3, 0, 0.2, 1.5);
+}
+section > b {
+  font-size: 19px;
+}
+p {
+  margin: 4px 0 16px;
+}
+span {
+  display: flex;
+  gap: 8px;
+}
+span button {
+  flex: 1;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--l);
+  font-weight: 700;
+}
+span button + button {
+  background: var(--a);
+  color: var(--p);
+}
+@keyframes f {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes s {
+  from {
+    transform: scale(0.6) translateY(50px);
+    opacity: 0;
+  }
+}
+</style>
+<button class="btn">Delete account</button><div hidden><section role="dialog" aria-label="Confirm"><b>Are you sure?</b><p>This cannot be undone.</p><span><button>Keep</button><button>Delete</button></span></section></div>
+<script>
+el => {
+  const d = q(el, 'div'),
+    o = q(el, '.btn'),
+    c = () => {
+      d.hidden = true;
+      o.focus();
+    };
+  o.onclick = () => {
+    d.hidden = false;
+    q(d, 'button').focus({ preventScroll: true });
+  };
+  qa(d, 'button').forEach(b => (b.onclick = c));
+  d.onkeydown = e => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      c();
+    }
+  };
+}
+</script>

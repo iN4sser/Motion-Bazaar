@@ -1,0 +1,27 @@
+<!--
+name: Bouncing Trio
+arabic: ثلاثي نطاط
+how: watch
+-->
+<style>
+.load {
+  display: flex;
+  gap: 12px;
+}
+i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--a);
+  animation: b 0.55s calc(var(--n) * 0.13s) infinite alternate cubic-bezier(0.3, 0, 0.6, 1);
+}
+@keyframes b {
+  from {
+    transform: translateY(20px) scale(1.2, 0.8);
+  }
+  to {
+    transform: translateY(-24px);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div>

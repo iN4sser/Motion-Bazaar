@@ -1,0 +1,48 @@
+<!--
+name: Liquid Fill
+arabic: امتلاء سائل
+how: tap
+-->
+<style>
+button {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 4px solid var(--i);
+  overflow: hidden;
+  position: relative;
+  font-weight: 700;
+}
+i {
+  position: absolute;
+  left: -60%;
+  width: 220%;
+  height: 220%;
+  top: 108%;
+  border-radius: 42%;
+  background: var(--a);
+  transition: top 1s cubic-bezier(0.3, 0, 0.2, 1);
+  animation: r 4s linear infinite;
+}
+b {
+  position: relative;
+  transition: 0.5s;
+}
+.on i {
+  top: -20%;
+}
+.on b {
+  color: var(--p);
+}
+@keyframes r {
+  to {
+    rotate: 360deg;
+  }
+}
+</style>
+<button role="switch" aria-checked="false" aria-label="Switch"><i></i><b>Off</b></button>
+<script>
+el => {
+  flip(q(el, 'button'), on => (q(el, 'b').textContent = on ? 'On' : 'Off'));
+}
+</script>

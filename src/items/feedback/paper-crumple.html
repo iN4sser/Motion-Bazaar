@@ -1,0 +1,81 @@
+<!--
+name: Paper Crumple
+arabic: تجعيد الورقة
+how: tap
+-->
+<style>
+button {
+  width: 190px;
+  height: 170px;
+  position: relative;
+}
+i {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 90px;
+  height: 112px;
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(transparent 0 14px, var(--l) 14px 18px) 0 6px,
+    var(--p);
+}
+b {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 62px;
+  height: 66px;
+  background: var(--a);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+}
+.go i {
+  animation: c 1.4s cubic-bezier(0.4, 0, 0.6, 1);
+}
+.go b {
+  animation: h 0.3s 1s;
+}
+@keyframes c {
+  25% {
+    transform: scale(0.6) rotate(40deg);
+    border-radius: 40%;
+  }
+  40% {
+    transform: scale(0.32) rotate(120deg);
+    border-radius: 46% 54% 40% 60%;
+  }
+  65% {
+    transform: translate(62px, -46px) scale(0.3) rotate(300deg);
+    border-radius: 46% 54% 40% 60%;
+  }
+  85% {
+    transform: translate(114px, 60px) scale(0.26) rotate(420deg);
+    border-radius: 46%;
+    opacity: 1;
+  }
+  86% {
+    opacity: 0;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes h {
+  50% {
+    transform: scale(1.12, 0.92);
+  }
+}
+</style>
+<button aria-label="Throw away"><i></i><b></b></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  b.onclick = () => {
+    b.classList.remove('go');
+    b.offsetWidth;
+    b.classList.add('go');
+  };
+}
+</script>

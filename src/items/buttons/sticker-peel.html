@@ -1,0 +1,52 @@
+<!--
+name: Sticker Peel
+arabic: ملصق مقشور
+how: hover
+-->
+<style>
+button {
+  width: 124px;
+  height: 124px;
+  position: relative;
+  filter: drop-shadow(0 4px 0 var(--l));
+}
+b {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--a);
+  color: var(--p);
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  font-weight: 700;
+  clip-path: polygon(0 0, 100% 0, 100% var(--c), var(--c) 100%, 0 100%);
+  transition: 0.4s;
+}
+button {
+  --c: 86%;
+}
+i {
+  position: absolute;
+  right: 14%;
+  bottom: 14%;
+  width: 0;
+  height: 0;
+  transition: 0.4s;
+  background: var(--b);
+  border-radius: 60% 0 0;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  width: var(--s, 2%);
+  height: var(--s, 2%);
+}
+button:is(:hover, :focus-visible) b {
+  --c: 58%;
+  clip-path: polygon(0 0, 100% 0, 100% 42%, 42% 100%, 0 100%);
+}
+button:is(:hover, :focus-visible) i {
+  --s: 46%;
+  right: 12%;
+  bottom: 12%;
+}
+</style>
+<button><b>New</b><i></i></button>

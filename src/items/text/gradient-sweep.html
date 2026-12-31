@@ -1,0 +1,25 @@
+<!--
+name: Gradient Sweep
+arabic: تدرج متحرك
+how: watch
+-->
+<style>
+p {
+  font-size: 56px;
+  font-weight: 700;
+  background: linear-gradient(100deg, var(--i) 40%, var(--a) 48% 52%, var(--i) 60%) 0/250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: g 2.6s infinite linear;
+}
+@keyframes g {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
+}
+</style>
+<p>Shimmer</p>

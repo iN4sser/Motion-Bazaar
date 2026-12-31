@@ -1,0 +1,28 @@
+<!--
+name: Letter Roll
+arabic: تدحرج الحروف
+how: hover
+-->
+<style>
+.btn {
+  gap: 0;
+  height: 56px;
+  font-size: 19px;
+  overflow: hidden;
+}
+i {
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--n) * 25ms);
+}
+i::after {
+  content: attr(data-c);
+  position: absolute;
+  left: 0;
+  top: 56px;
+  color: var(--a);
+}
+.btn:is(:hover, :focus-visible) i {
+  transform: translateY(-56px);
+}
+</style>
+<button class="btn" aria-label="Discover"><i style="--n:0" data-c="D">D</i><i style="--n:1" data-c="i">i</i><i style="--n:2" data-c="s">s</i><i style="--n:3" data-c="c">c</i><i style="--n:4" data-c="o">o</i><i style="--n:5" data-c="v">v</i><i style="--n:6" data-c="e">e</i><i style="--n:7" data-c="r">r</i></button>

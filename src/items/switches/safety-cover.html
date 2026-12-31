@@ -1,0 +1,50 @@
+<!--
+name: Safety Cover
+arabic: غطاء أمان
+how: tap
+-->
+<style>
+div {
+  width: 96px;
+  height: 96px;
+  border-radius: 18px;
+  background: repeating-linear-gradient(45deg, #facc15 0 12px, #1b1b1b 0 24px);
+  position: relative;
+  perspective: 400px;
+  padding: 16px;
+}
+.s {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #dc2626;
+  box-shadow: inset 0 -6px 0 #0004;
+  transition: 0.1s;
+}
+.s.on {
+  background: #ff6b6b;
+  box-shadow: 0 0 30px #ef4444;
+}
+.s:active {
+  transform: scale(0.93);
+}
+.c {
+  position: absolute;
+  inset: 8px;
+  border-radius: 14px;
+  background: #fff6;
+  border: 3px solid #fffb;
+  transform-origin: 50% 0;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.3, 1.2);
+}
+.c.on {
+  transform: rotateX(125deg);
+}
+</style>
+<div><button class="s" aria-pressed="false" aria-label="Fire"></button><button class="c" aria-pressed="false" aria-label="Cover"></button></div>
+<script>
+el => {
+  flip(q(el, '.s'));
+  flip(q(el, '.c'));
+}
+</script>

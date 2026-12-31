@@ -1,0 +1,35 @@
+<!--
+name: Lissajous Weave
+arabic: نسيج ليساجو
+how: watch
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    a = tint(el, 'a'),
+    b = tint(el, 'b');
+  loop(el, (dt, t) => {
+    x.clearRect(0, 0, x.w, x.h);
+    for (const [c, o] of [
+      [b, 0.5],
+      [a, 0],
+    ]) {
+      x.strokeStyle = c;
+      x.lineWidth = 4;
+      x.beginPath();
+      for (let i = 0; i <= 260; i++) {
+        const u = (i / 260) * 6.283;
+        x.lineTo(
+          x.w / 2 + Math.sin(u * 3 + t * 0.5 + o) * x.w * 0.4,
+          x.h / 2 + Math.sin(u * 4 + o) * x.h * 0.38,
+        );
+      }
+      x.stroke();
+    }
+  });
+}
+</script>

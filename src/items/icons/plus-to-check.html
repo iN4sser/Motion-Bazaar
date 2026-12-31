@@ -1,0 +1,34 @@
+<!--
+name: Plus to Check
+arabic: زائد إلى صح
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+path {
+  stroke-width: 6;
+}
+.on .a {
+  d: path("M20 35 38 13");
+  stroke: var(--a);
+}
+.on .b {
+  d: path("M10 25 20 35");
+  stroke: var(--a);
+}
+</style>
+<button aria-pressed="false" aria-label="Plus to Check"><svg viewBox="0 0 48 48" width="124"><path class="a" d="M24 10V38"/><path class="b" d="M10 24H38"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

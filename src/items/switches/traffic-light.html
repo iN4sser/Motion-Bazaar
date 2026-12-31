@@ -1,0 +1,31 @@
+<!--
+name: Traffic Light
+arabic: إشارة مرور
+how: tap
+-->
+<style>
+div {
+  background: #20242c;
+  padding: 12px;
+  border-radius: 24px;
+  display: grid;
+  gap: 9px;
+}
+button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 22%, #20242c);
+  transition: 0.25s;
+}
+.on {
+  background: var(--c);
+  box-shadow: 0 0 22px var(--c);
+}
+</style>
+<div><button aria-label="Red" style="--c:#ef4444"></button><button aria-label="Yellow" style="--c:#facc15"></button><button aria-label="Green" style="--c:#22c55e"></button></div>
+<script>
+el => {
+  pick(qa(el, 'button'), null, 2);
+}
+</script>

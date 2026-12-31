@@ -1,0 +1,67 @@
+<!--
+name: Split Flap Board
+arabic: لوحة المطار
+how: tap
+-->
+<style>
+button {
+  display: flex;
+  gap: 4px;
+  background: #16181d;
+  padding: 12px;
+  border-radius: 12px;
+}
+b {
+  width: 32px;
+  height: 50px;
+  border-radius: 5px;
+  background: linear-gradient(#2c3038 48%, #0c0d10 48% 52%, #23262d 52%);
+  color: #ffd84d;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  font-weight: 600;
+}
+.f {
+  animation: f 0.09s linear;
+}
+@keyframes f {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+</style>
+<button aria-label="Next city"><b style="--n:0"></b><b style="--n:1"></b><b style="--n:2"></b><b style="--n:3"></b><b style="--n:4"></b><b style="--n:5"></b></button>
+<script>
+el => {
+  const W = ['RIYADH', 'DAMMAM', 'LISBON', 'TOKYO ', 'BERLIN'],
+    A = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    b = qa(el, 'b');
+  let k = 0,
+    cur = [...W[0]],
+    id;
+  const show = () => b.forEach((x, i) => (x.textContent = cur[i]));
+  show();
+  q(el, 'button').onclick = () => {
+    k = (k + 1) % W.length;
+    clearInterval(id);
+    if (calm()) {
+      cur = [...W[k]];
+      return show();
+    }
+    id = setInterval(() => {
+      let go = 0;
+      b.forEach((x, i) => {
+        if (cur[i] === W[k][i]) return;
+        go = 1;
+        cur[i] = A[(A.indexOf(cur[i]) + 1) % 27];
+        x.textContent = cur[i];
+        x.classList.remove('f');
+        x.offsetWidth;
+        x.classList.add('f');
+      });
+      if (!go) clearInterval(id);
+    }, 55);
+  };
+}
+</script>

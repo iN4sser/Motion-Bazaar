@@ -1,0 +1,75 @@
+<!--
+name: Stacked Toggle Bars
+arabic: أعمدة مكدسة
+how: tap
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 14px;
+}
+div {
+  display: flex;
+  gap: 10px;
+  height: 120px;
+  align-items: end;
+}
+span {
+  width: 28px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+i {
+  border-radius: 6px;
+  transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1.1);
+  background: var(--a);
+}
+i:nth-child(2) {
+  background: var(--i);
+}
+i:nth-child(3) {
+  background: var(--b);
+}
+nav {
+  display: flex;
+  gap: 7px;
+}
+button {
+  padding: 7px 12px;
+  border-radius: 11px;
+  background: var(--l);
+  font-weight: 600;
+  font-size: 14px;
+}
+.on {
+  background: var(--p);
+}
+</style>
+<div></div><nav><button>One</button><button>Two</button><button>Three</button></nav>
+<script>
+el => {
+  const D = [
+      [30, 22, 26],
+      [42, 16, 20],
+      [24, 38, 22],
+      [36, 30, 34],
+      [50, 20, 14],
+      [30, 34, 40],
+    ],
+    S = [1, 1, 1];
+  const w = q(el, 'div');
+  w.innerHTML = D.map(() => '<span><i></i><i></i><i></i></span>').join('');
+  const f = () =>
+    D.forEach((d, i) => d.forEach((v, k) => (w.children[i].children[k].style.height = v * S[k] + 'px')));
+  qa(el, 'button').forEach((b, k) => {
+    b.classList.add('on');
+    b.setAttribute('aria-pressed', true);
+    flip(b, on => {
+      S[k] = +on;
+      f();
+    });
+  });
+  f();
+}
+</script>

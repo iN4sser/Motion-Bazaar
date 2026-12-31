@@ -1,0 +1,41 @@
+<!--
+name: Tilt Tile
+arabic: بلاطة مائلة
+how: hover
+-->
+<style>
+button {
+  perspective: 500px;
+}
+b {
+  width: 170px;
+  height: 110px;
+  border-radius: 22px;
+  background: var(--a);
+  color: var(--p);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 700;
+  transition: transform 0.15s;
+  transform: rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg));
+}
+</style>
+<button><b>Press<br>a corner</b></button>
+<script>
+el => {
+  const b = q(el, 'button'),
+    t = q(el, 'b').style;
+  hover(
+    b,
+    p => {
+      t.setProperty('--x', (0.5 - p.fy) * 44 + 'deg');
+      t.setProperty('--y', (p.fx - 0.5) * 44 + 'deg');
+    },
+    () => {
+      t.setProperty('--x', '0deg');
+      t.setProperty('--y', '0deg');
+    },
+  );
+}
+</script>

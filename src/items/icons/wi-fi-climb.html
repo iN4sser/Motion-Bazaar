@@ -1,0 +1,41 @@
+<!--
+name: Wi-Fi Climb
+arabic: إشارة الواي فاي
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+circle {
+  fill: var(--a);
+  stroke: none;
+}
+path {
+  stroke: var(--l);
+  transition-delay: 0s;
+}
+.on path {
+  stroke: var(--a);
+}
+.on path:nth-child(3) {
+  transition-delay: 0.15s;
+}
+.on path:nth-child(4) {
+  transition-delay: 0.3s;
+}
+</style>
+<button aria-pressed="false" aria-label="Wi-Fi Climb"><svg viewBox="0 0 48 48" width="124"><circle cx="24" cy="37" r="3.500"/><path d="M16 29a11 11 0 0 1 16 0"/><path d="M10 22a20 20 0 0 1 28 0"/><path d="M4 15a29 29 0 0 1 40 0"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+  q(el, 'button').click();
+}
+</script>

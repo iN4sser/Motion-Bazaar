@@ -1,0 +1,67 @@
+<!--
+name: Budget Splitter
+arabic: تقسيم الميزانية
+how: drag
+-->
+<style>
+.s {
+  width: 240px;
+  height: 92px;
+  display: flex;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: ew-resize;
+}
+i {
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 700;
+  background: var(--a);
+  color: var(--p);
+  overflow: hidden;
+}
+i + i {
+  background: var(--i);
+  border-left: 5px solid var(--g);
+}
+i + i + i {
+  background: var(--b);
+  color: var(--i);
+}
+</style>
+<div class="s"><i></i><i></i><i></i></div>
+<script>
+el => {
+  const s = q(el, '.s'),
+    b = qa(el, 'i'),
+    v = [0.45, 0.75];
+  const f = () =>
+    [v[0], v[1] - v[0], 1 - v[1]].forEach((w, i) => {
+      b[i].style.width = w * 100 + '%';
+      b[i].textContent = Math.round(w * 100);
+    });
+  let k = 0;
+  const set = n => {
+    v[k] = k ? clamp(n, v[0] + 0.12, 0.88) : clamp(n, 0.12, v[1] - 0.12);
+    f();
+  };
+  drag(
+    s,
+    p => set(p.fx),
+    null,
+    p => {
+      k = Math.abs(p.fx - v[0]) < Math.abs(p.fx - v[1]) ? 0 : 1;
+    },
+  );
+  s.tabIndex = 0;
+  s.setAttribute('role', 'group');
+  s.setAttribute('aria-label', 'Budget split, arrow keys move the divider, Enter switches divider');
+  s.onkeydown = e => {
+    if (e.key === 'Enter') k = 1 - k;
+    const d = { ArrowLeft: -0.03, ArrowRight: 0.03 }[e.key];
+    if (d) set(v[k] + d);
+  };
+  f();
+}
+</script>

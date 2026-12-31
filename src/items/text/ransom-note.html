@@ -1,0 +1,45 @@
+<!--
+name: Ransom Note
+arabic: حروف مقصوصة
+how: tap
+-->
+<style>
+button {
+  display: flex;
+  gap: 3px;
+}
+b {
+  min-width: 36px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1.6);
+}
+</style>
+<button><b style="--n:0">R</b><b style="--n:1">A</b><b style="--n:2">N</b><b style="--n:3">D</b><b style="--n:4">O</b><b style="--n:5">M</b></button>
+<script>
+el => {
+  const b = qa(el, 'b'),
+    F = ['Georgia,serif', 'Impact,sans-serif', 'monospace', 'inherit'],
+    C = [
+      ['a', 'p'],
+      ['i', 'p'],
+      ['p', 'i'],
+      ['b', 'i'],
+    ],
+    go = () =>
+      b.forEach(x => {
+        const c = C[rnd(0, 4) | 0];
+        Object.assign(x.style, {
+          background: `var(--${c[0]})`,
+          color: `var(--${c[1]})`,
+          fontFamily: F[rnd(0, 4) | 0],
+          fontSize: rnd(28, 40) + 'px',
+          transform: `rotate(${rnd(-11, 11)}deg) translateY(${rnd(-6, 6)}px)`,
+        });
+      });
+  q(el, 'button').onclick = go;
+  go();
+}
+</script>

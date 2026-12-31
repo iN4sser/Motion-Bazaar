@@ -1,0 +1,88 @@
+<!--
+name: Marble Tilt
+arabic: كرة على لوح
+how: hover
+-->
+<style>
+.fidget {
+  perspective: 500px;
+}
+.b {
+  width: 180px;
+  height: 140px;
+  border-radius: 20px;
+  background: var(--p);
+  border: 8px solid var(--i);
+  position: relative;
+  transform: rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg));
+}
+i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 4px, var(--a) 6px);
+}
+s {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--i);
+}
+.w s {
+  background: var(--b);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--b) 40%, transparent);
+}
+</style>
+<div class="b"><s></s><i></i></div>
+<script>
+el => {
+  const b = q(el, '.b'),
+    i = q(el, 'i');
+  let gx = 0,
+    gy = 0,
+    x = 10,
+    y = 80,
+    vx = 0,
+    vy = 0;
+  hover(
+    el,
+    p => {
+      gx = (p.fx - 0.5) * 2;
+      gy = (p.fy - 0.5) * 2;
+      b.style.setProperty('--x', -gy * 24 + 'deg');
+      b.style.setProperty('--y', gx * 24 + 'deg');
+    },
+    () => {
+      gx = gy = 0;
+      b.style.setProperty('--x', '0deg');
+      b.style.setProperty('--y', '0deg');
+    },
+  );
+  loop(
+    el,
+    dt => {
+      vx = (vx + gx * 900 * dt) * 0.99;
+      vy = (vy + gy * 900 * dt) * 0.99;
+      x += vx * dt;
+      y += vy * dt;
+      if (x < 0 || x > 134) {
+        x = clamp(x, 0, 134);
+        vx *= -0.5;
+      }
+      if (y < 0 || y > 94) {
+        y = clamp(y, 0, 94);
+        vy *= -0.5;
+      }
+      i.style.translate = `${x}px ${y}px`;
+      b.classList.toggle('w', Math.hypot(x - 108, y - 21) < 16);
+    },
+    1,
+  );
+}
+</script>

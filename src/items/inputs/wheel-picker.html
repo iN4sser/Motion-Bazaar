@@ -1,0 +1,46 @@
+<!--
+name: Wheel Picker
+arabic: منتقي العجلة
+how: scroll
+-->
+<style>
+.w {
+  display: flex;
+  position: relative;
+  height: 150px;
+  padding: 0 14px;
+  -webkit-mask: linear-gradient(transparent, #000 40% 60%, transparent);
+  mask: linear-gradient(transparent, #000 40% 60%, transparent);
+}
+i {
+  position: absolute;
+  inset: 52px 0;
+  border-radius: 14px;
+  background: var(--p);
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 52px 0;
+  width: 76px;
+  height: 150px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  position: relative;
+}
+li {
+  height: 46px;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+  font-size: 27px;
+  font-weight: 700;
+}
+</style>
+<div class="w"><i></i><ul tabindex="0" aria-label="Hour"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li></ul><ul tabindex="0" aria-label="Minute"><li>00</li><li>05</li><li>10</li><li>15</li><li>20</li><li>25</li><li>30</li><li>35</li><li>40</li><li>45</li><li>50</li><li>55</li></ul></div>
+<script>
+el => {
+  qa(el, 'ul').forEach((u, i) => (u.scrollTop = 46 * [8, 6][i]));
+}
+</script>

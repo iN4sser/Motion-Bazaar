@@ -1,0 +1,53 @@
+<!--
+name: Bendy Slider
+arabic: منزلق مرن
+how: drag
+-->
+<style>
+path {
+  stroke-width: 7;
+  stroke: var(--l);
+}
+.v {
+  stroke: var(--a);
+}
+circle {
+  fill: var(--i);
+  stroke: none;
+}
+</style>
+<div class="s"><svg viewBox="0 0 230 110" width="230"><path class="t"/><path class="v"/><circle r="14"/></svg></div>
+<script>
+el => {
+  const s = q(el, '.s'),
+    [t, f] = qa(el, 'path'),
+    c = q(el, 'circle');
+  let x = 100,
+    y = 55;
+  const draw = () => {
+    t.setAttribute('d', `M${x} ${y}Q${(x + 222) / 2 + 12} ${y} 222 55`);
+    f.setAttribute('d', `M8 55Q${(x + 8) / 2 - 12} ${y} ${x} ${y}`);
+    c.setAttribute('cx', x);
+    c.setAttribute('cy', y);
+  };
+  const Y = spring(
+    v => {
+      y = 55 + v;
+      draw();
+    },
+    { k: 300, d: 8 },
+  );
+  slide(
+    s,
+    v => {
+      x = 22 + v * 186;
+      draw();
+    },
+    0.45,
+  );
+  s.addEventListener('pointermove', e => {
+    if (s.hasPointerCapture(e.pointerId)) Y.set(clamp(at(s, e).y - 55, -38, 38));
+  });
+  s.addEventListener('pointerup', () => Y.to(0));
+}
+</script>

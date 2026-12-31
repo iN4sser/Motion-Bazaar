@@ -1,0 +1,40 @@
+<!--
+name: Coin Spin
+arabic: دوران العملة
+how: watch
+-->
+<style>
+.load {
+  perspective: 300px;
+}
+i {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--b);
+  border: 8px solid var(--a);
+  color: var(--i);
+  display: grid;
+  place-items: center;
+  animation: c 1.6s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+b {
+  width: 60px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--l);
+  margin: 14px auto 0;
+  animation: s 0.8s infinite alternate ease-in;
+}
+@keyframes c {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes s {
+  to {
+    transform: scaleX(0.2);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><i><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.300L12 17.2 6.4 20.3 7.6 14 3 9.600l6.3-.8Z"/></svg></i><b></b></div>

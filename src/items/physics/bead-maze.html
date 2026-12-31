@@ -1,0 +1,76 @@
+<!--
+name: Bead Maze
+arabic: خرز السلك
+how: drag
+-->
+<style>
+svg {
+  touch-action: none;
+}
+path {
+  stroke: var(--i);
+}
+circle {
+  stroke: none;
+  cursor: grab;
+}
+</style>
+<svg viewBox="0 0 240 150" width="240"><path id="w" d="M20 130C20 20 70 20 80 80S130 150 140 70 190 10 220 130" stroke-width="7"/></svg>
+<script>
+el => {
+  const s = q(el, 'svg'),
+    w = q(el, 'path'),
+    L = w.getTotalLength(),
+    v = [0.12, 0.24, 0.7],
+    C = ['a', 'b', 'a'];
+  const c = v.map((_, i) => {
+    const o = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    o.setAttribute('r', 15);
+    o.style.fill = `var(--${C[i]})`;
+    s.append(o);
+    return o;
+  });
+  const put = () =>
+    c.forEach((o, i) => {
+      const p = w.getPointAtLength(v[i] * L);
+      o.setAttribute('cx', p.x);
+      o.setAttribute('cy', p.y);
+    });
+  const T = Array.from({ length: 121 }, (_, i) => {
+    const p = w.getPointAtLength((i / 120) * L);
+    return [p.x, p.y];
+  });
+  let k = 0;
+  drag(
+    s,
+    p => {
+      let b = v[k],
+        bd = 1e9;
+      T.forEach(([x, y], i) => {
+        const t = i / 120;
+        if (Math.abs(t - v[k]) > 0.12) return;
+        const d = Math.hypot(x - p.x, y - p.y);
+        if (d < bd) {
+          bd = d;
+          b = t;
+        }
+      });
+      const g = 30 / L;
+      v[k] = clamp(b, k ? v[k - 1] + g : 0.02, k < 2 ? v[k + 1] - g : 0.98);
+      put();
+    },
+    null,
+    p => {
+      let m = 1e9;
+      c.forEach((o, i) => {
+        const d = Math.hypot(o.cx.baseVal.value - p.x, o.cy.baseVal.value - p.y);
+        if (d < m) {
+          m = d;
+          k = i;
+        }
+      });
+    },
+  );
+  put();
+}
+</script>

@@ -1,0 +1,38 @@
+<!--
+name: Circular Text
+arabic: نص دائري
+how: watch
+-->
+<style>
+p {
+  width: 150px;
+  height: 150px;
+  position: relative;
+  animation: r 9s linear infinite;
+  font-weight: 700;
+  font-size: 17px;
+  grid-area: 1/1;
+}
+i {
+  position: absolute;
+  left: 65px;
+  top: 0;
+  width: 20px;
+  height: 150px;
+  text-align: center;
+  rotate: calc(var(--n) * 18.95deg);
+}
+b {
+  grid-area: 1/1;
+  color: var(--a);
+}
+svg {
+  fill: currentColor;
+}
+@keyframes r {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>
+<p><i style="--n:0">k</i><i style="--n:1">e</i><i style="--n:2">e</i><i style="--n:3">p</i><i style="--n:4">&nbsp;</i><i style="--n:5">o</i><i style="--n:6">n</i><i style="--n:7">&nbsp;</i><i style="--n:8">f</i><i style="--n:9">i</i><i style="--n:10">d</i><i style="--n:11">g</i><i style="--n:12">e</i><i style="--n:13">t</i><i style="--n:14">i</i><i style="--n:15">n</i><i style="--n:16">g</i><i style="--n:17">&nbsp;</i><i style="--n:18">•</i><i style="--n:19">&nbsp;</i></p><b><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.300L12 17.2 6.4 20.3 7.6 14 3 9.600l6.3-.8Z"/></svg></b>

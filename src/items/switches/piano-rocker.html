@@ -1,0 +1,50 @@
+<!--
+name: Piano Rocker
+arabic: مفتاح هزاز
+how: tap
+-->
+<style>
+button {
+  width: 74px;
+  height: 116px;
+  border-radius: 14px;
+  background: var(--i);
+  padding: 7px;
+  perspective: 300px;
+}
+i {
+  height: 51px;
+  display: grid;
+  place-items: center;
+  background: var(--p);
+  font-weight: 700;
+  font-size: 20px;
+  transition: 0.18s;
+  border-radius: 9px 9px 0 0;
+  transform-origin: 50% 100%;
+  transform: rotateX(24deg);
+  filter: brightness(0.86);
+}
+i + i {
+  border-radius: 0 0 9px 9px;
+  transform-origin: 50% 0;
+  transform: none;
+  filter: none;
+}
+.on i {
+  transform: none;
+  filter: none;
+  color: var(--a);
+}
+.on i + i {
+  transform: rotateX(-24deg);
+  filter: brightness(0.86);
+  color: inherit;
+}
+</style>
+<button role="switch" aria-checked="false" aria-label="Rocker"><i>I</i><i>O</i></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

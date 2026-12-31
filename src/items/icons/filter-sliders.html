@@ -1,0 +1,37 @@
+<!--
+name: Filter Sliders
+arabic: أدوات التصفية
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+circle {
+  fill: var(--a);
+  stroke: var(--g);
+  stroke-width: 3;
+}
+.on .x {
+  transform: translateX(16px);
+}
+.on .y {
+  transform: translateX(-14px);
+}
+.on .z {
+  transform: translateX(12px);
+}
+</style>
+<button aria-pressed="false" aria-label="Filter sliders"><svg viewBox="0 0 48 48" width="124"><path class="a" d="M8 12H40"/><path class="b" d="M8 24H40"/><path class="c" d="M8 36H40"/><circle class="x" cx="16" cy="12" r="5"/><circle class="y" cx="32" cy="24" r="5"/><circle class="z" cx="20" cy="36" r="5"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

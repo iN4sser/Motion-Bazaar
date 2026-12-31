@@ -1,0 +1,39 @@
+<!--
+name: Date Strip
+arabic: شريط التواريخ
+how: tap
+-->
+<style>
+div {
+  display: flex;
+  gap: 7px;
+}
+button {
+  width: 46px;
+  height: 74px;
+  border-radius: 16px;
+  background: var(--p);
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1.5);
+}
+i {
+  font-size: 13px;
+  opacity: 0.7;
+}
+b {
+  font-size: 20px;
+}
+.on {
+  background: var(--a);
+  color: var(--p);
+  height: 92px;
+}
+div {
+  align-items: center;
+}
+</style>
+<div><button><i>Sun</i><b>12</b></button><button><i>Mon</i><b>13</b></button><button><i>Tue</i><b>14</b></button><button><i>Wed</i><b>15</b></button><button><i>Thu</i><b>16</b></button></div>
+<script>
+el => {
+  pick(qa(el, 'button'), null, 2);
+}
+</script>

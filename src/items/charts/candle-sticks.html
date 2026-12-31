@@ -1,0 +1,53 @@
+<!--
+name: Candle Sticks
+arabic: شموع يابانية
+how: hover
+-->
+<style>
+line {
+  stroke: var(--i);
+  stroke-width: 3;
+}
+rect {
+  stroke: none;
+  fill: var(--a);
+}
+.d rect {
+  fill: var(--i);
+}
+g {
+  transition: 0.2s;
+}
+svg:hover g {
+  opacity: 0.35;
+}
+svg:hover g:hover {
+  opacity: 1;
+}
+b {
+  position: absolute;
+  top: 12px;
+  font-size: 15px;
+}
+</style>
+<svg viewBox="0 0 250 150" width="250"></svg><b></b>
+<script>
+el => {
+  let v = 70;
+  const D = Array.from({ length: 14 }, (_, i) => {
+    const o = v,
+      c = clamp(v + Math.sin(i * 2.1) * 17 + 3, 30, 125);
+    v = c;
+    return [o, c, Math.max(o, c) + 9, Math.min(o, c) - 8];
+  });
+  q(el, 'svg').innerHTML = D.map(([o, c, h, l], i) => {
+    const x = 12 + i * 17.3;
+    return `<g class="${c < o ? 'd' : ''}"><rect x="${x - 8}" y="0" width="17" height="150" style="fill:transparent"/><line x1="${x}" x2="${x}" y1="${150 - h}" y2="${150 - l}"/><rect x="${x - 5.5}" y="${150 - Math.max(o, c)}" width="11" height="${Math.max(4, Math.abs(o - c))}" rx="3"/></g>`;
+  }).join('');
+  qa(el, 'g').forEach(
+    (g, i) =>
+      (g.onpointerenter = () =>
+        (q(el, 'b').textContent = `Open ${D[i][0].toFixed(0)}, close ${D[i][1].toFixed(0)}`)),
+  );
+}
+</script>

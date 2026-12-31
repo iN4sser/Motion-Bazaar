@@ -1,0 +1,102 @@
+<!--
+name: Unlock Track
+arabic: مسار الفتح
+how: drag
+-->
+<style>
+.s {
+  width: 236px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--i);
+  color: var(--p);
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: background 0.3s;
+}
+p {
+  padding-left: 44px;
+  opacity: calc(1 - var(--x, 0) * 0.012);
+  background:
+    linear-gradient(90deg, #0000 30%, var(--a) 50%, #0000 70%) 0/250% 100%,
+    var(--p);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #0000;
+  animation: s 2.5s linear infinite;
+}
+@keyframes s {
+  from {
+    background-position:
+      120% 0,
+      0;
+  }
+  to {
+    background-position:
+      -60% 0,
+      0;
+  }
+}
+b {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--a);
+  display: grid;
+  place-items: center;
+  translate: calc(var(--x, 0) * 1px);
+  cursor: grab;
+}
+.ok {
+  background: var(--a);
+}
+.ok p {
+  animation: none;
+  color: var(--p);
+  background: none;
+  opacity: 1;
+  padding: 0 44px 0 0;
+}
+.ok b {
+  background: var(--p);
+  color: var(--a);
+}
+</style>
+<div class="s"><p>Slide to unlock</p><b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b></div>
+<script>
+el => {
+  const s = q(el, '.s'),
+    t = q(el, 'p'),
+    X = spring(v => s.style.setProperty('--x', v), { d: 24 });
+  let a = 0;
+  const done = () => {
+    X.to(176);
+    s.classList.add('ok');
+    t.textContent = 'Welcome';
+    setTimeout(() => {
+      s.classList.remove('ok');
+      t.textContent = 'Slide to unlock';
+      X.to(0);
+    }, 1600);
+  };
+  s.tabIndex = 0;
+  s.setAttribute('role', 'button');
+  s.setAttribute('aria-label', 'Unlock');
+  s.onkeydown = e => e.key === 'Enter' && done();
+  drag(
+    s,
+    p => {
+      a = clamp(p.dx, 0, 176);
+      X.set(a);
+    },
+    () => {
+      a > 150 ? done() : X.to(0);
+      a = 0;
+    },
+  );
+}
+</script>

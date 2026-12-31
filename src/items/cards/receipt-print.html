@@ -1,0 +1,76 @@
+<!--
+name: Receipt Print
+arabic: طباعة الإيصال
+how: tap
+-->
+<style>
+.fidget {
+  align-items: start;
+  padding-top: 16px;
+}
+button {
+  width: 170px;
+}
+i {
+  height: 20px;
+  border-radius: 10px;
+  background: var(--i);
+  position: relative;
+  z-index: 2;
+}
+section {
+  margin: -9px 12px 0;
+  background: var(--p);
+  padding: 20px 14px 18px;
+  font-size: 14px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 7px),
+    92% 100%,
+    83% calc(100% - 7px),
+    75% 100%,
+    67% calc(100% - 7px),
+    58% 100%,
+    50% calc(100% - 7px),
+    42% 100%,
+    33% calc(100% - 7px),
+    25% 100%,
+    17% calc(100% - 7px),
+    8% 100%,
+    0 calc(100% - 7px)
+  );
+}
+p {
+  display: flex;
+  justify-content: space-between;
+  line-height: 26px;
+}
+hr {
+  border: 0;
+  border-top: 3px dashed var(--l);
+  margin: 5px 0;
+}
+button {
+  clip-path: inset(0 0 -20px);
+}
+.go section {
+  animation: p 1.8s steps(12);
+}
+@keyframes p {
+  from {
+    transform: translateY(-100%);
+  }
+}
+</style>
+<button aria-label="Print"><i></i><section><p><b>Coffee</b><b>12</b></p><p><b>Bagel</b><b>9</b></p><hr><p><b>Total</b><b>21</b></p></section></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  b.onclick = () => {
+    b.classList.remove('go');
+    b.offsetWidth;
+    b.classList.add('go');
+  };
+}
+</script>

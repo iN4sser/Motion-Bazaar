@@ -1,0 +1,74 @@
+<!--
+name: Spinner Toy
+arabic: سبينر
+how: drag
+-->
+<style>
+.s {
+  cursor: grab;
+  border-radius: 50%;
+}
+path {
+  stroke: var(--a);
+}
+circle {
+  fill: var(--a);
+  stroke: none;
+}
+.h {
+  fill: var(--g);
+}
+.c {
+  fill: var(--i);
+}
+</style>
+<div class="s"><svg viewBox="-60 -60 120 120" width="164"><g><path d="M0 0V-38M0 0 33 19M0 0-33 19" stroke-width="32"/><circle cy="-38" r="17"/><circle cx="33" cy="19" r="17"/><circle cx="-33" cy="19" r="17"/><circle class="h" cy="-38" r="8"/><circle class="h" cx="33" cy="19" r="8"/><circle class="h" cx="-33" cy="19" r="8"/></g><circle class="c" r="12"/></svg></div>
+<script>
+el => {
+  const s = q(el, '.s'),
+    g = q(el, 'g');
+  let r = 10,
+    w = 0,
+    l;
+  const an = e => {
+    const b = s.getBoundingClientRect();
+    return Math.atan2(e.clientY - b.y - b.height / 2, e.clientX - b.x - b.width / 2) * 57.3;
+  };
+  let held = 0,
+    lt = 0;
+  drag(
+    s,
+    (p, e) => {
+      let d = an(e) - l;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      l = an(e);
+      r += d;
+      const n = performance.now();
+      w = w * 0.5 + (d / Math.max(8, n - lt)) * 500;
+      lt = n;
+    },
+    p => {
+      held = 0;
+      if (!p.dx && !p.dy) w += 1400;
+    },
+    (p, e) => {
+      l = an(e);
+      held = 1;
+      w = 0;
+      lt = performance.now();
+    },
+  );
+  loop(
+    el,
+    dt => {
+      if (!held) {
+        r += w * dt;
+        w *= 0.992;
+      }
+      g.setAttribute('transform', `rotate(${r})`);
+    },
+    1,
+  );
+}
+</script>

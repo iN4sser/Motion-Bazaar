@@ -1,0 +1,38 @@
+<!--
+name: Weight Ripple
+arabic: تموج السماكة
+how: hover
+-->
+<style>
+p {
+  display: flex;
+  font-size: 48px;
+  padding: 30px 10px;
+  font-weight: 200;
+}
+i {
+  font-weight: var(--w, 200);
+  color: color-mix(in srgb, var(--a) var(--k, 0%), var(--i));
+  transition: 0.12s;
+}
+</style>
+<p><i style="--n:0">V</i><i style="--n:1">a</i><i style="--n:2">r</i><i style="--n:3">i</i><i style="--n:4">a</i><i style="--n:5">b</i><i style="--n:6">l</i><i style="--n:7">e</i></p>
+<script>
+el => {
+  const p = q(el, 'p'),
+    l = qa(el, 'i'),
+    f = x =>
+      l.forEach(i => {
+        const d = i.offsetLeft - p.offsetLeft + i.offsetWidth / 2 - x,
+          g = Math.exp((-d * d) / 1600);
+        i.style.setProperty('--w', 200 + 500 * g);
+        i.style.setProperty('--k', g * 100 + '%');
+      });
+  hover(
+    p,
+    e => f(e.x),
+    () => f(-200),
+  );
+  f(60);
+}
+</script>

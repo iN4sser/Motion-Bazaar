@@ -1,0 +1,54 @@
+<!--
+name: Transfer Pairs
+arabic: نقل العناصر
+how: tap
+-->
+<style>
+div {
+  display: flex;
+  gap: 12px;
+}
+span {
+  width: 116px;
+  height: 158px;
+  border-radius: 16px;
+  background: var(--p);
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+button {
+  height: 42px;
+  border-radius: 10px;
+  background: var(--b);
+  color: var(--i);
+  font-weight: 600;
+  width: 100px;
+}
+span + span {
+  background: var(--a);
+}
+</style>
+<div><span></span><span></span></div>
+<script>
+el => {
+  const s = qa(el, 'span');
+  ['Mint', 'Basil', 'Thyme'].forEach((t, i) => {
+    const b = document.createElement('button');
+    b.textContent = t;
+    s[+(i > 1)].append(b);
+    b.onclick = () => {
+      const o = b.getBoundingClientRect(),
+        z = at(b, { clientX: 0, clientY: 0 }).z;
+      s[+(b.parentNode === s[0])].append(b);
+      const n = b.getBoundingClientRect();
+      if (!calm())
+        b.animate(
+          [{ transform: `translate(${(o.x - n.x) / z}px,${(o.y - n.y) / z}px)` }, { transform: 'none' }],
+          { duration: 380, easing: 'cubic-bezier(.4,0,.2,1.2)' },
+        );
+    };
+  });
+}
+</script>

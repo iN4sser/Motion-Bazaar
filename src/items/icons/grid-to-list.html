@@ -1,0 +1,55 @@
+<!--
+name: Grid to List
+arabic: شبكة إلى قائمة
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+rect {
+  stroke: none;
+  fill: var(--i);
+}
+.a,
+.d {
+  fill: var(--a);
+}
+.on rect {
+  height: 6px;
+  rx: 3px;
+}
+.on .a {
+  width: 32px;
+}
+.on .b {
+  x: 8px;
+  y: 17.5px;
+  width: 32px;
+}
+.on .c {
+  y: 26px;
+  width: 32px;
+}
+.on .d {
+  x: 8px;
+  y: 35px;
+  width: 32px;
+}
+.on .a {
+  y: 8px;
+}
+</style>
+<button aria-pressed="false" aria-label="Grid to List"><svg viewBox="0 0 48 48" width="124"><rect class="a" x="8" y="8" width="14" height="14" rx="4"/><rect class="b" x="26" y="8" width="14" height="14" rx="4"/><rect class="c" x="8" y="26" width="14" height="14" rx="4"/><rect class="d" x="26" y="26" width="14" height="14" rx="4"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

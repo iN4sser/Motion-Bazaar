@@ -1,0 +1,32 @@
+<!--
+name: Layered Waves
+arabic: أمواج متراكبة
+how: watch
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    C = ['b', 'a', 'i'].map(n => tint(el, n));
+  loop(el, (dt, t) => {
+    x.clearRect(0, 0, x.w, x.h);
+    C.forEach((c, k) => {
+      x.fillStyle = c;
+      x.beginPath();
+      x.moveTo(0, x.h);
+      for (let i = 0; i <= x.w + 6; i += 6)
+        x.lineTo(
+          i,
+          x.h * (0.42 + k * 0.19) +
+            Math.sin(i / (48 - k * 8) + t * (0.8 + k * 0.4)) * (15 - k * 3) +
+            Math.sin(i / 90 - t) * 6,
+        );
+      x.lineTo(x.w, x.h);
+      x.fill();
+    });
+  });
+}
+</script>

@@ -1,0 +1,40 @@
+<!--
+name: Word Rotator
+arabic: كلمات متبدلة
+how: watch
+-->
+<style>
+p {
+  font-size: 25px;
+  font-weight: 700;
+  display: flex;
+  gap: 9px;
+}
+span {
+  height: 34px;
+  overflow: hidden;
+  color: var(--a);
+}
+i {
+  height: 34px;
+  animation: r 6s infinite cubic-bezier(0.6, 0, 0.2, 1);
+}
+@keyframes r {
+  0%,
+  25% {
+    transform: none;
+  }
+  33%,
+  58% {
+    transform: translateY(-100%);
+  }
+  66%,
+  91% {
+    transform: translateY(-200%);
+  }
+  100% {
+    transform: translateY(-300%);
+  }
+}
+</style>
+<p>Built for <span><i>people</i><i>fingers</i><i>fun</i><i>people</i></span></p>

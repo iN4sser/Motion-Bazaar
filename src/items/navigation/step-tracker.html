@@ -1,0 +1,65 @@
+<!--
+name: Step Tracker
+arabic: متتبع الخطوات
+how: tap
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 26px;
+}
+.r {
+  width: 220px;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+s {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15px;
+  height: 6px;
+  background:
+    linear-gradient(90deg, var(--a) 0 0) 0 / calc(var(--v) * 33.4%) 100% no-repeat,
+    var(--l);
+  transition: background-size 0.5s;
+}
+i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--p);
+  border: 6px solid var(--g);
+  box-shadow: inset 0 0 0 5px var(--l);
+  position: relative;
+  transition: 0.3s 0.3s cubic-bezier(0.4, 0, 0.2, 1.7);
+}
+.u {
+  background: var(--a);
+  box-shadow: none;
+}
+.c {
+  scale: 1.3;
+}
+</style>
+<div class="r"><s></s><i></i><i></i><i></i><i></i></div><button class="btn">Next step</button>
+<script>
+el => {
+  let v = 1;
+  const d = qa(el, 'i'),
+    f = () => {
+      q(el, 's').style.setProperty('--v', v);
+      d.forEach((x, i) => {
+        x.classList.toggle('u', i <= v);
+        x.classList.toggle('c', i === v);
+      });
+      q(el, '.btn').textContent = v === 3 ? 'Start again' : 'Next step';
+    };
+  q(el, '.btn').onclick = () => {
+    v = (v + 1) % 4;
+    f();
+  };
+  f();
+}
+</script>

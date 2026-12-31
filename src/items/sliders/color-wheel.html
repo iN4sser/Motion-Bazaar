@@ -1,0 +1,53 @@
+<!--
+name: Color Wheel
+arabic: عجلة الألوان
+how: drag
+-->
+<style>
+.k {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: conic-gradient(in hsl longer hue, hsl(0 85% 60%), hsl(360 85% 60%));
+  position: relative;
+}
+.k::before,
+i {
+  content: "";
+  position: absolute;
+  inset: 26px;
+  border-radius: 50%;
+  background: var(--g);
+}
+i {
+  inset: 42px;
+  background: hsl(calc(var(--v) * 360) 85% 60%);
+}
+b {
+  position: absolute;
+  left: 67px;
+  top: 0;
+  width: 26px;
+  height: 160px;
+  rotate: calc(var(--v) * 360deg);
+}
+b::before {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  box-shadow: 0 1px 5px #0005;
+}
+</style>
+<div class="k"><b></b><i></i></div>
+<script>
+el => {
+  const k = q(el, '.k');
+  slide(k, v => k.style.setProperty('--v', v), 0.58, {
+    label: 'Hue',
+    get: p => (Math.atan2(p.fx - 0.5, 0.5 - p.fy) / 6.283 + 1) % 1,
+  });
+}
+</script>

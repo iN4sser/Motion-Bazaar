@@ -1,0 +1,89 @@
+<!--
+name: Reorder List
+arabic: قائمة قابلة للترتيب
+how: drag
+-->
+<style>
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 190px;
+  height: 172px;
+  position: relative;
+}
+li {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--p);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-weight: 700;
+  transform: translateY(var(--y));
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1.2),
+    background 0.2s;
+  cursor: grab;
+}
+i {
+  width: 16px;
+  height: 10px;
+  border: solid var(--l);
+  border-width: 3px 0;
+}
+.up {
+  transition: background 0.2s;
+  background: var(--a);
+  color: var(--p);
+  z-index: 2;
+  box-shadow: 0 8px 18px #0003;
+}
+</style>
+<ul><li tabindex="0">Plan<i></i></li><li tabindex="0">Sketch<i></i></li><li tabindex="0">Build<i></i></li><li tabindex="0">Ship<i></i></li></ul>
+<script>
+el => {
+  let o = qa(el, 'li');
+  const put = s => o.forEach((x, i) => x !== s && x.style.setProperty('--y', i * 44 + 'px')),
+    mv = (l, n) => {
+      o = o.filter(x => x !== l);
+      o.splice(n, 0, l);
+    };
+  o.slice().forEach(l => {
+    let y0;
+    drag(
+      l,
+      p => {
+        const y = clamp(y0 + p.dy, -8, 140);
+        l.style.setProperty('--y', y + 'px');
+        const n = clamp(Math.round(y / 44), 0, 3);
+        if (o.indexOf(l) !== n) {
+          mv(l, n);
+          put(l);
+        }
+      },
+      () => {
+        l.classList.remove('up');
+        put();
+      },
+      () => {
+        y0 = o.indexOf(l) * 44;
+        l.classList.add('up');
+      },
+    );
+    l.onkeydown = e => {
+      const d = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+      if (d) {
+        e.preventDefault();
+        mv(l, clamp(o.indexOf(l) + d, 0, 3));
+        put();
+      }
+    };
+  });
+  put();
+}
+</script>

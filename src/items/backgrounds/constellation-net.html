@@ -1,0 +1,58 @@
+<!--
+name: Constellation Net
+arabic: شبكة النجوم
+how: hover
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    a = tint(el, 'a'),
+    ink = tint(el, 'i'),
+    D = Array.from({ length: 34 }, () => ({
+      x: rnd(0, x.w),
+      y: rnd(0, x.h),
+      vx: rnd(-22, 22),
+      vy: rnd(-22, 22),
+    }));
+  let m = null;
+  hover(
+    el,
+    p => (m = p),
+    () => (m = null),
+  );
+  loop(el, dt => {
+    x.clearRect(0, 0, x.w, x.h);
+    const P = m ? [...D, m] : D;
+    for (const d of D) {
+      d.x = (d.x + d.vx * dt + x.w) % x.w;
+      d.y = (d.y + d.vy * dt + x.h) % x.h;
+    }
+    P.forEach((p, i) => {
+      for (let j = 0; j < i; j++) {
+        const o = P[j],
+          l = Math.hypot(p.x - o.x, p.y - o.y);
+        if (l < 66) {
+          x.globalAlpha = 1 - l / 66;
+          x.strokeStyle = p === m ? a : ink;
+          x.lineWidth = p === m ? 3 : 1.6;
+          x.beginPath();
+          x.moveTo(p.x, p.y);
+          x.lineTo(o.x, o.y);
+          x.stroke();
+        }
+      }
+    });
+    x.globalAlpha = 1;
+    x.fillStyle = a;
+    for (const d of D) {
+      x.beginPath();
+      x.arc(d.x, d.y, 4, 0, 7);
+      x.fill();
+    }
+  });
+}
+</script>

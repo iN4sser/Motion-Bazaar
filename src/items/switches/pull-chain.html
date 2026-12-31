@@ -1,0 +1,78 @@
+<!--
+name: Pull Chain
+arabic: سلسلة سحب
+how: drag
+-->
+<style>
+.fidget {
+  transition: background 0.3s;
+  align-content: start;
+}
+.lamp {
+  width: 110px;
+  height: 50px;
+  border-radius: 55px 55px 6px 6px;
+  background: var(--i);
+}
+.fidget.on::before {
+  content: "";
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  width: 300px;
+  height: 200px;
+  translate: -50%;
+  background: linear-gradient(var(--a), transparent);
+  clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%);
+  opacity: 0.7;
+}
+.c {
+  position: relative;
+  width: 44px;
+  height: 110px;
+  margin-left: 50px;
+  cursor: grab;
+}
+i {
+  width: 0;
+  height: calc(60px + var(--y, 0px));
+  margin: auto;
+  border-left: 4px dotted var(--i);
+}
+b {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--b);
+  margin: auto;
+}
+</style>
+<div class="lamp"></div><div class="c"><i></i><b></b></div>
+<script>
+el => {
+  const c = q(el, '.c'),
+    s = spring(v => c.style.setProperty('--y', v + 'px'), { d: 9 });
+  let d = 0;
+  c.tabIndex = 0;
+  c.setAttribute('role', 'button');
+  c.setAttribute('aria-label', 'Pull the chain');
+  const go = () => {
+    el.classList.toggle('on');
+    s.to(0);
+  };
+  drag(
+    c,
+    p => s.set((d = clamp(p.dy, 0, 40))),
+    () => {
+      d > 14 ? go() : s.to(0);
+      d = 0;
+    },
+  );
+  c.onkeydown = e => {
+    if (e.key === 'Enter') {
+      s.set(30);
+      go();
+    }
+  };
+}
+</script>

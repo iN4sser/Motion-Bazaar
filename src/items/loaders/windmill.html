@@ -1,0 +1,33 @@
+<!--
+name: Windmill
+arabic: طاحونة هواء
+how: watch
+-->
+<style>
+.load {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  animation: w 2s infinite cubic-bezier(0.6, 0, 0.3, 1);
+}
+i {
+  position: absolute;
+  left: 50px;
+  top: 50px;
+  width: 46px;
+  height: 46px;
+  border-radius: 0 100% 0 0;
+  transform-origin: 0 0;
+  rotate: calc(var(--n) * 90deg);
+  background: var(--a);
+}
+i:nth-child(even) {
+  background: var(--i);
+}
+@keyframes w {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></div>

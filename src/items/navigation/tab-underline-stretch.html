@@ -1,0 +1,57 @@
+<!--
+name: Tab Underline Stretch
+arabic: خط التبويب
+how: tap
+-->
+<style>
+nav {
+  display: flex;
+  position: relative;
+  border-bottom: 4px solid var(--l);
+}
+button {
+  padding: 12px 15px;
+  font-weight: 700;
+  opacity: 0.6;
+  transition: 0.2s;
+}
+.on {
+  opacity: 1;
+}
+b {
+  position: absolute;
+  bottom: -4px;
+  height: 4px;
+  background: var(--a);
+  border-radius: 2px;
+  left: var(--l1);
+  right: var(--r1);
+  transition:
+    left 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.back b {
+  transition:
+    left 0.22s,
+    right 0.5s;
+}
+.fwd b {
+  transition:
+    left 0.5s,
+    right 0.22s;
+}
+</style>
+<nav><button>New</button><button>Popular</button><button>Sale</button><b></b></nav>
+<script>
+el => {
+  let o = 0;
+  const v = q(el, 'nav');
+  pick(qa(el, 'button'), (n, b) => {
+    v.className = n > o ? 'fwd' : 'back';
+    o = n;
+    const s = q(el, 'b').style;
+    s.left = b.offsetLeft + 'px';
+    s.right = v.clientWidth - b.offsetLeft - b.offsetWidth + 'px';
+  });
+}
+</script>

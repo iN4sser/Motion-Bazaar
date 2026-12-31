@@ -1,0 +1,74 @@
+<!--
+name: Scatter Lasso
+arabic: تحديد النقاط
+how: drag
+-->
+<style>
+canvas {
+  cursor: crosshair;
+}
+b {
+  position: absolute;
+  top: 12px;
+  pointer-events: none;
+}
+</style>
+<canvas></canvas><b>Circle some dots</b>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    a = tint(el, 'a'),
+    ink = tint(el, 'i'),
+    D = Array.from({ length: 42 }, () => {
+      const t = rnd(0, 1);
+      return { x: 30 + t * (x.w - 60), y: x.h - 30 - t * (x.h - 90) + rnd(-26, 26) };
+    });
+  let L = [];
+  const inside = d => {
+    let r = false;
+    for (let i = 0, j = L.length - 1; i < L.length; j = i++)
+      if (
+        L[i].y > d.y !== L[j].y > d.y &&
+        d.x < ((L[j].x - L[i].x) * (d.y - L[i].y)) / (L[j].y - L[i].y) + L[i].x
+      )
+        r = !r;
+    return r;
+  };
+  const draw = () => {
+    x.clearRect(0, 0, x.w, x.h);
+    let n = 0;
+    for (const d of D) {
+      const k = L.length > 2 && inside(d);
+      n += k;
+      x.fillStyle = k ? a : ink;
+      x.beginPath();
+      x.arc(d.x, d.y, k ? 8 : 5, 0, 7);
+      x.fill();
+    }
+    if (L.length) {
+      x.strokeStyle = a;
+      x.lineWidth = 3;
+      x.setLineDash([7, 7]);
+      x.beginPath();
+      L.forEach(p => x.lineTo(p.x, p.y));
+      x.closePath();
+      x.stroke();
+      x.setLineDash([]);
+      q(el, 'b').textContent = `${n} selected`;
+    }
+  };
+  drag(
+    c,
+    p => {
+      L.push(p);
+      draw();
+    },
+    null,
+    p => {
+      L = [p];
+    },
+  );
+  draw();
+}
+</script>

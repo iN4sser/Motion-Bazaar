@@ -1,0 +1,64 @@
+<!--
+name: Record Button
+arabic: زر التسجيل
+how: tap
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 14px;
+}
+button {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 6px solid var(--i);
+  display: grid;
+  place-items: center;
+}
+i {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #e5383b;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1.4);
+}
+.on i {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+.on {
+  animation: p 1.4s infinite;
+}
+@keyframes p {
+  0% {
+    box-shadow: 0 0 0 0 #e5383b99;
+  }
+  100% {
+    box-shadow: 0 0 0 22px #e5383b00;
+  }
+}
+p {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+</style>
+<button aria-pressed="false" aria-label="Record"><i></i></button><p>0:00</p>
+<script>
+el => {
+  let s = 0,
+    id;
+  flip(q(el, 'button'), on => {
+    clearInterval(id);
+    if (on) {
+      s = 0;
+      q(el, 'p').textContent = '0:00';
+      id = setInterval(() => {
+        if (!el.isConnected) return clearInterval(id);
+        q(el, 'p').textContent = `${(++s / 60) | 0}:${String(s % 60).padStart(2, 0)}`;
+      }, 1000);
+    }
+  });
+}
+</script>

@@ -1,0 +1,63 @@
+<!--
+name: Price Toggle
+arabic: مبدل السعر
+how: tap
+-->
+<style>
+.paper {
+  width: 190px;
+  padding: 18px;
+  border-radius: 22px;
+  position: relative;
+}
+p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+p i {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+b {
+  font-size: 18px;
+}
+button {
+  width: 54px;
+  height: 30px;
+  border-radius: 15px;
+  background: var(--l);
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  transition: 0.3s;
+}
+s {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--p);
+  margin: 4px;
+  transition: 0.3s;
+}
+.on {
+  background: var(--a);
+}
+.on s {
+  transform: translateX(24px);
+}
+</style>
+<div class="paper"><b>Plus</b><p><i></i><span>per month</span></p><button role="switch" aria-checked="false" aria-label="Yearly"><s></s></button></div>
+<script>
+el => {
+  const S = spring(v => (q(el, 'i').textContent = Math.round(v)), { d: 20, from: 24 });
+  flip(q(el, 'button'), on => {
+    S.to(on ? 16 : 24);
+    q(el, 'span').textContent = on ? 'billed yearly' : 'per month';
+  });
+}
+</script>

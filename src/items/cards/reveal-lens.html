@@ -1,0 +1,43 @@
+<!--
+name: Reveal Lens
+arabic: عدسة كاشفة
+how: hover
+-->
+<style>
+div {
+  width: 240px;
+  height: 150px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background: var(--p);
+  cursor: none;
+}
+p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 23px;
+  font-weight: 700;
+  padding: 20px;
+}
+.r {
+  background: var(--a);
+  color: var(--p);
+  clip-path: circle(var(--r, 34px) at var(--x, 70%) var(--y, 60%));
+}
+</style>
+<div><p>Move the lens over me</p><p class="r">There is a secret here</p></div>
+<script>
+el => {
+  const d = q(el, 'div'),
+    s = q(el, '.r').style;
+  hover(d, p => {
+    s.setProperty('--x', p.x + 'px');
+    s.setProperty('--y', p.y + 'px');
+    s.setProperty('--r', '46px');
+  });
+}
+</script>

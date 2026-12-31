@@ -1,0 +1,65 @@
+<!--
+name: Bouncing Peg
+arabic: وتد نطاط
+how: tap
+-->
+<style>
+button {
+  width: 120px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--i);
+  position: relative;
+  margin-top: 30px;
+}
+button::before {
+  content: "";
+  position: absolute;
+  inset: -46px 0 -16px;
+}
+i {
+  position: absolute;
+  bottom: 14px;
+  left: 4px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--p);
+  transition:
+    left 0.6s linear,
+    background 0.4s;
+}
+.on i {
+  left: 82px;
+  background: var(--a);
+}
+.go i {
+  animation: h 0.6s cubic-bezier(0.3, 0, 0.7, 1);
+}
+@keyframes h {
+  0%,
+  100% {
+    transform: scale(1.15, 0.8);
+  }
+  15% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-44px);
+  }
+  85% {
+    transform: none;
+  }
+}
+</style>
+<button role="switch" aria-checked="false" aria-label="Switch"><i></i></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  flip(b, () => {
+    b.classList.remove('go');
+    b.offsetWidth;
+    b.classList.add('go');
+  });
+}
+</script>

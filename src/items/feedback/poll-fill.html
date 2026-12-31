@@ -1,0 +1,67 @@
+<!--
+name: Poll Fill
+arabic: نتائج التصويت
+how: tap
+-->
+<style>
+div {
+  width: 230px;
+  display: grid;
+  gap: 8px;
+}
+button {
+  height: 46px;
+  border-radius: 14px;
+  background: var(--p);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  font-weight: 700;
+}
+i {
+  position: absolute;
+  inset: 0;
+  background: var(--b);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+b,
+s {
+  position: relative;
+  text-decoration: none;
+}
+s {
+  opacity: 0;
+  transition: 0.3s 0.3s;
+}
+.v s {
+  opacity: 1;
+}
+.v i {
+  transform: scaleX(var(--v));
+}
+.on i {
+  background: var(--a);
+}
+.on b {
+  color: var(--p);
+}
+</style>
+<div><button style="--v:41%"><i></i><b>Tea</b><s>41%</s></button><button style="--v:47%"><i></i><b>Coffee</b><s>47%</s></button><button style="--v:12%"><i></i><b>Water</b><s>12%</s></button></div>
+<script>
+el => {
+  const d = q(el, 'div'),
+    b = qa(el, 'button');
+  b.forEach(
+    x =>
+      (x.onclick = () => {
+        d.classList.add('v');
+        b.forEach(y => y.classList.toggle('on', y === x));
+      }),
+  );
+}
+</script>

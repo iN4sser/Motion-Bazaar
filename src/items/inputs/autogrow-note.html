@@ -1,0 +1,46 @@
+<!--
+name: Autogrow Note
+arabic: ملاحظة متمددة
+how: type
+-->
+<style>
+.paper {
+  width: 230px;
+  padding: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: end;
+}
+textarea {
+  flex: 1;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  overflow: hidden;
+  min-width: 0;
+}
+i {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(var(--a) calc(var(--v) * 360deg), var(--l) 0);
+}
+</style>
+<div class="paper"><textarea aria-label="Note" rows="1" maxlength="90">Write more and I grow</textarea><i></i></div>
+<script>
+el => {
+  const t = q(el, 'textarea'),
+    f = () => {
+      t.style.height = 0;
+      t.style.height = t.scrollHeight + 'px';
+      q(el, 'i').style.setProperty('--v', t.value.length / 90);
+    };
+  t.oninput = f;
+  f();
+}
+</script>

@@ -1,0 +1,64 @@
+<!--
+name: Notch Stepper
+arabic: متدرج النقرات
+how: drag
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 16px;
+}
+.s {
+  width: 226px;
+  height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 0 17px;
+}
+i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--l);
+  transition: 0.25s;
+}
+i.u {
+  background: var(--a);
+  height: 26px;
+  border-radius: 4px;
+}
+b {
+  position: absolute;
+  left: calc(4px + var(--v) * 184px);
+  top: 7px;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: var(--i);
+  transition: left 0.28s cubic-bezier(0.4, 0, 0.2, 1.7);
+  pointer-events: none;
+}
+p {
+  font-weight: 700;
+}
+</style>
+<div class="s"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><b></b></div><p></p>
+<script>
+el => {
+  const s = q(el, '.s'),
+    d = qa(el, 'i');
+  slide(
+    s,
+    v => {
+      const n = Math.round(v * 6);
+      s.style.setProperty('--v', n / 6);
+      d.forEach((x, i) => x.classList.toggle('u', i < n));
+      q(el, 'p').textContent = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'][n];
+    },
+    0.5,
+    { label: 'Size' },
+  );
+}
+</script>

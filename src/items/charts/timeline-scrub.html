@@ -1,0 +1,81 @@
+<!--
+name: Timeline Scrub
+arabic: خط زمني
+how: drag
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 8px;
+}
+b {
+  font-size: 46px;
+  color: var(--a);
+  line-height: 1;
+}
+p {
+  font-weight: 600;
+  height: 22px;
+}
+.s {
+  width: 220px;
+  height: 40px;
+  position: relative;
+  margin-top: 10px;
+}
+.s::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--i);
+}
+i {
+  position: absolute;
+  left: calc(var(--n) * 25% - 5px);
+  top: 12px;
+  width: 10px;
+  height: 17px;
+  border-radius: 4px;
+  background: var(--i);
+}
+s {
+  position: absolute;
+  left: calc(var(--v) * 220px - 15px);
+  top: 5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--a);
+  border: 6px solid var(--p);
+}
+</style>
+<b></b><p></p><div class="s"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><s></s></div>
+<script>
+el => {
+  const T = [
+      'The first web page',
+      'Phones get cameras',
+      'Touch screens arrive',
+      'Apps everywhere',
+      'Design with AI',
+    ],
+    Y = [1991, 2000, 2007, 2015, 2024],
+    s = q(el, '.s');
+  slide(
+    s,
+    v => {
+      s.style.setProperty('--v', v);
+      const k = v * 4,
+        i = Math.min(3, k | 0);
+      q(el, 'b').textContent = Math.round(Y[i] + (Y[i + 1] - Y[i]) * (k - i));
+      q(el, 'p').textContent = T[Math.round(k)];
+    },
+    0.5,
+    { label: 'Year' },
+  );
+}
+</script>

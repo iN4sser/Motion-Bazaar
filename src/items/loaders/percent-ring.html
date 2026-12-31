@@ -1,0 +1,40 @@
+<!--
+name: Percent Ring
+arabic: حلقة النسبة
+how: watch
+-->
+<style>
+.load {
+  display: grid;
+  place-items: center;
+}
+.load > * {
+  grid-area: 1/1;
+}
+circle {
+  stroke: var(--l);
+  stroke-width: 12;
+}
+.v {
+  stroke: var(--a);
+  stroke-dasharray: 0 100;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+b {
+  font-size: 27px;
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><svg viewBox="0 0 100 100" width="120"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" pathLength="100"/></svg><b>0</b></div>
+<script>
+el => {
+  let v = 0;
+  loop(el, dt => {
+    v += dt * rnd(4, 40);
+    if (v > 112) v = 0;
+    const n = Math.min(100, Math.round(v));
+    q(el, '.v').style.strokeDasharray = `${n} 100`;
+    q(el, 'b').textContent = n;
+  });
+}
+</script>

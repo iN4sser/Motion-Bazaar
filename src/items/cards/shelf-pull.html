@@ -1,0 +1,37 @@
+<!--
+name: Shelf Pull
+arabic: رف الكتب
+how: hover
+-->
+<style>
+div {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  border-bottom: 10px solid var(--i);
+  padding: 0 8px;
+  height: 170px;
+}
+button {
+  width: 33px;
+  height: calc(118px + var(--n) * 7px - (var(--n) - 2) * (var(--n) - 2) * 4px);
+  border-radius: 5px 5px 0 0;
+  background: var(--a);
+  color: var(--p);
+  writing-mode: vertical-rl;
+  font-weight: 700;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1.5);
+  border-block: 7px solid var(--b);
+}
+button:nth-child(3n) {
+  background: var(--i);
+}
+button:nth-child(3n + 2) {
+  background: var(--p);
+  color: var(--i);
+}
+button:is(:hover, :focus-visible) {
+  transform: translateY(-14px) rotate(-5deg);
+}
+</style>
+<div><button style="--n:0">Maps</button><button style="--n:1">Clay</button><button style="--n:2">Salt</button><button style="--n:3">Wind</button><button style="--n:4">Moon</button><button style="--n:5">Rice</button></div>

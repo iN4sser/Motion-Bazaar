@@ -1,0 +1,55 @@
+<!--
+name: Live Ticker
+arabic: مؤشر مباشر
+how: watch
+-->
+<style>
+b {
+  position: absolute;
+  left: 18px;
+  top: 12px;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+</style>
+<canvas></canvas><b></b>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    a = tint(el, 'a'),
+    V = Array.from({ length: 48 }, (_, i) => 50 + Math.sin(i / 5) * 12);
+  let k = 0;
+  loop(el, dt => {
+    k += dt * 7;
+    if (k >= 1) {
+      k = 0;
+      V.shift();
+      V.push(clamp(V.at(-1) + rnd(-9, 9), 15, 90));
+      q(el, 'b').textContent = (V.at(-1) * 3.2).toFixed(2);
+    }
+    x.clearRect(0, 0, x.w, x.h);
+    const g = (x.w - 30) / 46,
+      Y = v => x.h - 22 - (v * (x.h - 85)) / 100;
+    x.beginPath();
+    V.forEach((v, i) => x.lineTo((i - k) * g, Y(v)));
+    const e = [(47 - k) * g, Y(V[47])];
+    x.strokeStyle = a;
+    x.lineWidth = 4.5;
+    x.stroke();
+    x.lineTo(e[0], x.h);
+    x.lineTo(0, x.h);
+    x.globalAlpha = 0.18;
+    x.fillStyle = a;
+    x.fill();
+    x.globalAlpha = 1;
+    x.beginPath();
+    x.arc(e[0], e[1], 7, 0, 7);
+    x.fill();
+    x.globalAlpha = 0.3 * (1 - k);
+    x.beginPath();
+    x.arc(e[0], e[1], 7 + k * 15, 0, 7);
+    x.fill();
+    x.globalAlpha = 1;
+  });
+}
+</script>

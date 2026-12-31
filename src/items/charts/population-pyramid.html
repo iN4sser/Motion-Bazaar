@@ -1,0 +1,38 @@
+<!--
+name: Population Pyramid
+arabic: هرم سكاني
+how: hover
+-->
+<style>
+div {
+  width: 250px;
+  display: grid;
+  gap: 5px;
+}
+p {
+  display: grid;
+  grid-template-columns: 1fr 34px 1fr;
+  align-items: center;
+  text-align: center;
+  font-size: 14px;
+}
+i {
+  height: 20px;
+  border-radius: 6px;
+  background: var(--a);
+  width: calc(var(--v) * 1%);
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.5);
+}
+i:first-child {
+  justify-self: end;
+  background: var(--i);
+}
+p:hover i {
+  height: 25px;
+  border-radius: 9px;
+}
+div:hover p:not(:hover) {
+  opacity: 0.45;
+}
+</style>
+<div><p style="--n:0"><i style="--v:30"></i><b>60</b><i style="--v:24"></i></p><p style="--n:1"><i style="--v:44"></i><b>50</b><i style="--v:40"></i></p><p style="--n:2"><i style="--v:62"></i><b>40</b><i style="--v:60"></i></p><p style="--n:3"><i style="--v:78"></i><b>30</b><i style="--v:78"></i></p><p style="--n:4"><i style="--v:90"></i><b>20</b><i style="--v:92"></i></p><p style="--n:5"><i style="--v:70"></i><b>10</b><i style="--v:74"></i></p></div>

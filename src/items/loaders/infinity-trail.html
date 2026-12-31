@@ -1,0 +1,22 @@
+<!--
+name: Infinity Trail
+arabic: مسار اللانهاية
+how: watch
+-->
+<style>
+path {
+  stroke: var(--l);
+  stroke-width: 9;
+}
+.v {
+  stroke: var(--a);
+  stroke-dasharray: 28 72;
+  animation: i 1.8s linear infinite;
+}
+@keyframes i {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><svg viewBox="0 0 120 60" width="170"><path d="M60 30C75 8 108 8 108 30S75 52 60 30 12 8 12 30s33 22 48 0Z"/><path class="v" pathLength="100" d="M60 30C75 8 108 8 108 30S75 52 60 30 12 8 12 30s33 22 48 0Z"/></svg></div>

@@ -1,0 +1,32 @@
+<!--
+name: Count Up
+arabic: عداد تصاعدي
+how: tap
+-->
+<style>
+b {
+  font-size: 52px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--a);
+  line-height: 1.1;
+}
+</style>
+<button><b>0</b><i>tap to recount</i></button>
+<script>
+el => {
+  const b = q(el, 'b');
+  const go = () => {
+    const t0 = performance.now(),
+      f = n => {
+        const k = calm() ? 1 : clamp((n - t0) / 1500),
+          e = 1 - (1 - k) ** 4;
+        b.textContent = Math.round(48250 * e).toLocaleString('en');
+        if (k < 1) requestAnimationFrame(f);
+      };
+    f(t0);
+  };
+  q(el, 'button').onclick = go;
+  go();
+}
+</script>

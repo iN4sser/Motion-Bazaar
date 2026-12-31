@@ -1,0 +1,33 @@
+<!--
+name: Play to Pause
+arabic: تشغيل وإيقاف
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+path {
+  fill: var(--a);
+  stroke: var(--a);
+}
+.on .l {
+  d: path("M12 10 20 10V38L12 38Z");
+}
+.on .r {
+  d: path("M29 10 37 10 37 38 29 38Z");
+}
+</style>
+<button aria-pressed="false" aria-label="Play to Pause"><svg viewBox="0 0 48 48" width="124"><path class="l" d="M12 8 24 16V32L12 40Z"/><path class="r" d="M24 16 36 24 36 24 24 32Z"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

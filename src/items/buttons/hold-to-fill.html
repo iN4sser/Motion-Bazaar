@@ -1,0 +1,64 @@
+<!--
+name: Hold to Fill
+arabic: اضغط مطولاً
+how: hold
+-->
+<style>
+.btn {
+  position: relative;
+  overflow: hidden;
+  background: var(--p);
+  color: var(--i);
+  height: 56px;
+}
+i {
+  position: absolute;
+  inset: 0;
+  background: var(--a);
+  transform: scaleX(var(--v, 0));
+  transform-origin: 0 0;
+}
+b {
+  position: relative;
+}
+.done {
+  color: var(--p);
+}
+</style>
+<button class="btn"><i></i><b>Hold to delete</b></button>
+<script>
+el => {
+  const b = q(el, '.btn'),
+    t = q(el, 'b');
+  let v = 0,
+    on = 0,
+    id;
+  const set = () => q(el, 'i').style.setProperty('--v', v);
+  const run = () => {
+    v = clamp(v + (on ? 0.018 : -0.05));
+    set();
+    if (v === 1) {
+      b.classList.add('done');
+      t.textContent = 'Deleted';
+      return;
+    }
+    if (on || v > 0) id = requestAnimationFrame(run);
+  };
+  const go = n => {
+    if (n && v === 1) {
+      v = 0;
+      b.classList.remove('done');
+      t.textContent = 'Hold to delete';
+    }
+    on = n;
+    cancelAnimationFrame(id);
+    if (v < 1) run();
+  };
+  b.onpointerdown = () => go(1);
+  b.onpointerup = b.onpointerleave = () => go(0);
+  b.onkeydown = e => {
+    if (e.key === ' ' && !e.repeat) go(1);
+  };
+  b.onkeyup = () => go(0);
+}
+</script>

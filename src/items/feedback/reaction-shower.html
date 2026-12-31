@@ -1,0 +1,70 @@
+<!--
+name: Reaction Shower
+arabic: وابل التفاعلات
+how: tap
+-->
+<style>
+.fidget {
+  align-content: end;
+  padding-bottom: 20px;
+}
+div {
+  display: flex;
+  gap: 8px;
+  background: var(--p);
+  border-radius: 30px;
+  padding: 7px;
+  position: relative;
+  z-index: 2;
+}
+button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--a);
+  transition: 0.15s;
+}
+button svg {
+  fill: currentColor;
+}
+button:active {
+  scale: 0.8;
+}
+button:hover {
+  background: var(--l);
+}
+s {
+  position: absolute;
+  bottom: 60px;
+  color: var(--a);
+}
+s svg {
+  fill: currentColor;
+}
+</style>
+<div><button aria-label="heart"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.200C20 15 12 20 12 20Z"/></svg></button><button aria-label="star"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.300L12 17.2 6.4 20.3 7.6 14 3 9.600l6.3-.8Z"/></svg></button><button aria-label="bolt"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6Z"/></svg></button></div>
+<script>
+el => {
+  qa(el, 'button').forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        for (let k = 0; k < 5; k++) {
+          const s = document.createElement('s');
+          s.append(q(b, 'svg').cloneNode(true));
+          s.style.left = `calc(50% + ${(i - 1) * 58 - 14 + rnd(-10, 10)}px)`;
+          el.append(s);
+          s.animate(
+            [
+              { transform: 'scale(.4)', opacity: 1 },
+              { transform: `translate(${rnd(-26, 26)}px,-70px) rotate(${rnd(-30, 30)}deg)`, opacity: 1 },
+              { transform: `translate(${rnd(-50, 50)}px,-150px) scale(.7)`, opacity: 0 },
+            ],
+            { duration: rnd(900, 1600), delay: k * 80, easing: 'ease-out', fill: 'backwards' },
+          ).onfinish = () => s.remove();
+        }
+      }),
+  );
+}
+</script>

@@ -1,0 +1,28 @@
+<!--
+name: Shadow Stack
+arabic: ظلال متراكمة
+how: hover
+-->
+<style>
+p {
+  font-size: 88px;
+  font-weight: 700;
+  color: var(--p);
+  line-height: 1;
+  padding: 10px 20px;
+  -webkit-text-stroke: 2px var(--i);
+}
+</style>
+<p>POP</p>
+<script>
+el => {
+  const p = q(el, 'p'),
+    f = (x, y) =>
+      (p.style.textShadow = Array.from(
+        { length: 12 },
+        (_, i) => `${(x * (i + 1)) / 12}px ${(y * (i + 1)) / 12}px 0 var(--${i > 9 ? 'i' : 'a'})`,
+      ).join());
+  hover(el, e => f((0.5 - e.fx) * 40, (0.5 - e.fy) * 40));
+  f(12, 12);
+}
+</script>

@@ -1,0 +1,63 @@
+<!--
+name: Temperature Stick
+arabic: ميزان الحرارة
+how: drag
+-->
+<style>
+.fidget {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+}
+.s {
+  flex: none;
+  width: 34px;
+  height: 160px;
+  position: relative;
+  border-radius: 17px;
+  background: var(--p);
+  margin-bottom: 0;
+}
+.s::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  bottom: -6px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 8px solid var(--p);
+}
+i {
+  position: absolute;
+  left: 10px;
+  bottom: 20px;
+  width: 14px;
+  border-radius: 7px;
+  height: calc(14px + var(--v) * 114px);
+  background: var(--c);
+}
+p {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--c);
+  width: 90px;
+}
+</style>
+<div class="s"><i></i></div><p></p>
+<script>
+el => {
+  slide(
+    q(el, '.s'),
+    v => {
+      el.style.setProperty('--v', v);
+      el.style.setProperty('--c', `hsl(${215 - v * 215} 80% 52%)`);
+      q(el, 'p').textContent = Math.round(v * 50 - 5) + '°';
+    },
+    0.65,
+    { axis: 'y', label: 'Temperature' },
+  );
+}
+</script>

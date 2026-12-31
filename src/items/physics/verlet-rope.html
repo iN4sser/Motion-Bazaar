@@ -1,0 +1,79 @@
+<!--
+name: Verlet Rope
+arabic: حبل متأرجح
+how: drag
+-->
+<style>
+canvas {
+  cursor: grab;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    n = 15,
+    P = Array.from({ length: n }, (_, i) => ({
+      x: x.w / 2 + i * 6,
+      y: 12 + i * 8,
+      px: x.w / 2 + i * 6 - 2,
+      py: 12 + i * 8,
+    })),
+    a = tint(el, 'a'),
+    ink = tint(el, 'i');
+  let m = null;
+  drag(
+    c,
+    p => (m = p),
+    () => (m = null),
+    p => (m = p),
+  );
+  loop(
+    el,
+    dt => {
+      P.forEach((p, i) => {
+        if (!i) return;
+        const vx = (p.x - p.px) * 0.995,
+          vy = (p.y - p.py) * 0.995;
+        p.px = p.x;
+        p.py = p.y;
+        p.x += vx;
+        p.y += vy + 900 * dt * dt;
+      });
+      for (let k = 0; k < 14; k++) {
+        P[0].x = x.w / 2;
+        P[0].y = 12;
+        if (m) {
+          P[n - 1].x = m.x;
+          P[n - 1].y = m.y;
+        }
+        for (let i = 1; i < n; i++) {
+          const A = P[i - 1],
+            B = P[i],
+            dx = B.x - A.x,
+            dy = B.y - A.y,
+            d = Math.hypot(dx, dy) || 1,
+            f = (d - 9) / d / 2;
+          A.x += dx * f;
+          A.y += dy * f;
+          B.x -= dx * f;
+          B.y -= dy * f;
+        }
+      }
+      x.clearRect(0, 0, x.w, x.h);
+      x.beginPath();
+      P.forEach((p, i) => (i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)));
+      x.lineWidth = 6;
+      x.strokeStyle = ink;
+      x.stroke();
+      const e = P[n - 1];
+      x.fillStyle = a;
+      x.beginPath();
+      x.arc(e.x, e.y, 20, 0, 7);
+      x.fill();
+    },
+    1,
+  );
+}
+</script>

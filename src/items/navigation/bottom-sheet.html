@@ -1,0 +1,67 @@
+<!--
+name: Bottom Sheet
+arabic: ورقة سفلية
+how: drag
+-->
+<style>
+.w {
+  width: 180px;
+  height: 196px;
+  border-radius: 24px;
+  border: 6px solid var(--i);
+  overflow: hidden;
+  position: relative;
+  background:
+    repeating-linear-gradient(35deg, var(--l) 0 4px, transparent 0 34px),
+    repeating-linear-gradient(120deg, var(--l) 0 4px, transparent 0 46px), var(--b);
+}
+p {
+  padding: 12px;
+  font-weight: 700;
+}
+section {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 200px;
+  background: var(--p);
+  border-radius: 18px 18px 0 0;
+  padding: 10px 14px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  transform: translateY(var(--y));
+  cursor: grab;
+}
+i {
+  width: 44px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--l);
+  margin: auto;
+}
+span {
+  height: 26px;
+  border-radius: 8px;
+  background: var(--l);
+}
+</style>
+<div class="w"><p>Map</p><section><i></i><b>Nearby places</b><span></span><span></span></section></div>
+<script>
+el => {
+  const s = q(el, 'section'),
+    Y = spring(v => s.style.setProperty('--y', v + 'px'), { from: 128, d: 22 });
+  let y0;
+  s.tabIndex = 0;
+  s.setAttribute('role', 'button');
+  s.setAttribute('aria-label', 'Sheet');
+  s.onkeydown = e => e.key === 'Enter' && Y.to(Y.v > 90 ? 44 : 128);
+  drag(
+    s,
+    p => Y.set(clamp(y0 + p.dy, 34, 150)),
+    p => Y.to(Math.abs(p.dy || 0) < 4 ? (y0 > 90 ? 44 : 128) : Y.v > 86 + (p.dy < 0 ? 24 : -24) ? 128 : 44),
+    () => (y0 = Y.v),
+  );
+}
+</script>

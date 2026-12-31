@@ -1,0 +1,71 @@
+<!--
+name: Order Tracker
+arabic: تتبع الطلب
+how: watch
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 10px;
+}
+div {
+  width: 230px;
+  height: 60px;
+  position: relative;
+  border-bottom: 7px solid var(--l);
+}
+i {
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  height: 7px;
+  background: var(--a);
+  animation: w 5s infinite cubic-bezier(0.5, 0, 0.4, 1);
+}
+b {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  animation: d 5s infinite cubic-bezier(0.5, 0, 0.4, 1);
+}
+svg {
+  stroke: none;
+  fill: var(--a);
+  animation: b 0.25s infinite alternate;
+}
+circle {
+  fill: var(--i);
+  stroke: var(--g);
+  stroke-width: 3;
+}
+p {
+  width: 230px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+@keyframes w {
+  0% {
+    width: 0;
+  }
+  80%,
+  100% {
+    width: 100%;
+  }
+}
+@keyframes d {
+  0% {
+    transform: none;
+  }
+  80%,
+  100% {
+    transform: translateX(172px);
+  }
+}
+@keyframes b {
+  to {
+    transform: translateY(-1.5px);
+  }
+}
+</style>
+<div><i></i><b><svg viewBox="0 0 60 40" width="58"><path d="M2 6h34v24H2ZM36 14h12l9 9v7H36Z"/><circle cx="15" cy="32" r="6"/><circle cx="46" cy="32" r="6"/></svg></b></div><p><span>Shop</span><span>Home</span></p>

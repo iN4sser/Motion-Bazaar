@@ -1,0 +1,58 @@
+<!--
+name: Coverflow
+arabic: عرض الأغلفة
+how: tap
+-->
+<style>
+div {
+  pointer-events: none;
+  perspective: 500px;
+  position: relative;
+  width: 250px;
+  height: 130px;
+  transform-style: preserve-3d;
+}
+button {
+  pointer-events: auto;
+  position: absolute;
+  left: 70px;
+  top: 10px;
+  width: 110px;
+  height: 110px;
+  border-radius: 14px;
+  transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1.1);
+  transform: translateX(calc(var(--d) * 46px + var(--s) * 24px)) translateZ(calc(var(--m) * -70px))
+    rotateY(calc(var(--s) * -52deg));
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      var(--p) 0 12px,
+      transparent 13px 30px,
+      var(--p) 31px 34px,
+      transparent 35px
+    ),
+    var(--a);
+}
+button:nth-child(even) {
+  background: linear-gradient(135deg, var(--p) 0 33%, transparent 0 66%, var(--p) 0), var(--i);
+}
+button:nth-child(3) {
+  background: radial-gradient(circle at 0 100%, var(--i) 0 60px, transparent 61px), var(--b);
+}
+</style>
+<div><button aria-label="Cover"></button><button aria-label="Cover"></button><button aria-label="Cover"></button><button aria-label="Cover"></button><button aria-label="Cover"></button></div>
+<script>
+el => {
+  const b = qa(el, 'button'),
+    go = k =>
+      b.forEach((x, i) => {
+        const d = i - k;
+        x.style.setProperty('--d', d);
+        x.style.setProperty('--s', Math.sign(d));
+        x.style.setProperty('--m', Math.abs(d));
+        x.style.zIndex = 9 - Math.abs(d);
+      });
+  b.forEach((x, i) => (x.onclick = () => go(i)));
+  go(2);
+}
+</script>

@@ -1,0 +1,51 @@
+<!--
+name: Guitar String
+arabic: وتر الجيتار
+how: hover
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    S = [0, 1, 2, 3].map(i => ({ y: (x.h * (i + 1)) / 5, a: 0, t: 0 })),
+    C = ['a', 'i', 'b', 'a'].map(n => tint(el, n));
+  let ly = null,
+    px = 0;
+  hover(
+    c,
+    p => {
+      if (ly !== null)
+        S.forEach(s => {
+          if ((ly - s.y) * (p.y - s.y) <= 0 && ly !== p.y) {
+            s.a = 20;
+            s.t = 0;
+            s.x = p.x;
+          }
+        });
+      ly = p.y;
+    },
+    () => (ly = null),
+  );
+  loop(
+    el,
+    dt => {
+      x.clearRect(0, 0, x.w, x.h);
+      S.forEach((s, i) => {
+        s.t += dt;
+        s.a *= 0.965;
+        x.beginPath();
+        x.moveTo(20, s.y);
+        x.quadraticCurveTo(s.x || x.w / 2, s.y + Math.sin(s.t * (34 + i * 9)) * s.a * 2, x.w - 20, s.y);
+        x.strokeStyle = C[i];
+        x.lineWidth = 7 - i * 1.3;
+        x.stroke();
+      });
+    },
+    1,
+  );
+}
+</script>

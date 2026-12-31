@@ -1,0 +1,63 @@
+<!--
+name: Snow Globe
+arabic: كرة الثلج
+how: tap
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    F = Array.from({ length: 80 }, () => ({
+      x: rnd(0, x.w),
+      y: rnd(0, x.h),
+      r: rnd(1.6, 4.4),
+      vx: 0,
+      vy: 0,
+    }));
+  c.onpointerdown = () =>
+    F.forEach(f => {
+      f.vx = rnd(-320, 320);
+      f.vy = rnd(-420, -60);
+    });
+  loop(
+    el,
+    (dt, t) => {
+      x.fillStyle = '#2b4a7d';
+      x.fillRect(0, 0, x.w, x.h);
+      x.fillStyle = '#20406e';
+      for (const [a, h] of [
+        [0.2, 90],
+        [0.5, 130],
+        [0.82, 100],
+      ]) {
+        x.beginPath();
+        x.moveTo(x.w * a - 40, x.h);
+        x.lineTo(x.w * a, x.h - h);
+        x.lineTo(x.w * a + 40, x.h);
+        x.fill();
+      }
+      x.fillStyle = '#fff';
+      x.fillRect(0, x.h - 14, x.w, 14);
+      for (const f of F) {
+        f.vx *= 0.97;
+        f.vy += (f.r * 13 - f.vy) * 0.03;
+        f.x = (f.x + (f.vx + Math.sin(t + f.r * 9) * 12) * dt + x.w) % x.w;
+        f.y += f.vy * dt;
+        if (f.y > x.h - 10) {
+          f.y = -6;
+          f.x = rnd(0, x.w);
+        }
+        if (f.y < -40) f.y = -40;
+        x.beginPath();
+        x.arc(f.x, f.y, f.r, 0, 7);
+        x.fill();
+      }
+    },
+    1,
+  );
+}
+</script>

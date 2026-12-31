@@ -1,0 +1,43 @@
+<!--
+name: Bookmark Drop
+arabic: إشارة مرجعية
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+.f {
+  fill: var(--a);
+  stroke: none;
+  transform-origin: 24px 6px;
+  transform: scaleY(0);
+}
+.on .f {
+  transform: none;
+}
+.on path + path {
+  stroke: var(--a);
+}
+.on svg {
+  animation: d 0.4s;
+}
+@keyframes d {
+  50% {
+    transform: translateY(7px);
+  }
+}
+</style>
+<button aria-pressed="false" aria-label="Bookmark Drop"><svg viewBox="0 0 48 48" width="124"><path class="f" d="M13 6h22v36L24 33 13 42Z"/><path d="M13 6h22v36L24 33 13 42Z"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

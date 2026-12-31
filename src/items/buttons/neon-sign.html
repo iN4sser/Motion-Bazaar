@@ -1,0 +1,49 @@
+<!--
+name: Neon Sign
+arabic: لافتة نيون
+how: tap
+-->
+<style>
+button {
+  font-size: 42px;
+  font-weight: 300;
+  padding: 10px 26px;
+  border-radius: 20px;
+  border: 4px solid currentColor;
+  color: var(--l);
+  transition: 0.1s;
+}
+.fidget {
+  background: #191428;
+  --l: #4a4166;
+}
+.on {
+  color: var(--a);
+  text-shadow:
+    0 0 18px var(--a),
+    0 0 3px #fff8;
+  box-shadow:
+    0 0 22px var(--a),
+    inset 0 0 22px color-mix(in srgb, var(--a) 60%, transparent);
+  animation: f 0.7s steps(1);
+}
+@keyframes f {
+  0%,
+  20%,
+  45% {
+    opacity: 0.2;
+  }
+  10%,
+  30%,
+  60% {
+    opacity: 1;
+  }
+}
+</style>
+<button aria-pressed="false" class="">Open</button>
+<script>
+el => {
+  flip(q(el, 'button'));
+  q(el, 'button').click();
+}
+</script>

@@ -1,0 +1,47 @@
+<!--
+name: Number Scrubber
+arabic: رقم قابل للسحب
+how: drag
+-->
+<style>
+.s {
+  padding: 12px 26px;
+  cursor: ew-resize;
+  border-radius: 18px;
+}
+p {
+  font-size: 68px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transform: skewX(var(--k, 0deg));
+  transition: transform 0.15s;
+}
+i {
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--a) calc(var(--v) * 100%), var(--l) 0);
+  margin-top: 12px;
+}
+</style>
+<div class="s"><p></p><i></i></div>
+<script>
+el => {
+  const s = q(el, '.s');
+  let id;
+  slide(
+    s,
+    v => {
+      s.style.setProperty('--v', v);
+      q(el, 'p').textContent = String(Math.round(v * 100)).padStart(3, 0);
+    },
+    0.42,
+  );
+  s.addEventListener('pointermove', e => {
+    if (!e.buttons) return;
+    q(el, 'p').style.setProperty('--k', clamp(-e.movementX * 3, -24, 24) + 'deg');
+    clearTimeout(id);
+    id = setTimeout(() => q(el, 'p').style.setProperty('--k', '0deg'), 60);
+  });
+}
+</script>

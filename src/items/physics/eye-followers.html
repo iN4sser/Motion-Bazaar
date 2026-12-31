@@ -1,0 +1,42 @@
+<!--
+name: Eye Followers
+arabic: عيون تتبعك
+how: hover
+-->
+<style>
+div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+b {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--p);
+  display: grid;
+  place-items: center;
+}
+i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 68% 30%, var(--p) 0 4px, transparent 5px), var(--i);
+  translate: var(--x, 0) var(--y, 0);
+  transition: translate 0.08s;
+}
+</style>
+<div><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b></div>
+<script>
+el => {
+  const e = qa(el, 'b');
+  el.addEventListener('pointermove', p =>
+    e.forEach(b => {
+      const r = b.getBoundingClientRect(),
+        a = Math.atan2(p.clientY - r.y - r.height / 2, p.clientX - r.x - r.width / 2);
+      b.firstChild.style.setProperty('--x', Math.cos(a) * 13 + 'px');
+      b.firstChild.style.setProperty('--y', Math.sin(a) * 13 + 'px');
+    }),
+  );
+}
+</script>

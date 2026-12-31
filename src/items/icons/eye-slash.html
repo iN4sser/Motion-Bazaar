@@ -1,0 +1,43 @@
+<!--
+name: Eye Slash
+arabic: إخفاء العين
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+circle {
+  fill: var(--a);
+  stroke: none;
+}
+.s,
+.g {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+}
+.s {
+  stroke: var(--a);
+}
+.g {
+  stroke: var(--g);
+  stroke-width: 12;
+}
+.on .s,
+.on .g {
+  stroke-dashoffset: 0;
+}
+</style>
+<button aria-pressed="false" aria-label="Eye Slash"><svg viewBox="0 0 48 48" width="124"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24Z"/><circle cx="24" cy="24" r="6"/><path class="g" d="M9 6 39 42" pathLength="1"/><path class="s" d="M9 6 39 42" pathLength="1"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

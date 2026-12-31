@@ -1,0 +1,52 @@
+<!--
+name: Trampoline
+arabic: ترامبولين
+how: tap
+-->
+<style>
+svg {
+  cursor: pointer;
+}
+.m {
+  stroke: var(--i);
+}
+circle {
+  fill: var(--a);
+  stroke: none;
+}
+</style>
+<svg viewBox="0 0 240 170" width="240"><path class="l" d="M30 160V120M210 160V120" stroke-width="7"/><path class="m" stroke-width="8"/><circle r="20"/></svg>
+<script>
+el => {
+  const m = q(el, '.m'),
+    c = q(el, 'circle');
+  let y = 40,
+    v = 0;
+  q(el, 'svg').onpointerdown = () => (v -= 260);
+  loop(
+    el,
+    dt => {
+      v += 900 * dt;
+      const f = y + 20 - 120;
+      if (f > 0) {
+        v -= f * 130 * dt * 5;
+      }
+      y += v * dt;
+      v *= f > 0 ? 0.996 : 1;
+      if (y < 22) {
+        y = 22;
+        v = Math.abs(v) * 0.5;
+      }
+      const s = Math.max(0, y + 20 - 120);
+      m.setAttribute('d', `M30 120Q120 ${120 + s * 2} 210 120`);
+      c.setAttribute('cx', 120);
+      c.setAttribute('cy', y);
+      c.setAttribute(
+        'transform',
+        `translate(120 ${y}) scale(${1 + s * 0.006} ${1 - s * 0.008}) translate(-120 ${-y})`,
+      );
+    },
+    1,
+  );
+}
+</script>

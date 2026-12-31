@@ -1,0 +1,36 @@
+<!--
+name: Square Bloom
+arabic: تفتح المربعات
+how: watch
+-->
+<style>
+.load {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  animation: r 3s infinite cubic-bezier(0.6, 0, 0.2, 1);
+}
+i {
+  position: absolute;
+  inset: 20px;
+  border-radius: 9px;
+  background: var(--a);
+  --a1: calc(var(--n) * 90deg + 45deg);
+  animation: o 1.5s infinite alternate cubic-bezier(0.6, 0, 0.2, 1);
+  opacity: 0.85;
+}
+i:nth-child(even) {
+  background: var(--b);
+}
+@keyframes o {
+  to {
+    transform: rotate(var(--a1)) translate(34px) rotate(calc(-1 * var(--a1)));
+  }
+}
+@keyframes r {
+  to {
+    transform: rotate(180deg);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></div>

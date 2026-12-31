@@ -1,0 +1,38 @@
+<!--
+name: Scramble Decode
+arabic: فك التشفير
+how: hover
+-->
+<style>
+button {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  padding: 12px;
+}
+</style>
+<button>Top secret</button>
+<script>
+el => {
+  const b = q(el, 'button'),
+    W = b.textContent,
+    C = '#%&@$?!<>/=+*';
+  let id;
+  const go = () => {
+    let f = 0;
+    clearInterval(id);
+    if (calm()) return;
+    id = setInterval(() => {
+      f += 0.5;
+      b.textContent = [...W]
+        .map((c, i) => (c === ' ' || i < f - 4 ? c : C[(Math.random() * C.length) | 0]))
+        .join('');
+      if (f > W.length + 4) {
+        b.textContent = W;
+        clearInterval(id);
+      }
+    }, 40);
+  };
+  b.onpointerenter = b.onclick = b.onfocus = go;
+}
+</script>

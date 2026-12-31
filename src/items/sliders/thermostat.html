@@ -1,0 +1,57 @@
+<!--
+name: Thermostat
+arabic: منظم الحرارة
+how: drag
+-->
+<style>
+.k {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--i);
+  color: var(--p);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.r {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -140deg, #0000 0 1.5deg, #000 1.5deg 3deg, #0000 3deg 5deg);
+  -webkit-mask:
+    repeating-conic-gradient(#000 0 2deg, transparent 2deg 6deg), radial-gradient(transparent 58px, #000 59px);
+  -webkit-mask-composite: source-in;
+  mask:
+    repeating-conic-gradient(#000 0 2deg, transparent 2deg 6deg) intersect,
+    radial-gradient(transparent 58px, #000 59px);
+  background: conic-gradient(
+    from -140deg,
+    var(--a) calc(var(--v) * 280deg),
+    color-mix(in srgb, var(--p) 30%, transparent) 0 280deg,
+    transparent 0
+  );
+}
+p {
+  font-size: 42px;
+  font-weight: 300;
+}
+</style>
+<div class="k"><div class="r"></div><p></p></div>
+<script>
+el => {
+  const k = q(el, '.k');
+  slide(
+    k,
+    v => {
+      k.style.setProperty('--v', v);
+      q(el, 'p').textContent = Math.round(16 + v * 14) + '°';
+    },
+    0.5,
+    {
+      label: 'Temperature',
+      get: p => (clamp(Math.atan2(p.fx - 0.5, 0.5 - p.fy) * 57.3, -140, 140) + 140) / 280,
+    },
+  );
+}
+</script>

@@ -1,0 +1,41 @@
+<!--
+name: Follow Light
+arabic: ضوء يتبعك
+how: hover
+-->
+<style>
+.btn {
+  position: relative;
+  overflow: hidden;
+  height: 58px;
+  padding: 0 32px;
+  isolation: isolate;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 150px;
+  height: 150px;
+  margin: -75px;
+  border-radius: 50%;
+  background: radial-gradient(var(--a), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn:hover::before {
+  opacity: 1;
+}
+</style>
+<button class="btn">Move over me</button>
+<script>
+el => {
+  const b = q(el, '.btn');
+  hover(b, p => {
+    b.style.setProperty('--x', p.x + 'px');
+    b.style.setProperty('--y', p.y + 'px');
+  });
+}
+</script>

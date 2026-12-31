@@ -1,0 +1,79 @@
+<!--
+name: Slide Puzzle
+arabic: أحجية الانزلاق
+how: tap
+-->
+<style>
+div {
+  width: 168px;
+  height: 168px;
+  position: relative;
+  background: var(--i);
+  border-radius: 20px;
+  padding: 6px;
+  box-sizing: content-box;
+}
+button {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  background: var(--p);
+  font-size: 23px;
+  font-weight: 700;
+  transform: translate(calc(var(--x) * 56px), calc(var(--y) * 56px));
+  transition:
+    transform 0.22s cubic-bezier(0.4, 0, 0.2, 1.2),
+    background 0.3s;
+}
+.ok {
+  background: var(--a);
+  color: var(--p);
+}
+</style>
+<div></div>
+<script>
+el => {
+  const d = q(el, 'div');
+  let g = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+  const near = (a, b) => Math.abs((a % 3) - (b % 3)) + Math.abs(((a / 3) | 0) - ((b / 3) | 0)) === 1,
+    swap = i => {
+      const e = g.indexOf(0);
+      if (near(i, e)) {
+        g[e] = g[i];
+        g[i] = 0;
+      }
+    };
+  const mix = () => {
+    for (let k = 0; k < 160; k++) swap(rnd(0, 9) | 0);
+  };
+  const B = [1, 2, 3, 4, 5, 6, 7, 8].map(n => {
+    const b = document.createElement('button');
+    b.textContent = n;
+    b.onclick = () => {
+      swap(g.indexOf(n));
+      draw();
+      if (g.join('') === '123456780') {
+        burst(el, el.clientWidth / 2, el.clientHeight / 2, { n: 30, far: 130 });
+        setTimeout(() => {
+          mix();
+          draw();
+        }, 1400);
+      }
+    };
+    d.append(b);
+    return b;
+  });
+  const draw = () =>
+    B.forEach((b, i) => {
+      const k = g.indexOf(i + 1);
+      b.style.setProperty('--x', k % 3);
+      b.style.setProperty('--y', (k / 3) | 0);
+      b.classList.toggle('ok', k === i);
+    });
+  mix();
+  draw();
+}
+</script>

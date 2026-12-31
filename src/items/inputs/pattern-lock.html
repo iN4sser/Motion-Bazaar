@@ -1,0 +1,71 @@
+<!--
+name: Pattern Lock
+arabic: قفل النمط
+how: drag
+-->
+<style>
+div {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  cursor: pointer;
+}
+svg {
+  position: absolute;
+  inset: 0;
+}
+polyline {
+  stroke: var(--a);
+  stroke-width: 8;
+}
+i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--i);
+  transition: 0.2s;
+  pointer-events: none;
+}
+.u {
+  background: var(--a);
+  scale: 1.5;
+}
+</style>
+<div><svg viewBox="0 0 160 160"><polyline/></svg><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i></div>
+<script>
+el => {
+  const d = q(el, 'div'),
+    o = qa(el, 'i'),
+    l = q(el, 'polyline');
+  let s = [];
+  const pos = i => [26.7 + (i % 3) * 53.3, 26.7 + ((i / 3) | 0) * 53.3];
+  const hit = p => {
+    o.forEach((x, i) => {
+      const [a, b] = pos(i);
+      if (!s.includes(i) && Math.hypot(p.x - a, p.y - b) < 20) {
+        s.push(i);
+        x.classList.add('u');
+      }
+    });
+    l.setAttribute('points', [...s.map(pos), ...(s.length ? [[p.x, p.y]] : [])].join(' '));
+  };
+  drag(
+    d,
+    hit,
+    () => l.setAttribute('points', s.map(pos).join(' ')),
+    p => {
+      s = [];
+      o.forEach(x => x.classList.remove('u'));
+      hit(p);
+    },
+  );
+  [0, 1, 4, 7, 8].forEach(i => {
+    s.push(i);
+    o[i].classList.add('u');
+  });
+  l.setAttribute('points', s.map(pos).join(' '));
+}
+</script>

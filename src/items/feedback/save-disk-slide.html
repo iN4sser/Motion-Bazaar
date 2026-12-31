@@ -1,0 +1,86 @@
+<!--
+name: Save Disk Slide
+arabic: حفظ القرص
+how: tap
+-->
+<style>
+button {
+  width: 150px;
+  height: 150px;
+  position: relative;
+  overflow: hidden;
+}
+b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--i);
+  z-index: 2;
+}
+b::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 10px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--g);
+}
+b::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: 11px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--l);
+  background: var(--p);
+}
+i {
+  position: absolute;
+  left: 34px;
+  top: 8px;
+  width: 82px;
+  height: 82px;
+  border-radius: 9px 18px 9px 9px;
+  background:
+    linear-gradient(var(--p) 0 0) 50% 0/46px 28px no-repeat,
+    linear-gradient(var(--b) 0 0) 50% 100%/56px 36px no-repeat,
+    var(--a);
+  transition: transform 0.2s;
+}
+.go i {
+  animation: s 1.6s cubic-bezier(0.6, 0, 0.4, 1);
+}
+.go b::after {
+  animation: l 0.16s 1.1s 4 alternate;
+}
+@keyframes s {
+  35%,
+  75% {
+    transform: translateY(100px);
+  }
+}
+@keyframes l {
+  to {
+    background: var(--a);
+    box-shadow: 0 0 12px var(--a);
+  }
+}
+</style>
+<button aria-label="Save"><i></i><b></b></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  b.onclick = () => {
+    b.classList.remove('go');
+    b.offsetWidth;
+    b.classList.add('go');
+  };
+}
+</script>

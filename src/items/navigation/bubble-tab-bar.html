@@ -1,0 +1,45 @@
+<!--
+name: Bubble Tab Bar
+arabic: شريط الفقاعة
+how: tap
+-->
+<style>
+nav {
+  display: flex;
+  background: var(--p);
+  border-radius: 22px;
+  position: relative;
+  margin-top: 24px;
+  padding: 0 6px;
+}
+button {
+  width: 58px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.4);
+}
+b {
+  position: absolute;
+  left: 9px;
+  top: -20px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 0 8px var(--g);
+  transform: translateX(calc(var(--x) * 58px));
+  transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+.on {
+  transform: translateY(-25px);
+  color: var(--p);
+}
+</style>
+<nav><b></b><button aria-label="home"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-5v-6H9v6H4Z"/></svg></button><button aria-label="search"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg></button><button aria-label="bell"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/></svg></button><button aria-label="user"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0"/></svg></button></nav>
+<script>
+el => {
+  pick(qa(el, 'button'), n => q(el, 'b').style.setProperty('--x', n));
+}
+</script>

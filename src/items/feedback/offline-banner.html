@@ -1,0 +1,68 @@
+<!--
+name: Offline Banner
+arabic: شريط الاتصال
+how: tap
+-->
+<style>
+button {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  height: 66px;
+  padding: 0 24px;
+  border-radius: 33px;
+  background: var(--p);
+  font-size: 17px;
+  font-weight: 700;
+  transition: 0.4s;
+}
+button > i {
+  width: 34px;
+  height: 34px;
+  position: relative;
+  transform: rotate(45deg);
+}
+i i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(10px + var(--n) * 12px);
+  height: calc(10px + var(--n) * 12px);
+  border: solid var(--a);
+  border-width: 5px 0 0 5px;
+  border-radius: 100% 0 0;
+  transition: 0.3s calc(var(--n) * 0.1s);
+}
+i i:first-child {
+  background: var(--a);
+}
+.on {
+  background: var(--i);
+  color: var(--p);
+}
+.on i i {
+  opacity: 0.25;
+  border-color: var(--p);
+}
+.on > i {
+  animation: w 1s infinite;
+}
+@keyframes w {
+  50% {
+    opacity: 0.35;
+  }
+}
+</style>
+<button><i><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></i><b>Connected</b></button>
+<script>
+el => {
+  const b = q(el, 'button'),
+    t = q(el, 'b');
+  let id;
+  flip(b, on => {
+    clearTimeout(id);
+    t.textContent = on ? 'No connection' : 'Connecting';
+    if (!on) id = setTimeout(() => (t.textContent = 'Connected'), 900);
+  });
+}
+</script>

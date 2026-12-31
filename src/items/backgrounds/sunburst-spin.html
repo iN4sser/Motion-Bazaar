@@ -1,0 +1,28 @@
+<!--
+name: Sunburst Spin
+arabic: أشعة الشمس
+how: watch
+-->
+<style>
+.r {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background: repeating-conic-gradient(var(--a) 0 12deg, transparent 0 24deg);
+  animation: r 18s linear infinite;
+}
+b {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--b);
+  box-shadow: 0 0 0 12px var(--g);
+  position: relative;
+}
+@keyframes r {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>
+<div class="r"></div><b></b>

@@ -1,0 +1,58 @@
+<!--
+name: Zipper
+arabic: سحّاب
+how: drag
+-->
+<style>
+div {
+  width: 200px;
+  height: 90px;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--a);
+}
+i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--i);
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--x) 100%, 0 10%);
+}
+.r {
+  top: 50%;
+  clip-path: polygon(0 100%, 100% 100%, 100% 0, var(--x) 0, 0 90%);
+}
+i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--p) 0 5px, transparent 0 10px);
+}
+.r::after {
+  top: 0;
+  transform: translateX(5px);
+}
+b {
+  position: absolute;
+  left: calc(var(--x) - 12px);
+  top: 33px;
+  width: 34px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--b);
+  box-shadow: inset 0 0 0 4px var(--p);
+}
+</style>
+<div><i class="l"></i><i class="r"></i><b></b></div>
+<script>
+el => {
+  const d = q(el, 'div');
+  slide(d, v => d.style.setProperty('--x', 14 + v * 164 + 'px'), 0.3, { label: 'Zipper' });
+}
+</script>

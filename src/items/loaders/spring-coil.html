@@ -1,0 +1,30 @@
+<!--
+name: Spring Coil
+arabic: نابض
+how: watch
+-->
+<style>
+svg {
+  stroke-width: 6;
+}
+path {
+  transform-origin: 50% 92px;
+  animation: c 0.9s infinite alternate cubic-bezier(0.5, 0, 0.3, 1);
+}
+rect {
+  fill: var(--a);
+  stroke: none;
+  animation: t 0.9s infinite alternate cubic-bezier(0.5, 0, 0.3, 1);
+}
+@keyframes c {
+  from {
+    transform: scaleY(0.42);
+  }
+}
+@keyframes t {
+  from {
+    transform: translateY(39px);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><svg viewBox="0 0 60 100" width="70"><path d="M12 92h36M14 84 46 74 14 64 46 54 14 44 46 34 14 24"/><rect x="8" y="8" width="44" height="16" rx="6"/></svg></div>

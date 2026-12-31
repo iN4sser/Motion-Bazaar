@@ -1,0 +1,57 @@
+<!--
+name: Scrub Line Chart
+arabic: مخطط خطي
+how: hover
+-->
+<style>
+svg {
+  cursor: crosshair;
+}
+.f {
+  fill: var(--a);
+  stroke: none;
+  opacity: 0.22;
+}
+.l {
+  stroke: var(--a);
+  stroke-width: 5;
+}
+.c {
+  stroke: var(--i);
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+}
+circle {
+  fill: var(--p);
+  stroke: var(--a);
+  stroke-width: 5;
+}
+b {
+  position: absolute;
+  top: 14px;
+  font-size: 21px;
+}
+</style>
+<svg viewBox="0 0 250 150" width="250"><path class="f"/><path class="l"/><path class="c"/><circle r="8"/></svg><b></b>
+<script>
+el => {
+  const V = [30, 44, 38, 62, 55, 74, 68, 92, 80, 104],
+    s = q(el, 'svg'),
+    X = i => 10 + i * 25.5,
+    Y = v => 145 - v,
+    d = V.map((v, i) =>
+      i ? `C${X(i - 0.5)} ${Y(V[i - 1])} ${X(i - 0.5)} ${Y(v)} ${X(i)} ${Y(v)}` : `M${X(0)} ${Y(v)}`,
+    ).join('');
+  q(el, '.l').setAttribute('d', d);
+  q(el, '.f').setAttribute('d', d + `V148H10Z`);
+  const go = i => {
+    const c = q(el, 'circle');
+    c.setAttribute('cx', X(i));
+    c.setAttribute('cy', Y(V[i]));
+    q(el, '.c').setAttribute('d', `M${X(i)} ${Y(V[i])}V148`);
+    q(el, 'b').textContent = `Day ${i + 1}: ${V[i]}`;
+  };
+  hover(s, p => go(clamp(Math.round((p.x - 10) / 25.5), 0, 9)));
+  go(7);
+}
+</script>

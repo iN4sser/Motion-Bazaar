@@ -1,0 +1,43 @@
+<!--
+name: Gauge Needle
+arabic: عداد بإبرة
+how: tap
+-->
+<style>
+path {
+  stroke-width: 15;
+  stroke: var(--l);
+}
+.v {
+  stroke: var(--a);
+  stroke-dasharray: var(--v) 200;
+}
+.n {
+  stroke: var(--i);
+  stroke-width: 7;
+  transform-origin: 80px 84px;
+  transform: rotate(calc(var(--v) * 1.8deg - 90deg));
+}
+circle {
+  fill: var(--i);
+  stroke: none;
+}
+b {
+  font-size: 25px;
+}
+</style>
+<button aria-label="New reading"><svg viewBox="0 0 160 100" width="210"><path class="t" d="M16 84a64 64 0 0 1 128 0"/><path class="v" pathLength="100" d="M16 84a64 64 0 0 1 128 0"/><path class="n" d="M80 84V34"/><circle cx="80" cy="84" r="9"/></svg><b></b></button>
+<script>
+el => {
+  const b = q(el, 'button'),
+    S = spring(
+      v => {
+        b.style.setProperty('--v', clamp(v, 0, 100));
+        q(el, 'b').textContent = Math.round(clamp(v, 0, 100)) + ' km/h';
+      },
+      { k: 60, d: 7 },
+    );
+  b.onclick = () => S.to(rnd(8, 96));
+  S.to(64);
+}
+</script>

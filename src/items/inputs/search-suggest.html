@@ -1,0 +1,75 @@
+<!--
+name: Search Suggest
+arabic: اقتراحات البحث
+how: type
+-->
+<style>
+.fidget {
+  align-items: start;
+  padding-top: 16px;
+}
+.paper {
+  width: 226px;
+  overflow: hidden;
+}
+label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 14px;
+  height: 48px;
+}
+input {
+  flex: 1;
+  font-size: 16px;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  transition: height 0.3s;
+  overflow: hidden;
+}
+li {
+  height: 36px;
+  padding: 7px 14px 0 46px;
+  cursor: pointer;
+}
+li:hover {
+  background: var(--l);
+}
+mark {
+  background: none;
+  color: var(--a);
+  font-weight: 700;
+}
+</style>
+<div class="paper"><label><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg><input aria-label="Search fruit" value="a"></label><ul></ul></div>
+<script>
+el => {
+  const W = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Date', 'Grape', 'Mango', 'Orange', 'Papaya', 'Peach'],
+    i = q(el, 'input'),
+    u = q(el, 'ul');
+  const f = () => {
+    const v = i.value.trim().toLowerCase(),
+      m = v ? W.filter(w => w.toLowerCase().includes(v)).slice(0, 3) : [];
+    u.style.height = m.length * 36 + 'px';
+    u.replaceChildren(
+      ...m.map(w => {
+        const l = document.createElement('li'),
+          k = document.createElement('mark'),
+          p = w.toLowerCase().indexOf(v);
+        k.textContent = w.slice(p, p + v.length);
+        l.append(w.slice(0, p), k, w.slice(p + v.length));
+        l.onclick = () => {
+          i.value = w;
+          f();
+        };
+        return l;
+      }),
+    );
+  };
+  i.oninput = f;
+  f();
+}
+</script>

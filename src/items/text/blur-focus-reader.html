@@ -1,0 +1,32 @@
+<!--
+name: Blur Focus Reader
+arabic: قراءة مركزة
+how: hover
+-->
+<style>
+p {
+  width: 236px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+span {
+  transition: 0.3s;
+  display: inline-block;
+}
+p:hover span {
+  opacity: 0.25;
+  filter: blur(2.5px);
+}
+p:hover span:hover {
+  opacity: 1;
+  filter: none;
+  color: var(--a);
+  scale: 1.12;
+}
+p:hover span:hover + span {
+  opacity: 0.7;
+  filter: blur(0.6px);
+}
+</style>
+<p><span>Follow</span> <span>one</span> <span>word</span> <span>at</span> <span>a</span> <span>time</span> <span>and</span> <span>let</span> <span>everything</span> <span>else</span> <span>fade</span> <span>away</span></p>

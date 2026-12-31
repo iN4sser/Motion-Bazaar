@@ -1,0 +1,72 @@
+<!--
+name: Floating Island
+arabic: الجزيرة العائمة
+how: tap
+-->
+<style>
+.fidget {
+  align-items: start;
+  padding-top: 24px;
+}
+button {
+  background: #0e0e12;
+  color: #fff;
+  border-radius: 28px;
+  width: 120px;
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1.25);
+  overflow: hidden;
+}
+b {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+i {
+  white-space: nowrap;
+}
+b i {
+  opacity: 0;
+  width: 0;
+  transition: 0.2s;
+}
+span {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  height: 24px;
+}
+span i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--a);
+  animation: e 0.7s calc(var(--n) * -0.17s) infinite alternate ease-in-out;
+}
+@keyframes e {
+  from {
+    transform: scaleY(0.2);
+  }
+}
+.on {
+  width: 236px;
+  height: 88px;
+  border-radius: 32px;
+  padding: 0 22px;
+}
+.on b i {
+  opacity: 1;
+  width: 92px;
+  transition-delay: 0.15s;
+}
+</style>
+<button><b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm11-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z"/></svg><i>Now playing</i></b><span><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i></span></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

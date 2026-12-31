@@ -1,0 +1,69 @@
+<!--
+name: Toast Stack
+arabic: إشعارات متراكمة
+how: tap
+-->
+<style>
+.fidget {
+  align-content: end;
+  padding-bottom: 18px;
+}
+div {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16px;
+  display: grid;
+  justify-items: center;
+}
+p {
+  grid-area: 1/1;
+  background: var(--p);
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 600;
+  box-shadow: 0 3px 0 var(--l);
+  transform: translateY(calc(var(--k) * 11px)) scale(calc(1 - var(--k) * 0.07));
+  z-index: calc(9 - var(--k));
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.3);
+  animation: i 0.4s cubic-bezier(0.4, 0, 0.2, 1.3);
+  width: 210px;
+  height: 46px;
+}
+@keyframes i {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+}
+.x {
+  opacity: 0;
+  transform: translateX(120px);
+}
+</style>
+<div></div><button class="btn">Notify me</button>
+<script>
+el => {
+  const d = q(el, 'div'),
+    M = ['Changes saved', 'New comment', 'Backup finished', 'Invite sent'];
+  let n = 0;
+  const lay = () =>
+    [...d.children].filter(x => !x.classList.contains('x')).forEach((x, i) => x.style.setProperty('--k', i));
+  const go = () => {
+    const p = document.createElement('p');
+    p.textContent = M[n++ % 4];
+    p.setAttribute('role', 'status');
+    d.prepend(p);
+    lay();
+    if (d.children.length > 4) d.lastChild.remove();
+    setTimeout(() => {
+      p.classList.add('x');
+      lay();
+      setTimeout(() => p.remove(), 350);
+    }, 3600);
+  };
+  q(el, '.btn').onclick = go;
+  go();
+  go();
+}
+</script>

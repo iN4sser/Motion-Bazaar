@@ -1,0 +1,22 @@
+<!--
+name: Squash Button
+arabic: زر مطاطي
+how: tap
+-->
+<style>
+.btn {
+  background: var(--a);
+  height: 56px;
+  border-radius: 28px;
+  will-change: transform;
+}
+</style>
+<button class="btn">Squeeze me</button>
+<script>
+el => {
+  const b = q(el, '.btn'),
+    s = spring(v => (b.style.transform = `scale(${1 + v * 0.14},${1 - v * 0.22})`), { k: 420, d: 11 });
+  b.onpointerdown = () => s.to(1);
+  for (const n of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(n, () => s.to(0));
+}
+</script>

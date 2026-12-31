@@ -1,0 +1,75 @@
+<!--
+name: Pinball Bumpers
+arabic: مصدات البينبول
+how: tap
+-->
+<style>
+canvas {
+  cursor: pointer;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    K = [
+      [0.28, 0.35, 24],
+      [0.7, 0.3, 27],
+      [0.5, 0.68, 30],
+    ].map(([a, b, r]) => ({ x: a * x.w, y: b * x.h, r, h: 0 })),
+    C = ['a', 'b', 'i', 'p'].map(n => tint(el, n));
+  let B = [{ x: x.w / 2, y: 20, vx: 120, vy: 60 }];
+  c.onpointerdown = e => {
+    const p = at(c, e);
+    B.push({ x: p.x, y: p.y, vx: rnd(-200, 200), vy: rnd(-200, 200) });
+    if (B.length > 9) B.shift();
+  };
+  loop(el, dt => {
+    x.clearRect(0, 0, x.w, x.h);
+    for (const b of B) {
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.x < 9 || b.x > x.w - 9) {
+        b.vx *= -1;
+        b.x = clamp(b.x, 9, x.w - 9);
+      }
+      if (b.y < 9 || b.y > x.h - 9) {
+        b.vy *= -1;
+        b.y = clamp(b.y, 9, x.h - 9);
+      }
+      for (const k of K) {
+        const dx = b.x - k.x,
+          dy = b.y - k.y,
+          d = Math.hypot(dx, dy) || 1;
+        if (d < k.r + 9) {
+          const nx = dx / d,
+            ny = dy / d;
+          b.vx = nx * 260;
+          b.vy = ny * 260;
+          b.x = k.x + nx * (k.r + 9);
+          b.y = k.y + ny * (k.r + 9);
+          k.h = 1;
+        }
+      }
+    }
+    for (const k of K) {
+      k.h *= 0.92;
+      x.fillStyle = C[1];
+      x.beginPath();
+      x.arc(k.x, k.y, k.r + k.h * 9, 0, 7);
+      x.fill();
+      x.fillStyle = k.h > 0.2 ? C[0] : C[3];
+      x.beginPath();
+      x.arc(k.x, k.y, k.r * 0.6, 0, 7);
+      x.fill();
+    }
+    x.fillStyle = C[2];
+    for (const b of B) {
+      x.beginPath();
+      x.arc(b.x, b.y, 9, 0, 7);
+      x.fill();
+    }
+  });
+}
+</script>

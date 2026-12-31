@@ -1,0 +1,49 @@
+<!--
+name: Star Burst
+arabic: انفجار نجمي
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+.r {
+  stroke: var(--a);
+  transform: scale(0.55);
+  transform-origin: 24px 24px;
+  opacity: 0;
+}
+.s {
+  transform-origin: 24px 25px;
+}
+.on .s {
+  fill: var(--a);
+  stroke: var(--a);
+  transform: rotate(72deg);
+}
+.on .r {
+  animation: r 0.6s;
+}
+@keyframes r {
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 0;
+  }
+}
+</style>
+<button aria-pressed="false" aria-label="Star Burst"><svg viewBox="0 0 48 48" width="124"><path class="s" d="m24 7 5.200 10.800 11.800 1.600-8.600 8.200 2.100 11.800L24 33.700l-10.500 5.700 2.100-11.800L7 19.400l11.800-1.600Z"/><g class="r"><path d="M24 -1v-5" transform="rotate(0 24 24)"/><path d="M24 -1v-5" transform="rotate(72 24 24)"/><path d="M24 -1v-5" transform="rotate(144 24 24)"/><path d="M24 -1v-5" transform="rotate(216 24 24)"/><path d="M24 -1v-5" transform="rotate(288 24 24)"/></g></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

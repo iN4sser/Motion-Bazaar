@@ -1,0 +1,52 @@
+<!--
+name: Signature Pad
+arabic: لوحة التوقيع
+how: drag
+-->
+<style>
+.paper {
+  width: 240px;
+  height: 150px;
+  position: relative;
+  cursor: crosshair;
+}
+i {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 36px;
+  height: 3px;
+  background: var(--l);
+  pointer-events: none;
+}
+button {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  padding: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+</style>
+<div class="paper"><canvas></canvas><i></i><button>Clear</button></div>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c);
+  x.strokeStyle = tint(el, 'a');
+  x.lineWidth = 4;
+  let l;
+  const line = p => {
+    x.beginPath();
+    x.moveTo(l.x, l.y);
+    x.lineTo(p.x, p.y);
+    x.stroke();
+    l = p;
+  };
+  drag(c, line, null, p => {
+    l = p;
+    line(p);
+  });
+  q(el, 'button').onclick = () => x.clearRect(0, 0, x.w, x.h);
+}
+</script>

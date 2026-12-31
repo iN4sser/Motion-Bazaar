@@ -1,0 +1,47 @@
+<!--
+name: Ribbon Cursor
+arabic: شريط المؤشر
+how: hover
+-->
+<style>
+p {
+  position: relative;
+  pointer-events: none;
+  font-weight: 700;
+  opacity: 0.5;
+}
+</style>
+<canvas></canvas><p>Draw a ribbon</p>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    n = 26,
+    P = Array.from({ length: n }, () => ({ x: x.w / 2, y: x.h / 2 })),
+    a = tint(el, 'a'),
+    b = tint(el, 'b');
+  let m = null;
+  hover(
+    el,
+    p => (m = p),
+    () => (m = null),
+  );
+  loop(el, (dt, t) => {
+    const h = m || { x: x.w / 2 + Math.cos(t * 1.7) * x.w * 0.34, y: x.h / 2 + Math.sin(t * 3.4) * 50 };
+    P[0].x += (h.x - P[0].x) * 0.5;
+    P[0].y += (h.y - P[0].y) * 0.5;
+    for (let i = 1; i < n; i++) {
+      P[i].x += (P[i - 1].x - P[i].x) * 0.42;
+      P[i].y += (P[i - 1].y - P[i].y) * 0.42;
+    }
+    x.clearRect(0, 0, x.w, x.h);
+    for (let i = n - 1; i > 0; i--) {
+      x.strokeStyle = i % 6 < 3 ? a : b;
+      x.lineWidth = 20 * (1 - i / n) + 2;
+      x.beginPath();
+      x.moveTo(P[i].x, P[i].y);
+      x.lineTo(P[i - 1].x, P[i - 1].y);
+      x.stroke();
+    }
+  });
+}
+</script>

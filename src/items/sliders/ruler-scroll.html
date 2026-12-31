@@ -1,0 +1,67 @@
+<!--
+name: Ruler Scroll
+arabic: مسطرة قياس
+how: drag
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 4px;
+}
+p {
+  font-size: 42px;
+  font-weight: 700;
+}
+.n {
+  border: 9px solid transparent;
+  border-top: 12px solid var(--a);
+  border-bottom: 0;
+}
+.s {
+  width: 260px;
+  height: 54px;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 30% 70%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 30% 70%, transparent);
+}
+b {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, var(--i) 0 4px, transparent 4px 60px) var(--x) 0/60px 38px repeat-x,
+    repeating-linear-gradient(90deg, var(--l) 0 3px, transparent 3px 12px) var(--x) 0/60px 22px repeat-x;
+}
+</style>
+<p>62</p><i class="n"></i><div class="s"><b></b></div>
+<script>
+el => {
+  const s = q(el, '.s');
+  let v = 62,
+    a = 62;
+  const set = n => {
+    v = clamp(n, 0, 200);
+    q(el, 'p').textContent = Math.round(v);
+    q(el, 'b').style.setProperty('--x', 128 - v * 12 + 'px');
+    s.setAttribute('aria-valuenow', Math.round(v));
+  };
+  Object.entries({
+    role: 'slider',
+    tabindex: 0,
+    'aria-label': 'Weight',
+    'aria-valuemin': 0,
+    'aria-valuemax': 200,
+  }).forEach(x => s.setAttribute(...x));
+  drag(
+    s,
+    p => set(a - p.dx / 12),
+    () => set(Math.round(v)),
+    () => (a = v),
+  );
+  s.onkeydown = e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) set(Math.round(v) + d);
+  };
+  set(62);
+}
+</script>

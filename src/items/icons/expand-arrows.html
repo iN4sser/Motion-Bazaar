@@ -1,0 +1,37 @@
+<!--
+name: Expand Arrows
+arabic: تكبير الشاشة
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+path {
+  stroke-width: 5;
+}
+.a {
+  transform-origin: 34px 14px;
+}
+.b {
+  transform-origin: 14px 34px;
+}
+.on .a,
+.on .b {
+  transform: rotate(180deg);
+  stroke: var(--a);
+}
+</style>
+<button aria-pressed="false" aria-label="Expand Arrows"><svg viewBox="0 0 48 48" width="124"><g class="a"><path d="M28 20 40 8M30 8h10v10"/></g><g class="b"><path d="M20 28 8 40M8 30v10h10"/></g></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

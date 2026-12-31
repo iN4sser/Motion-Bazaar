@@ -1,0 +1,53 @@
+<!--
+name: Three Way Lever
+arabic: ذراع ثلاثي
+how: tap
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 12px;
+}
+div {
+  display: flex;
+  width: 156px;
+  height: 52px;
+  border-radius: 26px;
+  background: var(--p);
+  position: relative;
+  padding: 0 4px;
+}
+button {
+  flex: 1;
+  border-radius: 26px;
+  position: relative;
+}
+button::after {
+  content: "";
+  position: absolute;
+  inset: 22px 20px;
+  border-radius: 4px;
+  background: var(--l);
+}
+b {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  top: 4px;
+  left: calc(4px + var(--x, 0) * 52px);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--a);
+  transition: left 0.4s cubic-bezier(0.5, 0, 0.2, 1.5);
+}
+</style>
+<div><b></b><button aria-label="Low"></button><button aria-label="Medium"></button><button aria-label="High"></button></div><p>Low</p>
+<script>
+el => {
+  pick(qa(el, 'button'), n => {
+    q(el, 'div').style.setProperty('--x', n);
+    q(el, 'p').textContent = ['Low', 'Medium', 'High'][n];
+  });
+}
+</script>

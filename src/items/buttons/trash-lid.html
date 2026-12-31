@@ -1,0 +1,79 @@
+<!--
+name: Trash Lid
+arabic: غطاء السلة
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 5;
+}
+.t {
+  fill: var(--p);
+}
+.d rect {
+  fill: var(--a);
+  stroke: none;
+  opacity: 0;
+}
+.l {
+  transform-origin: 52px 18px;
+  transition: 0.25s;
+}
+button:hover .l {
+  transform: rotate(14deg);
+}
+.go .l {
+  animation: l 1.1s;
+}
+.go .d rect {
+  animation: d 1.1s cubic-bezier(0.5, 0, 1, 0.6);
+}
+.go .t,
+.go .w {
+  animation: s 1.1s;
+}
+@keyframes l {
+  20%,
+  55% {
+    transform: rotate(48deg);
+  }
+  70% {
+    transform: none;
+  }
+}
+@keyframes d {
+  0% {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(38px);
+  }
+  61% {
+    opacity: 0;
+  }
+}
+@keyframes s {
+  65% {
+    transform: none;
+  }
+  75% {
+    transform: translateY(3px) scaleY(0.94);
+  }
+}
+</style>
+<button aria-label="Delete"><svg viewBox="0 0 60 70" width="86"><g class="d"><rect x="24" y="-6" width="13" height="16" rx="2"/></g><g class="l"><path d="M8 18h44M23 18v-7h14v7"/></g><path class="t" d="M13 24h34l-3 40H16Z"/><path class="w" d="M25 34v20M35 34v20"/></svg></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  b.onclick = () => {
+    b.classList.remove('go');
+    b.offsetWidth;
+    b.classList.add('go');
+  };
+}
+</script>

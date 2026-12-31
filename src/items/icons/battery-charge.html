@@ -1,0 +1,43 @@
+<!--
+name: Battery Charge
+arabic: شحن البطارية
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+.f {
+  fill: var(--a);
+  stroke: none;
+  transform: scaleX(0.18);
+  transform-origin: 9px 24px;
+}
+.z {
+  fill: var(--i);
+  stroke: var(--g);
+  stroke-width: 2.5;
+  transform: scale(0);
+  transform-origin: 23px 24px;
+}
+.on .f {
+  transform: none;
+  transition-duration: 1.6s;
+}
+.on .z {
+  transform: none;
+}
+</style>
+<button aria-pressed="false" aria-label="Battery Charge"><svg viewBox="0 0 48 48" width="124"><rect x="4" y="13" width="35" height="22" rx="6"/><path d="M44 21v6"/><rect class="f" x="9" y="18" width="25" height="12" rx="2"/><path class="z" d="m23 14-6 11h7l-2 9 7-12h-7Z"/></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

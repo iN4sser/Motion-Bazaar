@@ -1,0 +1,46 @@
+<!--
+name: Sun to Moon
+arabic: شمس إلى قمر
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+mask * {
+  stroke: none;
+}
+.d {
+  fill: var(--a);
+  stroke: none;
+  transform-origin: 50% 50%;
+}
+.r {
+  transform-origin: 24px 24px;
+  stroke: var(--a);
+}
+.on .d {
+  transform: scale(1.7);
+  fill: var(--i);
+}
+.on .r {
+  transform: rotate(90deg) scale(0.4);
+  opacity: 0;
+}
+.on .k {
+  transform: translate(-13px, 12px);
+}
+</style>
+<button aria-pressed="false" aria-label="Sun to Moon"><svg viewBox="0 0 48 48" width="124"><mask id="mm"><rect width="48" height="48" fill="#fff"/><circle class="k" cx="44" cy="4" r="12" fill="#000"/></mask><circle class="d" cx="24" cy="24" r="9" mask="url(#mm)"/><g class="r"><path d="M24 4v5" transform="rotate(0 24 24)"/><path d="M24 4v5" transform="rotate(45 24 24)"/><path d="M24 4v5" transform="rotate(90 24 24)"/><path d="M24 4v5" transform="rotate(135 24 24)"/><path d="M24 4v5" transform="rotate(180 24 24)"/><path d="M24 4v5" transform="rotate(225 24 24)"/><path d="M24 4v5" transform="rotate(270 24 24)"/><path d="M24 4v5" transform="rotate(315 24 24)"/></g></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

@@ -1,0 +1,37 @@
+<!--
+name: Bookworm
+arabic: دودة الكتب
+how: watch
+-->
+<style>
+.load {
+  display: flex;
+  margin-top: 14px;
+}
+i {
+  width: 30px;
+  height: 30px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--a);
+  animation: w 0.9s calc(var(--n) * -0.13s) infinite alternate ease-in-out;
+}
+i:nth-child(even) {
+  background: color-mix(in srgb, var(--a) 75%, #000);
+}
+i:last-child {
+  background: radial-gradient(circle at 70% 38%, var(--i) 0 3px, transparent 4px), var(--a);
+  width: 36px;
+  height: 36px;
+  margin-top: -4px;
+}
+@keyframes w {
+  from {
+    transform: translateY(-13px);
+  }
+  to {
+    transform: translateY(11px);
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i></div>

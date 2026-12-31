@@ -1,0 +1,58 @@
+<!--
+name: Corner Brackets
+arabic: أقواس الزوايا
+how: hover
+-->
+<style>
+button {
+  position: relative;
+  padding: 16px 26px;
+  font-weight: 700;
+  font-size: 18px;
+}
+i {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: solid var(--a);
+  border-width: 4px 0 0 4px;
+  left: 0;
+  top: 0;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1.8);
+}
+i:nth-child(2) {
+  left: auto;
+  right: 0;
+  rotate: 90deg;
+}
+i:nth-child(3) {
+  left: auto;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  rotate: 180deg;
+}
+i:nth-child(4) {
+  top: auto;
+  bottom: 0;
+  rotate: 270deg;
+}
+button:is(:hover, :focus-visible) i {
+  translate: -8px -8px;
+  width: 22px;
+  height: 22px;
+}
+button:is(:hover, :focus-visible) i:nth-child(2) {
+  translate: 8px -8px;
+}
+button:is(:hover, :focus-visible) i:nth-child(3) {
+  translate: 8px 8px;
+}
+button:is(:hover, :focus-visible) i:nth-child(4) {
+  translate: -8px 8px;
+}
+button:active {
+  scale: 0.94;
+}
+</style>
+<button><i></i><i></i><i></i><i></i>Take photo</button>

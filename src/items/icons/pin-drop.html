@@ -1,0 +1,78 @@
+<!--
+name: Pin Drop
+arabic: دبوس الموقع
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+.s {
+  fill: var(--l);
+  stroke: none;
+  transform-origin: 24px 42px;
+}
+.p path {
+  fill: var(--a);
+  stroke: var(--a);
+}
+.p circle {
+  fill: var(--p);
+  stroke: none;
+}
+.p {
+  transform-origin: 24px 40px;
+}
+.on .p {
+  animation: d 0.75s;
+}
+.on .s {
+  animation: s 0.75s;
+}
+button:not(.on) .p {
+  animation: e 0.75s;
+}
+@keyframes d {
+  0% {
+    transform: translateY(-44px);
+  }
+  45% {
+    transform: scale(1.2, 0.75);
+  }
+  65% {
+    transform: translateY(-7px);
+  }
+  85% {
+    transform: scale(1.06, 0.95);
+  }
+}
+@keyframes e {
+  0% {
+    transform: translateY(-44px);
+  }
+  45% {
+    transform: scale(1.2, 0.75);
+  }
+  65% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes s {
+  0% {
+    transform: scale(0.3);
+  }
+}
+</style>
+<button aria-pressed="false" aria-label="Pin Drop"><svg viewBox="0 0 48 48" width="124"><ellipse class="s" cx="24" cy="42" rx="9" ry="3"/><g class="p"><path d="M24 40S38 28 38 18a14 14 0 0 0-28 0c0 10 14 22 14 22Z"/><circle cx="24" cy="18" r="5"/></g></svg></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

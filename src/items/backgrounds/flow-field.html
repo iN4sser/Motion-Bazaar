@@ -1,0 +1,47 @@
+<!--
+name: Flow Field
+arabic: حقل التدفق
+how: watch
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const x = pen(q(el, 'canvas')),
+    C = ['a', 'b', 'i'].map(n => tint(el, n)),
+    g = tint(el, 'g'),
+    P = Array.from({ length: 120 }, (_, i) => ({
+      x: rnd(0, x.w),
+      y: rnd(0, x.h),
+      c: C[i % 3],
+      l: rnd(0, 3),
+    }));
+  loop(el, (dt, t) => {
+    x.globalAlpha = 0.045;
+    x.fillStyle = g;
+    x.fillRect(0, 0, x.w, x.h);
+    x.globalAlpha = 1;
+    x.lineWidth = 2.4;
+    for (const p of P) {
+      const a = Math.sin(p.x / 60 + t * 0.2) * 2 + Math.cos(p.y / 45) * 2,
+        nx = p.x + Math.cos(a) * 60 * dt,
+        ny = p.y + Math.sin(a) * 60 * dt;
+      x.strokeStyle = p.c;
+      x.beginPath();
+      x.moveTo(p.x, p.y);
+      x.lineTo(nx, ny);
+      x.stroke();
+      p.x = nx;
+      p.y = ny;
+      p.l -= dt;
+      if (p.l < 0 || nx < 0 || ny < 0 || nx > x.w || ny > x.h) {
+        p.x = rnd(0, x.w);
+        p.y = rnd(0, x.h);
+        p.l = rnd(1, 4);
+      }
+    }
+  });
+}
+</script>

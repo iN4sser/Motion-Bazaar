@@ -1,0 +1,61 @@
+<!--
+name: Pin Board
+arabic: لوحة الملاحظات
+how: drag
+-->
+<style>
+div {
+  position: absolute;
+  width: 104px;
+  height: 78px;
+  padding: 20px 12px;
+  background: var(--c);
+  font-weight: 600;
+  translate: var(--x) var(--y);
+  rotate: var(--r);
+  cursor: grab;
+  box-shadow: 0 4px 0 var(--l);
+  transition: scale 0.2s;
+}
+div::before {
+  content: "";
+  position: absolute;
+  left: 46px;
+  top: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--i);
+}
+.up {
+  scale: 1.12;
+  box-shadow: 0 14px 20px #0003;
+}
+</style>
+<div style="--c:var(--a);--x:-62px;--y:-20px;--r:-7deg">Call mum</div><div style="--c:var(--b);--x:58px;--y:-34px;--r:5deg">Buy ink</div><div style="--c:var(--p);--x:14px;--y:48px;--r:-3deg">Water plants</div>
+<script>
+el => {
+  let z = 1;
+  qa(el, 'div').forEach(d => {
+    const g = n => parseFloat(getComputedStyle(d).getPropertyValue(n));
+    let x, y;
+    drag(
+      d,
+      p => {
+        d.style.setProperty('--x', clamp(x + p.dx, -100, 100) + 'px');
+        d.style.setProperty('--y', clamp(y + p.dy, -66, 66) + 'px');
+      },
+      () => {
+        d.classList.remove('up');
+        d.style.setProperty('--r', rnd(-9, 9) + 'deg');
+      },
+      () => {
+        x = g('--x');
+        y = g('--y');
+        d.style.zIndex = ++z;
+        d.classList.add('up');
+      },
+    );
+  });
+}
+</script>

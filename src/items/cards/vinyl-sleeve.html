@@ -1,0 +1,55 @@
+<!--
+name: Vinyl Sleeve
+arabic: أسطوانة موسيقية
+how: tap
+-->
+<style>
+button {
+  width: 130px;
+  height: 130px;
+  position: relative;
+  margin-right: 40px;
+}
+i {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--g) 0 5px, var(--b) 6px 21px, transparent 22px),
+    repeating-radial-gradient(#17171c 0 3px, #2c2c34 4px 5px);
+  translate: 18px;
+  transition: translate 0.5s cubic-bezier(0.4, 0, 0.2, 1.2);
+  animation: s 1.8s linear infinite paused;
+}
+i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#fff3 20deg, transparent 40deg 180deg, #fff3 200deg, transparent 220deg);
+}
+b {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  background: var(--a);
+  color: var(--p);
+  display: grid;
+  place-items: center;
+}
+.on i {
+  translate: 62px;
+  animation-play-state: running;
+}
+@keyframes s {
+  to {
+    rotate: 360deg;
+  }
+}
+</style>
+<button aria-pressed="false" aria-label="Play record"><i></i><b><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm11-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z"/></svg></b></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

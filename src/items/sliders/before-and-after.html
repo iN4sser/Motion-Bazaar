@@ -1,0 +1,55 @@
+<!--
+name: Before and After
+arabic: قبل وبعد
+how: drag
+-->
+<style>
+.s {
+  width: 240px;
+  height: 150px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+}
+i {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 74% 28%, #fff3b0 0 20px, transparent 21px),
+    radial-gradient(circle at 20% 118%, #2f9e6e 0 86px, transparent 87px),
+    radial-gradient(circle at 80% 130%, #57bd84 0 100px, transparent 101px), #8fd3f5;
+}
+.n {
+  filter: grayscale(1) contrast(1.1);
+}
+.d {
+  clip-path: inset(0 calc(100% - var(--v) * 100%) 0 0);
+}
+b {
+  position: absolute;
+  left: calc(var(--v) * 100%);
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  margin-left: -2px;
+  background: #fff;
+}
+b::after {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 60px;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px #0004;
+}
+</style>
+<div class="s"><i class="n"></i><i class="d"></i><b></b></div>
+<script>
+el => {
+  const s = q(el, '.s');
+  slide(s, v => s.style.setProperty('--v', v), 0.5, { label: 'Compare' });
+}
+</script>

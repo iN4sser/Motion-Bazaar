@@ -1,0 +1,75 @@
+<!--
+name: Stacking Blocks
+arabic: تكديس المكعبات
+how: tap
+-->
+<style>
+canvas {
+  cursor: pointer;
+}
+b {
+  position: absolute;
+  top: 10px;
+  left: 18px;
+  font-size: 28px;
+  pointer-events: none;
+}
+</style>
+<canvas></canvas><b>0</b>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    C = ['a', 'b', 'i'].map(n => tint(el, n));
+  let S, cur, n;
+  const reset = () => {
+      S = [{ x: x.w / 2 - 55, w: 110 }];
+      n = 0;
+      next();
+    },
+    next = () => {
+      cur = { x: 0, w: S.at(-1).w, d: 130 + n * 9 };
+      q(el, 'b').textContent = n;
+    };
+  reset();
+  const drop = () => {
+    const p = S.at(-1),
+      l = Math.max(p.x, cur.x),
+      r = Math.min(p.x + p.w, cur.x + cur.w);
+    if (r - l < 6) return reset();
+    S.push({ x: l, w: r - l });
+    n++;
+    next();
+  };
+  c.onpointerdown = drop;
+  c.tabIndex = 0;
+  c.setAttribute('role', 'button');
+  c.setAttribute('aria-label', 'Drop the block');
+  c.onkeydown = e => {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      drop();
+    }
+  };
+  loop(
+    el,
+    dt => {
+      cur.x += cur.d * dt;
+      if (cur.x < 0 || cur.x + cur.w > x.w) {
+        cur.d *= -1;
+        cur.x = clamp(cur.x, 0, x.w - cur.w);
+      }
+      x.clearRect(0, 0, x.w, x.h);
+      const V = S.slice(-6),
+        o = S.length - V.length;
+      V.forEach((s, i) => {
+        x.fillStyle = C[(i + o) % 3];
+        x.fillRect(s.x, x.h - 22 * (i + 1), s.w, 21);
+      });
+      x.fillStyle = C[S.length % 3];
+      x.fillRect(cur.x, x.h - 22 * (V.length + 1) - 12, cur.w, 21);
+    },
+    1,
+  );
+}
+</script>

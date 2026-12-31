@@ -1,0 +1,66 @@
+<!--
+name: Voronoi Cells
+arabic: خلايا فورونوي
+how: hover
+-->
+<style>
+
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    W = 96,
+    H = Math.round((96 * (c.clientHeight || 210)) / (c.clientWidth || 290)),
+    x = c.getContext('2d'),
+    o = document.createElement('canvas').getContext('2d');
+  c.width = W;
+  c.height = H;
+  const rgb = n => {
+      o.fillStyle = tint(el, n);
+      o.fillRect(0, 0, 1, 1);
+      return o.getImageData(0, 0, 1, 1).data;
+    },
+    C = ['a', 'b', 'p', 'g'].map(rgb),
+    I = rgb('i'),
+    P = Array.from({ length: 13 }, (_, i) => ({ x: rnd(0, W), y: rnd(0, H), a: rnd(0, 6), c: C[i % 4] })),
+    im = x.createImageData(W, H);
+  let m = null;
+  hover(
+    c,
+    p => (m = p),
+    () => (m = null),
+  );
+  loop(el, dt => {
+    P.forEach((p, i) => {
+      p.a += dt * 0.5;
+      p.x = clamp(p.x + Math.cos(p.a) * dt * 9, 0, W);
+      p.y = clamp(p.y + Math.sin(p.a * 1.3) * dt * 9, 0, H);
+    });
+    if (m) {
+      P[0].x = m.fx * W;
+      P[0].y = m.fy * H;
+    }
+    for (let j = 0, k = 0; j < H; j++)
+      for (let i = 0; i < W; i++, k += 4) {
+        let a = 1e9,
+          b = 1e9,
+          w = P[0];
+        for (const p of P) {
+          const d = (p.x - i) ** 2 + (p.y - j) ** 2;
+          if (d < a) {
+            b = a;
+            a = d;
+            w = p;
+          } else if (d < b) b = d;
+        }
+        const q1 = Math.sqrt(b) - Math.sqrt(a) < 1.3 ? I : w.c;
+        im.data[k] = q1[0];
+        im.data[k + 1] = q1[1];
+        im.data[k + 2] = q1[2];
+        im.data[k + 3] = 255;
+      }
+    x.putImageData(im, 0, 0);
+  });
+}
+</script>

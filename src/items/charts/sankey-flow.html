@@ -1,0 +1,25 @@
+<!--
+name: Sankey Flow
+arabic: مخطط التدفق
+how: hover
+-->
+<style>
+path {
+  stroke: var(--a);
+  opacity: 0.4;
+  stroke-linecap: butt;
+  transition: 0.2s;
+}
+path:nth-child(even) {
+  stroke: var(--b);
+}
+path:hover {
+  opacity: 1;
+}
+rect {
+  fill: var(--i);
+  stroke: none;
+  pointer-events: none;
+}
+</style>
+<svg viewBox="0 0 250 160" width="250"><path d="M22 30C125 30 125 22 228 22" stroke-width="26"/><path d="M22 30C125 30 125 66 228 66" stroke-width="12"/><path d="M22 78C125 78 125 66 228 66" stroke-width="26"/><path d="M22 78C125 78 125 124 228 124" stroke-width="20"/><path d="M22 124C125 124 125 124 228 124" stroke-width="22"/><rect x="8" y="10" width="14" height="42" rx="4"/><rect x="8" y="60" width="14" height="42" rx="4"/><rect x="8" y="112" width="14" height="28" rx="4"/><rect x="228" y="6" width="14" height="34" rx="4"/><rect x="228" y="50" width="14" height="42" rx="4"/><rect x="228" y="108" width="14" height="42" rx="4"/></svg>

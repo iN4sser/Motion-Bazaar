@@ -1,0 +1,51 @@
+<!--
+name: Floating Label
+arabic: عنوان عائم
+how: type
+-->
+<style>
+label {
+  position: relative;
+  width: 220px;
+  height: 58px;
+  background: var(--p);
+  border-radius: 14px;
+  overflow: hidden;
+  display: block;
+}
+input {
+  position: absolute;
+  inset: 0;
+  padding: 20px 16px 4px;
+  font-size: 17px;
+  width: 100%;
+}
+b {
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  font-weight: 500;
+  opacity: 0.65;
+  transition: 0.2s;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 5px;
+  width: 100%;
+  background: var(--a);
+  transform: scaleX(0);
+  transition: 0.3s;
+}
+input:is(:focus, :not(:placeholder-shown)) + b {
+  transform: translateY(-11px) scale(0.78);
+  opacity: 1;
+}
+input:focus ~ i {
+  transform: none;
+}
+</style>
+<label><input id="fl" placeholder=" "><b>Full name</b><i></i></label>

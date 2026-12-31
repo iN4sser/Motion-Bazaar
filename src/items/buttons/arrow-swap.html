@@ -1,0 +1,31 @@
+<!--
+name: Arrow Swap
+arabic: تبديل السهم
+how: hover
+-->
+<style>
+span {
+  position: relative;
+  overflow: hidden;
+  width: 22px;
+  height: 22px;
+}
+svg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.35s cubic-bezier(0.5, 0, 0.2, 1);
+}
+svg + svg {
+  transform: translateX(-130%);
+}
+.btn:is(:hover, :focus-visible) svg {
+  transform: translateX(130%);
+}
+.btn:is(:hover, :focus-visible) svg + svg {
+  transform: none;
+}
+.btn {
+  height: 54px;
+}
+</style>
+<button class="btn"><b>Next page</b><span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>

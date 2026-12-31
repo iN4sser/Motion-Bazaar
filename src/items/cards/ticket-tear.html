@@ -1,0 +1,73 @@
+<!--
+name: Ticket Tear
+arabic: تذكرة تتمزق
+how: drag
+-->
+<style>
+.t {
+  display: flex;
+  height: 104px;
+}
+section {
+  width: 160px;
+  background: var(--p);
+  border-radius: 16px 6px 6px 16px;
+  padding: 22px 18px;
+  border-right: 4px dashed var(--l);
+}
+b {
+  font-size: 19px;
+}
+p {
+  margin-top: 6px;
+}
+aside {
+  width: 74px;
+  border-radius: 6px 16px 16px 6px;
+  background: var(--a);
+  color: var(--p);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 700;
+  cursor: grab;
+  transform-origin: 0 100%;
+}
+</style>
+<div class="t"><section><b>Night train</b><p>Seat 14, window</p></section><aside>14</aside></div>
+<script>
+el => {
+  const a = q(el, 'aside');
+  let gone = 0;
+  const S = spring(
+    v =>
+      (a.style.transform = `translateX(${Math.max(0, v - 26) * 1.1}px) rotate(${clamp(v * 0.7, 0, 24)}deg)`),
+    { d: 18 },
+  );
+  const off = () => {
+    gone = 1;
+    a.animate([{}, { transform: 'translate(130px,150px) rotate(80deg)', opacity: 0 }], {
+      duration: 500,
+      easing: 'ease-in',
+      fill: 'forwards',
+    }).onfinish = e =>
+      setTimeout(() => {
+        e.target.cancel();
+        S.set(0);
+        gone = 0;
+        a.animate([{ opacity: 0 }, { opacity: 1 }], 400);
+      }, 700);
+  };
+  a.tabIndex = 0;
+  a.setAttribute('role', 'button');
+  a.onkeydown = e => e.key === 'Enter' && off();
+  drag(
+    a,
+    p => !gone && S.set(clamp(p.dx, 0, 90)),
+    () => {
+      if (gone) return;
+      S.v > 45 ? off() : S.to(0);
+    },
+  );
+}
+</script>

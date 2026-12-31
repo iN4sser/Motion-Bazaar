@@ -1,0 +1,63 @@
+<!--
+name: Streak Flame
+arabic: شعلة الاستمرار
+how: tap
+-->
+<style>
+button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+svg {
+  stroke: none;
+}
+.o {
+  fill: var(--a);
+  transform-origin: 40px 96px;
+  animation: f 0.7s infinite alternate ease-in-out;
+}
+.n {
+  fill: var(--b);
+  transform-origin: 40px 92px;
+  animation: f 0.5s infinite alternate-reverse ease-in-out;
+}
+b {
+  font-size: 62px;
+  line-height: 1;
+  min-width: 76px;
+  text-align: left;
+}
+.go svg {
+  animation: u 0.5s;
+}
+.go b {
+  animation: u 0.5s;
+}
+@keyframes f {
+  from {
+    transform: scale(1.04, 0.95) skewX(-2deg);
+  }
+  to {
+    transform: scale(0.95, 1.05) skewX(3deg);
+  }
+}
+@keyframes u {
+  40% {
+    transform: scale(1.25);
+  }
+}
+</style>
+<button aria-label="Add a day"><svg viewBox="0 0 80 100" width="96"><path class="o" d="M40 4c6 22 32 32 32 60a32 32 0 0 1-64 0c0-14 8-20 12-32 4 6 8 8 10 14 6-10 12-22 10-42Z"/><path class="n" d="M40 50c4 12 14 16 14 28a14 14 0 0 1-28 0c0-10 10-14 14-28Z"/></svg><b>7</b></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  let n = 7;
+  b.onclick = () => {
+    q(el, 'b').textContent = n = (n % 99) + 1;
+    b.classList.remove('go');
+    b.offsetWidth;
+    b.classList.add('go');
+  };
+}
+</script>

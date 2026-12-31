@@ -1,0 +1,27 @@
+<!--
+name: Ink Bleed Text
+arabic: نص حبري
+how: hover
+-->
+<style>
+p {
+  font-size: 58px;
+  font-weight: 700;
+  filter: url(#ib);
+  padding: 20px;
+  color: var(--a);
+}
+</style>
+<svg width="0" height="0" style="position:absolute"><filter id="ib"><feTurbulence baseFrequency=".035" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="0"/></filter></svg><p tabindex="0">Wobbly</p>
+<script>
+el => {
+  const m = q(el, 'feDisplacementMap'),
+    t = q(el, 'feTurbulence'),
+    S = spring(v => m.setAttribute('scale', v), { k: 50, d: 6 }),
+    p = q(el, 'p');
+  p.onpointerenter = p.onfocus = () => {
+    t.setAttribute('seed', (Math.random() * 99) | 0);
+    S.to(4, 380);
+  };
+}
+</script>

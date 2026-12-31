@@ -1,0 +1,49 @@
+<!--
+name: Slot Date
+arabic: تاريخ دوار
+how: tap
+-->
+<style>
+.fidget {
+  align-content: center;
+  gap: 16px;
+}
+div {
+  display: flex;
+  gap: 8px;
+}
+span {
+  height: 62px;
+  width: 70px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--p);
+}
+i {
+  white-space: pre;
+  line-height: 62px;
+  font-size: 23px;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1.03);
+}
+</style>
+<div><span><i></i></span><span><i></i></span><span><i></i></span></div><button class="btn">Pick for me</button>
+<script>
+el => {
+  const L = [
+      Array.from({ length: 28 }, (_, i) => i + 1),
+      ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      [2027, 2028, 2029, 2030],
+    ],
+    r = qa(el, 'i');
+  r.forEach((x, k) => (x.textContent = L[k].join('\n')));
+  const go = () =>
+    r.forEach((x, k) => {
+      x.style.transitionDelay = k * 0.12 + 's';
+      x.style.transform = `translateY(${-62 * Math.floor(rnd(0, L[k].length))}px)`;
+    });
+  q(el, '.btn').onclick = go;
+  r[0].style.transform = 'translateY(-744px)';
+}
+</script>

@@ -1,0 +1,42 @@
+<!--
+name: Vowel Bounce
+arabic: حروف العلة
+how: tap
+-->
+<style>
+button {
+  display: flex;
+  font-size: 54px;
+  font-weight: 700;
+}
+i {
+  animation: b 0.7s calc(var(--n) * 55ms) both;
+}
+i:nth-child(odd) {
+  color: var(--a);
+}
+@keyframes b {
+  0% {
+    transform: scale(0);
+  }
+  45% {
+    transform: scale(1.35, 0.7);
+  }
+  65% {
+    transform: scale(0.85, 1.2) translateY(-8px);
+  }
+  100% {
+    transform: none;
+  }
+}
+</style>
+<button><i style="--n:0">B</i><i style="--n:1">u</i><i style="--n:2">b</i><i style="--n:3">b</i><i style="--n:4">l</i><i style="--n:5">y</i></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  b.onclick = () => {
+    const h = b.innerHTML;
+    b.innerHTML = h;
+  };
+}
+</script>

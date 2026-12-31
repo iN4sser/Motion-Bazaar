@@ -1,0 +1,48 @@
+<!--
+name: Spark Tiles
+arabic: بطاقات مصغرة
+how: watch
+-->
+<style>
+div {
+  display: grid;
+  grid-template-columns: 118px 118px;
+  gap: 8px;
+}
+p {
+  background: var(--p);
+  border-radius: 16px;
+  padding: 10px 12px;
+  height: 78px;
+  position: relative;
+}
+span {
+  font-size: 13px;
+  display: block;
+}
+b {
+  font-size: 22px;
+}
+svg {
+  position: absolute;
+  right: 9px;
+  bottom: 10px;
+  width: 48px;
+}
+path {
+  stroke: var(--a);
+  stroke-width: 4;
+  stroke-dasharray: 1 2;
+  animation: d 4s infinite;
+}
+@keyframes d {
+  0% {
+    stroke-dashoffset: 1.1;
+  }
+  35%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+</style>
+<div><p><span>Visits</span><b>8.4k</b><svg viewBox="0 0 64 28" width="64"><path pathLength="1" d="M2 24 14 18 26 21 38 10 50 13 62 3"/></svg></p><p><span>Orders</span><b>312</b><svg viewBox="0 0 64 28" width="64"><path pathLength="1" d="M2 8 14 14 26 6 38 19 50 12 62 22"/></svg></p><p><span>Rating</span><b>4.9</b><svg viewBox="0 0 64 28" width="64"><path pathLength="1" d="M2 20 14 20 26 12 38 12 50 5 62 5"/></svg></p><p><span>Refunds</span><b>3</b><svg viewBox="0 0 64 28" width="64"><path pathLength="1" d="M2 4 14 9 26 8 38 17 50 19 62 24"/></svg></p></div>

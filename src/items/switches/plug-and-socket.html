@@ -1,0 +1,75 @@
+<!--
+name: Plug and Socket
+arabic: قابس ومقبس
+how: tap
+-->
+<style>
+button {
+  width: 170px;
+  height: 60px;
+  position: relative;
+}
+i {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 62px;
+  height: 32px;
+  border-radius: 8px 14px 14px 8px;
+  background: var(--i);
+  transition: 0.3s cubic-bezier(0.6, 0, 0.3, 1.4);
+}
+i::before {
+  content: "";
+  position: absolute;
+  right: -16px;
+  top: 7px;
+  width: 16px;
+  height: 18px;
+  border: solid var(--i);
+  border-width: 5px 0;
+}
+i::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 13px;
+  width: 60px;
+  height: 6px;
+  background: var(--i);
+}
+b {
+  position: absolute;
+  right: 0;
+  top: 6px;
+  width: 70px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--p);
+  transition: 0.3s;
+}
+b::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--l);
+  transition: 0.2s 0.2s;
+}
+.on i {
+  left: 38px;
+}
+.on b::after {
+  background: var(--a);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--a) 30%, transparent);
+}
+</style>
+<button role="switch" aria-checked="false" aria-label="Power"><i></i><b></b><s></s></button>
+<script>
+el => {
+  flip(q(el, 'button'));
+}
+</script>

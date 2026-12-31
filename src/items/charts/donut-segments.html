@@ -1,0 +1,59 @@
+<!--
+name: Donut Segments
+arabic: مخطط حلقي
+how: hover
+-->
+<style>
+svg {
+  grid-area: 1/1;
+}
+b {
+  grid-area: 1/1;
+  font-size: 25px;
+}
+circle {
+  stroke-width: 16;
+  transition: stroke-width 0.25s cubic-bezier(0.4, 0, 0.2, 1.7);
+  cursor: pointer;
+  stroke-linecap: butt;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+circle:is(:hover, :focus) {
+  stroke-width: 25;
+  outline: 0;
+}
+</style>
+<svg viewBox="0 0 120 120" width="164"></svg><b>100%</b>
+<script>
+el => {
+  const D = [
+      ['Food', 38, 'a'],
+      ['Rent', 27, 'i'],
+      ['Fun', 20, 'b'],
+      ['Other', 15, 'p'],
+    ],
+    s = q(el, 'svg'),
+    t = q(el, 'b');
+  let o = 0;
+  D.forEach(([n, v, c]) => {
+    const k = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    Object.entries({
+      cx: 60,
+      cy: 60,
+      r: 44,
+      pathLength: 100,
+      tabindex: 0,
+      role: 'img',
+      'aria-label': `${n} ${v}%`,
+      'stroke-dasharray': `${v - 1.5} 100`,
+      'stroke-dashoffset': -o,
+    }).forEach(a => k.setAttribute(...a));
+    k.style.stroke = `var(--${c})`;
+    k.onpointerenter = k.onfocus = () => (t.textContent = `${n} ${v}`);
+    k.onpointerleave = () => (t.textContent = '100%');
+    o += v;
+    s.append(k);
+  });
+}
+</script>

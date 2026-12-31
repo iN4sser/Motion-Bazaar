@@ -1,0 +1,74 @@
+<!--
+name: Swipe Deck
+arabic: بطاقات السحب
+how: drag
+-->
+<style>
+.d {
+  width: 130px;
+  height: 160px;
+  position: relative;
+}
+.d > div {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 46px;
+  font-weight: 700;
+  color: var(--p);
+  cursor: grab;
+  transform: translateY(calc(var(--n) * -9px)) scale(calc(1 - var(--n) * 0.07));
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+  touch-action: none;
+}
+</style>
+<div class="d"></div>
+<script>
+el => {
+  const d = q(el, '.d'),
+    C = ['var(--a)', 'var(--i)', 'var(--b)'];
+  let k = 0;
+  const order = () => [...d.children].reverse().forEach((c, i) => c.style.setProperty('--n', Math.min(i, 3)));
+  const make = () => {
+    const c = document.createElement('div');
+    c.textContent = ++k;
+    c.style.background = C[k % 3];
+    c.style.setProperty('--n', 3);
+    d.prepend(c);
+    const go = s => {
+      c.style.transition = '.4s';
+      c.style.transform = `translate(${s * 300}px,30px) rotate(${s * 40}deg)`;
+      c.style.opacity = 0;
+      setTimeout(() => c.remove(), 400);
+      make();
+      d.append(c);
+      [...d.children]
+        .filter(x => x !== c)
+        .reverse()
+        .forEach((x, i) => x.style.setProperty('--n', i));
+    };
+    drag(
+      c,
+      p => {
+        c.style.transition = 'none';
+        c.style.transform = `translate(${p.dx}px,${p.dy}px) rotate(${p.dx / 9}deg)`;
+      },
+      p => {
+        if (Math.abs(p.dx) > 60) go(Math.sign(p.dx));
+        else c.style.transition = c.style.transform = '';
+      },
+    );
+    c.tabIndex = 0;
+    c.onkeydown = e => {
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
+  };
+  make();
+  make();
+  make();
+  order();
+}
+</script>

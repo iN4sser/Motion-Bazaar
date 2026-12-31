@@ -1,0 +1,68 @@
+<!--
+name: Context Bloom
+arabic: قائمة السياق
+how: tap
+-->
+<style>
+.fidget {
+  cursor: context-menu;
+}
+menu {
+  position: absolute;
+  margin: 0;
+  padding: 6px;
+  width: 132px;
+  background: var(--p);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px #0003;
+  transform-origin: var(--o);
+  animation: b 0.28s cubic-bezier(0.3, 0, 0.2, 1.4);
+}
+menu[hidden] {
+  display: none;
+}
+button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+button:hover {
+  background: var(--a);
+  color: var(--p);
+}
+@keyframes b {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+</style>
+<p>Tap or right-click anywhere</p><menu hidden><button><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 9h11v11H9ZM5 15H4V4h11v1"/></svg>Copy</button><button><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m3 11 18-8-7 18-3-7Zm8 3 4-5"/></svg>Share</button><button><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Delete</button></menu>
+<script>
+el => {
+  const m = q(el, 'menu'),
+    open = e => {
+      e.preventDefault();
+      if (m.contains(e.target)) return;
+      const p = at(el, e),
+        w = el.clientWidth,
+        h = el.clientHeight,
+        r = p.x + 140 > w,
+        b = p.y + 130 > h;
+      m.hidden = true;
+      m.offsetWidth;
+      m.hidden = false;
+      m.style.left = clamp(r ? p.x - 132 : p.x, 4, w - 136) + 'px';
+      m.style.top = clamp(b ? p.y - 126 : p.y, 4, h - 130) + 'px';
+      m.style.setProperty('--o', `${r ? 100 : 0}% ${b ? 100 : 0}%`);
+    };
+  el.onclick = open;
+  el.oncontextmenu = open;
+  m.onclick = () => (m.hidden = true);
+}
+</script>

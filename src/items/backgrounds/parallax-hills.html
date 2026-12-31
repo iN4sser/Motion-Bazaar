@@ -1,0 +1,51 @@
+<!--
+name: Parallax Hills
+arabic: تلال متحركة
+how: hover
+-->
+<style>
+.fill {
+  left: -8%;
+  width: 116%;
+  height: 100%;
+}
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+path {
+  translate: calc(var(--x, 0) * var(--n) * -11px) 0;
+  transition: translate 0.25s ease-out;
+  fill: var(--b);
+}
+path:nth-child(2) {
+  fill: var(--a);
+}
+path:nth-child(3) {
+  fill: var(--i);
+}
+b {
+  position: absolute;
+  left: 58%;
+  top: 34px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--p);
+  translate: calc(var(--x, 0) * 9px) 0;
+  transition: translate 0.25s;
+}
+</style>
+<div class="fill"><b></b><svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 110Q50 60 110 100T220 90T330 100T400 80V200H0Z" style="--n:1"/><path d="M0 140Q70 90 140 135T270 125T400 130V200H0Z" style="--n:2"/><path d="M0 170Q60 140 130 165T260 155T400 165V200H0Z" style="--n:3"/></svg></div>
+<script>
+el => {
+  hover(
+    el,
+    p => el.style.setProperty('--x', (p.fx - 0.5) * 2),
+    () => el.style.setProperty('--x', 0),
+  );
+}
+</script>

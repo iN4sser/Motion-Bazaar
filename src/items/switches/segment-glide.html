@@ -1,0 +1,42 @@
+<!--
+name: Segment Glide
+arabic: مقاطع منزلقة
+how: tap
+-->
+<style>
+div {
+  display: flex;
+  background: var(--p);
+  padding: 5px;
+  border-radius: 16px;
+  position: relative;
+}
+button {
+  padding: 11px 17px;
+  position: relative;
+  transition: color 0.3s;
+  font-weight: 600;
+}
+b {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 12px;
+  background: var(--a);
+  transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+.on {
+  color: var(--p);
+}
+</style>
+<div><b></b><button>Day</button><button>Week</button><button>Month</button></div>
+<script>
+el => {
+  pick(qa(el, 'button'), (n, b) => {
+    const s = q(el, 'b').style;
+    s.width = b.offsetWidth + 'px';
+    s.transform = `translateX(${b.offsetLeft}px)`;
+  });
+}
+</script>

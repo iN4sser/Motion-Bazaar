@@ -1,0 +1,54 @@
+<!--
+name: Camera Shutter
+arabic: غالق الكاميرا
+how: tap
+-->
+<style>
+svg {
+  stroke-width: 4;
+}
+svg * {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+button {
+  border-radius: 28px;
+  padding: 10px;
+}
+.l {
+  fill: var(--a);
+  transform-origin: 24px 26px;
+}
+.x {
+  fill: #fff;
+  stroke: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.go .x {
+  animation: x 0.5s;
+}
+.go .l {
+  animation: l 0.4s;
+}
+@keyframes x {
+  10% {
+    opacity: 1;
+  }
+}
+@keyframes l {
+  40% {
+    transform: scale(0.25);
+  }
+}
+</style>
+<button aria-pressed="false" aria-label="Camera Shutter"><svg viewBox="0 0 48 48" width="124"><path d="M6 15h9l3-5h12l3 5h9v24H6Z"/><circle class="l" cx="24" cy="26" r="8"/><rect class="x" x="-10" y="-10" width="70" height="70"/></svg></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  b.onclick = () => {
+    b.classList.remove('go');
+    b.offsetWidth;
+    b.classList.add('go');
+  };
+}
+</script>

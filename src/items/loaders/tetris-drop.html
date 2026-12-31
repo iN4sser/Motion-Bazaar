@@ -1,0 +1,46 @@
+<!--
+name: Tetris Drop
+arabic: مكعبات متساقطة
+how: watch
+-->
+<style>
+.load {
+  width: 96px;
+  height: 96px;
+  position: relative;
+  border: 5px solid var(--i);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+i {
+  position: absolute;
+  width: 43px;
+  height: 43px;
+  border-radius: 7px;
+  background: var(--a);
+  left: calc(mod(var(--n), 2) * 43px);
+  bottom: calc(round(down, var(--n) / 2, 1) * 43px);
+  animation: t 2.8s calc(var(--n) * 0.35s) infinite both cubic-bezier(0.5, 0, 0.6, 1.2);
+}
+i:nth-child(2),
+i:nth-child(3) {
+  background: var(--b);
+}
+@keyframes t {
+  0% {
+    transform: translateY(-130px);
+    opacity: 0;
+  }
+  14%,
+  65% {
+    transform: none;
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></div>

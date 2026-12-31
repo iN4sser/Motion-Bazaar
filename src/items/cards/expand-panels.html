@@ -1,0 +1,30 @@
+<!--
+name: Expand Panels
+arabic: لوحات متمددة
+how: hover
+-->
+<style>
+div {
+  display: flex;
+  gap: 7px;
+  width: 250px;
+  height: 150px;
+}
+button {
+  flex: 1;
+  border-radius: 18px;
+  background: var(--p);
+  display: grid;
+  place-items: center;
+  transition:
+    flex 0.45s cubic-bezier(0.4, 0, 0.2, 1.1),
+    background 0.3s;
+}
+button:is(:hover, :focus),
+div:not(:hover, :focus-within) button:first-child {
+  flex: 4;
+  background: var(--a);
+  color: var(--p);
+}
+</style>
+<div><button aria-label="sun"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.400M17.6 17.6 19 19M19 5l-1.4 1.400M6.4 17.6 5 19"/></svg></button><button aria-label="cloud"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1A3.5 3.5 0 0 1 17 18Z"/></svg></button><button aria-label="moon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M20 14.500A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.500Z"/></svg></button><button aria-label="bolt"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6Z"/></svg></button></div>

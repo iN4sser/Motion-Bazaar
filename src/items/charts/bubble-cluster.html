@@ -1,0 +1,71 @@
+<!--
+name: Bubble Cluster
+arabic: عنقود الفقاعات
+how: tap
+-->
+<style>
+canvas {
+  cursor: pointer;
+}
+</style>
+<canvas></canvas>
+<script>
+el => {
+  const c = q(el, 'canvas'),
+    x = pen(c),
+    C = ['a', 'i', 'b'].map(n => tint(el, n)),
+    t = [tint(el, 'p'), tint(el, 'p'), tint(el, 'i')],
+    D = [
+      ['JS', 40],
+      ['Go', 26],
+      ['C#', 30],
+      ['Py', 36],
+      ['R', 18],
+      ['PHP', 25],
+      ['Zig', 16],
+    ].map(([n, r], i) => ({ n, r, R: r, x: x.w / 2 + rnd(-60, 60), y: x.h / 2 + rnd(-40, 40), c: i % 3 }));
+  c.onpointerdown = e => {
+    const p = at(c, e);
+    for (const d of D) if (Math.hypot(d.x - p.x, d.y - p.y) < d.r) d.R = d.R > 46 ? 20 : d.R + 10;
+  };
+  loop(
+    el,
+    () => {
+      for (const d of D) {
+        d.r += (d.R - d.r) * 0.12;
+        d.x += (x.w / 2 - d.x) * 0.02;
+        d.y += (x.h / 2 - d.y) * 0.035;
+      }
+      for (let k = 0; k < 4; k++)
+        D.forEach((a, i) => {
+          for (let j = 0; j < i; j++) {
+            const b = D[j],
+              dx = a.x - b.x,
+              dy = a.y - b.y,
+              l = Math.hypot(dx, dy) || 1,
+              o = a.r + b.r + 4 - l;
+            if (o > 0) {
+              a.x += ((dx / l) * o) / 2;
+              a.y += ((dy / l) * o) / 2;
+              b.x -= ((dx / l) * o) / 2;
+              b.y -= ((dy / l) * o) / 2;
+            }
+          }
+        });
+      x.clearRect(0, 0, x.w, x.h);
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      for (const d of D) {
+        x.fillStyle = C[d.c];
+        x.beginPath();
+        x.arc(d.x, d.y, d.r, 0, 7);
+        x.fill();
+        x.fillStyle = t[d.c];
+        x.font = `700 ${d.r * 0.62}px "Readex Pro Variable",sans-serif`;
+        x.fillText(d.n, d.x, d.y + 1);
+      }
+    },
+    1,
+  );
+}
+</script>

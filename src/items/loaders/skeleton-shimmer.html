@@ -1,0 +1,50 @@
+<!--
+name: Skeleton Shimmer
+arabic: هيكل متلألئ
+how: watch
+-->
+<style>
+.load {
+  width: 210px;
+  background: var(--p);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 9px 14px;
+}
+b {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  grid-row: span 2;
+}
+i {
+  height: 20px;
+  border-radius: 7px;
+}
+i:last-child {
+  grid-column: 1/-1;
+  width: 80%;
+}
+b,
+i {
+  background: linear-gradient(
+      100deg,
+      var(--l) 40%,
+      color-mix(in srgb, var(--a) 45%, var(--p)) 50%,
+      var(--l) 60%
+    )
+    0/400px 100%;
+  animation: s 1.4s linear infinite;
+}
+@keyframes s {
+  from {
+    background-position: 300px 0;
+  }
+  to {
+    background-position: -100px 0;
+  }
+}
+</style>
+<div class="load" role="status" aria-label="Loading"><b></b><i></i><i></i><i></i></div>

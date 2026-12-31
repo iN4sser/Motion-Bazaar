@@ -1,0 +1,60 @@
+<!--
+name: Strike and Replace
+arabic: شطب واستبدال
+how: tap
+-->
+<style>
+button {
+  font-size: 54px;
+  font-weight: 700;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  position: relative;
+}
+b {
+  position: relative;
+  transition: 0.35s 0.2s;
+}
+b::after {
+  content: "";
+  position: absolute;
+  left: -8%;
+  top: 52%;
+  width: 116%;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--a);
+  rotate: -9deg;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  transition: transform 0.3s;
+}
+i {
+  color: var(--a);
+  transform: scale(0) rotate(-20deg);
+  transition: 0.4s 0.3s cubic-bezier(0.4, 0, 0.2, 1.7);
+  margin-left: -18px;
+  width: 0;
+}
+.on b {
+  opacity: 0.5;
+  scale: 0.7;
+}
+.on b::after {
+  transform: none;
+}
+.on i {
+  transform: none;
+  margin: 0;
+  width: 66px;
+}
+</style>
+<button><b>39</b><i>24</i></button>
+<script>
+el => {
+  const b = q(el, 'button');
+  flip(b);
+  b.setAttribute('aria-label', 'Show the sale price');
+}
+</script>
